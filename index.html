@@ -148,6 +148,10 @@
       45% { transform: translateY(-22px) scaleY(1.04) scaleX(0.97); }
       75% { transform: translateY(-4px) scaleY(1) scaleX(1); }
     }
+    @keyframes idleBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-3px) scaleY(1.015); }
+    }
 
     .anim-walking .dino-front-arm { animation: armWalkFront 0.56s ease-in-out infinite; }
     .anim-walking .dino-back-arm { animation: armWalkBack 0.56s ease-in-out infinite; }
@@ -168,6 +172,11 @@
 
     .anim-thinking .dino-front-arm { animation: armThinkFront 1.5s ease-in-out infinite; }
     .anim-thinking .dino-tail { animation: tailWag 1.8s ease-in-out infinite; }
+
+    .anim-idle-blockblast { animation: idleBreathe 2.2s ease-in-out infinite; }
+    .anim-idle-blockblast .dino-front-arm { animation: armThinkFront 1.6s ease-in-out infinite; }
+    .anim-idle-blockblast .dino-back-arm { animation: armWalkBack 2.4s ease-in-out infinite; }
+    .anim-idle-blockblast .dino-tail { animation: tailWag 1.5s ease-in-out infinite; }
 
     /* ================= AUTH SCREEN ================= */
     #screen-auth {
@@ -311,44 +320,27 @@
     }
     .home-mascot {
       position: absolute;
-      left: -65px;
-      bottom: -145px;
+      left: 3%;
+      bottom: -15%;
       width: auto;
-      height: 118vh;
+      height: 108%;
       max-width: none;
-      max-height: 860px;
+      max-height: none;
       object-fit: contain;
       cursor: pointer;
       animation: floatDino 3.6s ease-in-out infinite;
     }
-    @media screen and (min-height: 550px), screen and (min-width: 900px) {
-      .home-mascot {
-        left: -8vw;
-        bottom: -16vh;
-        width: auto;
-        height: min(128vh, 84vw);
-        max-width: none;
-        max-height: none;
-      }
-      .home-greeting {
-        left: 11%;
-        top: 6%;
-      }
-      .home-greeting h1 {
-        font-size: clamp(30px, 3.8vw, 38px);
-      }
-    }
     .home-greeting {
       position: absolute;
-      left: 11.5%;
-      top: 12%;
+      left: 11%;
+      top: 7%;
       color: #fff;
       z-index: 5;
       pointer-events: none;
     }
     .home-greeting h1 {
       margin: 0;
-      font-size: clamp(24px, 3.8vw, 32px);
+      font-size: clamp(24px, 3vw, 34px);
       font-weight: 800;
       text-shadow: 0 2px 10px rgba(49, 10, 73, 0.35);
     }
@@ -759,7 +751,6 @@
       outline: 1.5px dashed #310A49;
     }
 
-    /* Floating Popover saat blok teks materi */
     #hl-floating-popover {
       position: fixed;
       z-index: 2500;
@@ -774,7 +765,6 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
     }
 
-    /* Panel Catatan (Notes) Materi */
     .materi-notes-section {
       margin-top: 24px;
       background: #FFFDF2;
@@ -1976,7 +1966,7 @@
           kode: "Materi 3A",
           judul: "Biologi Sel: Struktur Organel & Transpor Membran",
           ringkas: "Teori sel tokoh penemu, prokariotik vs eukariotik, sel hewan vs tumbuhan, & osmosis/transpor aktif.",
-          isi: "1. Sejarah Penemuan Sel dan Teori Sel Klasik\n• Robert Hooke (1665): Mengamati sayatan gabus mati dan menemukan ruang-ruang kosong yang diberi nama 'cellula'.\n• Antonie van Leeuwenhoek (1674): Mengamati sel mikroskopis hidup pertama kali (bakteri dan protozoa) yang disebut 'animalcules'.\n• Matthias Schleiden & Theodor Schwann (1838–1839): Merumuskan bahwa semua tumbuhan dan hewan tersusun atas sel sebagai unit struktural dan fungsional terkecil.\n• Rudolf Virchow (1855): Mencetuskan postulat terkenal 'Omnis cellula e cellula' (setiap sel hidup berasal dari pembelahan sel yang telah ada sebelumnya).\n\n2. Sel Prokariotik vs Sel Eukariotik\n• Sel Prokariotik (Kerajaan Archaea & Eubacteria): Tidak memiliki membran inti (karioteka), materi genetik sirkuler terkonsentrasi di area nukleoid, tidak memiliki organel bermembran dalam, berukuran 1–10 µm, ribosom tipe 70S, dinding sel tersusun atas peptidoglikan.\n• Sel Eukariotik (Protista, Fungi, Plantae, Animalia): Memiliki membran inti sejati (karioteka), memiliki organel bermembran lengkap (mitokondria, RE, Badan Golgi, lisosom, kloroplas), berukuran 10–100 µm, ribosom tipe 80S.\n\n3. Perbedaan Sel Hewan vs Sel Tumbuhan & Transpor Membran\n• Khusus Sel Hewan: Lisosom (mengandung enzim hidrolase asam untuk pencernaan intraseluler) dan sentrosom/sentriol (pembelahan sel).\n• Khusus Sel Tumbuhan: Dinding sel kaku tersusun atas selulosa, plastida/kloroplas (fotosintesis), plasmodesmata, serta vakuola sentral berukuran besar (menjaga tekanan turgor hidrostatis dan menyimpan cadangan air).\n• Transpor Pasif (mengikuti gradien konsentrasi, tanpa ATP): Difusi sederhana, difusi terfasilitasi (protein kanal/pembawa), dan Osmosis (perpindahan pelarut air dari hipotonik ke hipertonik). Jika sel darah merah dimasukkan ke larutan hipertonik, air berosmosis keluar sehingga sel mengalami pengerutan (krenasi); pada sel tumbuhan terjadi plasmolisis.\n• Transpor Aktif (melawan gradien konsentrasi, membutuhkan energi ATP): Pompa ion Na⁺/K⁺, endositosis (fagositosis/pinositosis), dan eksositosis."
+          isi: "1. Sejarah Penemuan Sel dan Teori Sel Klasik\n• Robert Hooke (1665): Mengamati sayatan gabus mati dan menemukan ruang-ruang kosong yang diberi nama 'cellula'.\n• Antonie van Leeuwenhoek (1674): Mengamati sel mikroskopis hidup pertama kali (bakteri dan protozoa) yang disebut 'animalcules'.\n• Matthias Schleiden & Theodor Schwann (1838–1839): Merumuskan bahwa semua tumbuhan dan hewan tersusun atas sel sebagai unit struktural dan fungsional terkecil.\n• Rudolf Virchow (1855): Mencetuskan postulat terkenal 'Omnis cellula e cellula' (setiap sel hidup berasal dari pembelahan sel yang telah ada sebelumnya).\n\n2. Sel Prokariotik vs Sel Eukariotik\n• Sel Prokariotik (Kerajaan Archaea & Eubacteria): Tidak memiliki membran inti (karioteka), materi genetik sirkuler terkonsentrasi di area nukleoid, tidak memiliki organel bermembran dalam, berukuran 1–10 µm, ribosom tipe 70S, dinding sel tersusun atas peptidoglikan.\n• Sel Eukariotik (Protista, Fungi, Plantae, Animalia): Memiliki membran inti sejati (karioteka), memiliki organel bermembran lengkap (mitokondria, RE, Badan Golgi, lisosom, kloroplas), berukuran 10–100 µm, ribosom tipe 80S.\n\n3. Perbedaan Sel Hewan vs Sel Tumbuhan & Transpor Membran\n• Khusus Sel Hewan: Lisosom (mengandung enzim hidrolase asam untuk pencernaan intraseluler) dan sentrosom/sentriol (pembelahan sel).\n• Khusus Sel Tumbuhan: Dinding sel kaku tersusun atas selulosa, plastida/kloroplas (fotosintesis), plasmodesmata, serta vakuola sentral berukuran besar (menjaga tekanan turgor hidrostatis dan menyimpan cadangan air).\n• Transpor Pasif (mengikuti gradien konsentrasi, tanpa ATP): Difusi sederhana, difusi terfasilitasi (protein kanal/pembawa), dan Osmosis (perpindahan pelarut air dari hipotonik ke hipertonik). Jika sel darah merah dimasukkan ke larutan hipertonik, air berosmosis keluar sel sehingga sel darah merah mengalami pengerutan (krenasi); pada sel tumbuhan terjadi plasmolisis.\n• Transpor Aktif (melawan gradien konsentrasi, membutuhkan energi ATP): Pompa ion Na⁺/K⁺, endositosis (fagositosis/pinositosis), dan eksositosis."
         },
         {
           id: "bio-3b",
@@ -3136,7 +3126,6 @@
       ensureUserNotesAndHighlights();
       const existing = currentUser.materiHighlights[bab.id] || [];
 
-      // Hapus atau potong irisan highlight lama yang tumpang tindih
       const updated = [];
       existing.forEach(h => {
         if (h.end <= offsets.start || h.start >= offsets.end) {
@@ -3990,55 +3979,73 @@
       saveCurrentUser();
     }
 
+    function isValidSavedBbState(st) {
+      if (!st || !Array.isArray(st.grid) || st.grid.length !== 8) return false;
+      if (!Array.isArray(st.tray) || st.tray.length !== 3) return false;
+      const hasAnyPiece = st.tray.some(p => p && Array.isArray(p.cells) && p.cells.length > 0);
+      return hasAnyPiece;
+    }
+
     function startBlockBlastGame() {
-      navigateTo("blockblast");
       const mg = ensureMiniGameStats();
-      document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
-      document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
-      document.getElementById("bb-mode-tag").textContent = `Mode: ${getMiniGameQuizModeLabel(mg.quizMode)}`;
+      navigateTo("blockblast");
       bbIsGameOver = false;
 
-      if (mg.bbState && Array.isArray(mg.bbState.grid) && mg.bbState.grid.length === 8) {
+      if (isValidSavedBbState(mg.bbState)) {
         bbGrid = mg.bbState.grid.map(row => [...row]);
-        bbTray = (mg.bbState.tray || [null, null, null]).map(p => cloneBbPiece(p));
+        bbTray = mg.bbState.tray.map(p => cloneBbPiece(p));
         bbScore = mg.bbState.score || 0;
         bbQuizCorrect = mg.bbState.quizCorrect || 0;
         bbPlacedCounter = mg.bbState.placedCounter || 0;
         document.getElementById("bb-speech").textContent = "Lanjutkan permainanmu!";
-        if (bbTray.every(p => p === null)) {
-          refillBbTray();
-        }
       } else {
         bbGrid = Array.from({ length: 8 }, () => Array(8).fill(null));
         bbScore = 0;
         bbQuizCorrect = 0;
         bbPlacedCounter = 0;
-        document.getElementById("bb-speech").textContent = "Tarik blok ke papan!";
         refillBbTray();
         saveBlockBlastState();
+        document.getElementById("bb-speech").textContent = "Tarik blok ke papan!";
       }
 
+      document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-idle-blockblast");
+      document.getElementById("bb-mode-tag").textContent = `Mode: ${getMiniGameQuizModeLabel(mg.quizMode)}`;
+      updateBbHud();
       renderBbBoard();
       renderBbTray();
-      updateBbHud();
 
-      setTimeout(() => {
-        if (!bbIsGameOver && !hasAnyValidBbMove()) {
-          triggerBlockBlastGameOver();
-        }
-      }, 280);
+      if (!hasAnyValidBbMove()) {
+        triggerBlockBlastGameOver();
+      }
     }
 
     function refillBbTray() {
-      for (let i = 0; i < 3; i++) {
-        const s = BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)];
-        bbTray[i] = { cells: s.cells.map(c => [...c]), color: s.color };
-      }
+      bbTray = [0, 1, 2].map(() => {
+        const shape = BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)];
+        return cloneBbPiece(shape);
+      });
     }
 
-    function renderBbBoard(ghostCells = [], ghostColor = "") {
+    function updateBbHud() {
+      const mg = ensureMiniGameStats();
+      if (bbScore > mg.bbHigh) {
+        mg.bbHigh = bbScore;
+        saveCurrentUser();
+      }
+      if (bbScore >= 500) unlockMgAchievement("score_500");
+      if (bbScore >= 1000) unlockMgAchievement("score_1000");
+
+      document.getElementById("bb-score-val").textContent = bbScore;
+      document.getElementById("bb-high-val").textContent = mg.bbHigh;
+      document.getElementById("bb-quiz-val").textContent = bbQuizCorrect;
+      document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
+      const rem = 5 - (bbPlacedCounter % 5);
+      document.getElementById("bb-next-quiz").textContent = `Quiz dalam ${rem} blok lagi`;
+    }
+
+    function renderBbBoard(ghostCoords = [], ghostColor = "#fff") {
       const boardEl = document.getElementById("bb-board");
-      const ghostSet = new Set(ghostCells.map(([r, c]) => `${r},${c}`));
+      const ghostSet = new Set(ghostCoords.map(([r, c]) => `${r},${c}`));
       let html = "";
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
@@ -4058,18 +4065,17 @@
 
     function renderBbTray() {
       for (let i = 0; i < 3; i++) {
-        const slot = document.getElementById(`bb-slot-${i}`);
+        const slotEl = document.getElementById(`bb-slot-${i}`);
         const piece = bbTray[i];
         if (!piece) {
-          slot.innerHTML = "";
-          slot.onpointerdown = null;
+          slotEl.innerHTML = "";
           continue;
         }
-        const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
-        const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
+        const maxR = Math.max(...piece.cells.map(p => p[0])) + 1;
+        const maxC = Math.max(...piece.cells.map(p => p[1])) + 1;
         const cellSet = new Set(piece.cells.map(([r, c]) => `${r},${c}`));
 
-        let gridHtml = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${maxC}, 22px); grid-template-rows:repeat(${maxR}, 22px);">`;
+        let gridHtml = `<div class="bb-piece-grid" style="grid-template-columns: repeat(${maxC}, 22px); grid-template-rows: repeat(${maxR}, 22px);">`;
         for (let r = 0; r < maxR; r++) {
           for (let c = 0; c < maxC; c++) {
             if (cellSet.has(`${r},${c}`)) {
@@ -4080,45 +4086,46 @@
           }
         }
         gridHtml += `</div>`;
-        slot.innerHTML = gridHtml;
-        slot.onpointerdown = (e) => startBbDrag(e, i);
+        slotEl.innerHTML = gridHtml;
+        slotEl.onpointerdown = (e) => startBbDrag(e, i);
       }
     }
 
-    function canPlaceBbPiece(piece, startR, startC) {
+    function canPlaceBbPiece(piece, anchorR, anchorC) {
       return piece.cells.every(([dr, dc]) => {
-        const nr = startR + dr;
-        const nc = startC + dc;
-        return nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && bbGrid[nr][nc] === null;
+        const r = anchorR + dr;
+        const c = anchorC + dc;
+        return r >= 0 && r < 8 && c >= 0 && c < 8 && bbGrid[r][c] === null;
       });
     }
 
     function hasAnyValidBbMove() {
-      return bbTray.some(piece => {
-        if (!piece) return false;
+      const remainingPieces = bbTray.filter(Boolean);
+      if (remainingPieces.length === 0) return true;
+      for (const piece of remainingPieces) {
         for (let r = 0; r < 8; r++) {
           for (let c = 0; c < 8; c++) {
             if (canPlaceBbPiece(piece, r, c)) return true;
           }
         }
-        return false;
-      });
+      }
+      return false;
     }
 
     function triggerBlockBlastGameOver() {
       if (bbIsGameOver) return;
       bbIsGameOver = true;
       const finalScore = bbScore;
-      const mg = ensureMiniGameStats();
-      mg.bbHigh = Math.max(mg.bbHigh, finalScore);
+      const finalQuizRight = bbQuizCorrect;
       clearSavedBlockBlastState();
-      updateMiniGamesHubHud();
-      showMiniGameOverModal(
-        "blockblast",
-        finalScore,
-        "Tidak ada ruang tersisa di papan 8×8 untuk balok berikutnya!",
-        `Rekor Block Blast Terbaik: ${mg.bbHigh} • Quiz Benar: ${bbQuizCorrect}`
-      );
+      setTimeout(() => {
+        showMiniGameOverModal(
+          "blockblast",
+          finalScore,
+          "Tidak ada lagi ruang kosong yang muat untuk balok tersisa!",
+          `Quiz dijawab benar: ${finalQuizRight} • Papan direset untuk permainan baru.`
+        );
+      }, 360);
     }
 
     function startBbDrag(e, slotIdx) {
@@ -4127,87 +4134,85 @@
       if (!piece) return;
       e.preventDefault();
 
-      const boardRect = document.getElementById("bb-board").getBoundingClientRect();
-      const cellSize = (boardRect.width - 55) / 8;
-      const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
-      const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
+      const boardEl = document.getElementById("bb-board");
+      const cellSize = (boardEl.clientWidth - 20 - 35) / 8;
+      const maxR = Math.max(...piece.cells.map(p => p[0])) + 1;
+      const maxC = Math.max(...piece.cells.map(p => p[1])) + 1;
       const cellSet = new Set(piece.cells.map(([r, c]) => `${r},${c}`));
 
-      const floatEl = document.getElementById("bb-drag-floating");
-      floatEl.style.display = "grid";
-      floatEl.style.gridTemplateColumns = `repeat(${maxC}, ${cellSize}px)`;
-      floatEl.style.gridTemplateRows = `repeat(${maxR}, ${cellSize}px)`;
+      const floater = document.getElementById("bb-drag-floating");
+      floater.style.display = "grid";
+      floater.style.gridTemplateColumns = `repeat(${maxC}, ${cellSize}px)`;
+      floater.style.gridTemplateRows = `repeat(${maxR}, ${cellSize}px)`;
 
       let html = "";
       for (let r = 0; r < maxR; r++) {
         for (let c = 0; c < maxC; c++) {
-          if (cellSet.has(`${r},${c}`)) {
-            html += `<div class="bb-piece-block" style="width:${cellSize}px; height:${cellSize}px; background:${piece.color};"></div>`;
-          } else {
-            html += `<div style="width:${cellSize}px; height:${cellSize}px;"></div>`;
-          }
+          html += cellSet.has(`${r},${c}`)
+            ? `<div class="bb-piece-block" style="width:${cellSize}px; height:${cellSize}px; background:${piece.color}; box-shadow:0 6px 14px rgba(0,0,0,0.4);"></div>`
+            : `<div></div>`;
         }
       }
-      floatEl.innerHTML = html;
+      floater.innerHTML = html;
+
+      bbDragState = { slotIdx, piece, cellSize, maxR, maxC, anchorR: -1, anchorC: -1 };
       document.getElementById(`bb-slot-${slotIdx}`).style.opacity = "0.25";
+      moveBbDrag(e);
 
-      bbDragState = { slotIdx, piece, cellSize, maxR, maxC, snapR: -1, snapC: -1 };
-      moveBbDrag(e.clientX, e.clientY);
-
-      window.addEventListener("pointermove", onBbPointerMove);
-      window.addEventListener("pointerup", onBbPointerUp);
+      window.addEventListener("pointermove", moveBbDrag);
+      window.addEventListener("pointerup", endBbDrag);
     }
 
-    function moveBbDrag(clientX, clientY) {
+    function moveBbDrag(e) {
       if (!bbDragState) return;
       const { piece, cellSize, maxR, maxC } = bbDragState;
-      const floatEl = document.getElementById("bb-drag-floating");
-      const liftY = cellSize * 1.15;
-      const leftPx = clientX - (maxC * cellSize) / 2;
-      const topPx = clientY - (maxR * cellSize) / 2 - liftY;
-      floatEl.style.left = `${leftPx}px`;
-      floatEl.style.top = `${topPx}px`;
+      const floater = document.getElementById("bb-drag-floating");
+      const totalW = maxC * cellSize + (maxC - 1) * 5;
+      const totalH = maxR * cellSize + (maxR - 1) * 5;
+      const liftY = 54;
+
+      const left = e.clientX - totalW / 2;
+      const top = e.clientY - totalH / 2 - liftY;
+      floater.style.left = `${left}px`;
+      floater.style.top = `${top}px`;
 
       const boardRect = document.getElementById("bb-board").getBoundingClientRect();
-      const step = boardRect.width / 8;
-      const r = Math.round((topPx - boardRect.top) / step);
-      const c = Math.round((leftPx - boardRect.left) / step);
+      const step = cellSize + 5;
+      const anchorC = Math.round((left - (boardRect.left + 10)) / step);
+      const anchorR = Math.round((top - (boardRect.top + 10)) / step);
 
-      if (canPlaceBbPiece(piece, r, c)) {
-        bbDragState.snapR = r;
-        bbDragState.snapC = c;
-        renderBbBoard(piece.cells.map(([dr, dc]) => [r + dr, c + dc]), piece.color);
+      if (canPlaceBbPiece(piece, anchorR, anchorC)) {
+        bbDragState.anchorR = anchorR;
+        bbDragState.anchorC = anchorC;
+        const coords = piece.cells.map(([dr, dc]) => [anchorR + dr, anchorC + dc]);
+        renderBbBoard(coords, piece.color);
       } else {
-        bbDragState.snapR = -1;
-        bbDragState.snapC = -1;
+        bbDragState.anchorR = -1;
+        bbDragState.anchorC = -1;
         renderBbBoard();
       }
     }
 
-    function onBbPointerMove(e) {
-      moveBbDrag(e.clientX, e.clientY);
-    }
-
-    function onBbPointerUp() {
-      window.removeEventListener("pointermove", onBbPointerMove);
-      window.removeEventListener("pointerup", onBbPointerUp);
+    function endBbDrag() {
+      window.removeEventListener("pointermove", moveBbDrag);
+      window.removeEventListener("pointerup", endBbDrag);
       if (!bbDragState) return;
 
-      const { slotIdx, piece, snapR, snapC } = bbDragState;
+      const { slotIdx, piece, anchorR, anchorC } = bbDragState;
       document.getElementById("bb-drag-floating").style.display = "none";
       document.getElementById(`bb-slot-${slotIdx}`).style.opacity = "1";
       bbDragState = null;
 
-      if (snapR >= 0 && snapC >= 0 && canPlaceBbPiece(piece, snapR, snapC)) {
-        placeBbPiece(slotIdx, piece, snapR, snapC);
+      if (anchorR >= 0 && anchorC >= 0 && canPlaceBbPiece(piece, anchorR, anchorC)) {
+        placeBbPiece(slotIdx, piece, anchorR, anchorC);
       } else {
         renderBbBoard();
       }
     }
 
-    function placeBbPiece(slotIdx, piece, startR, startC) {
+    function placeBbPiece(slotIdx, piece, anchorR, anchorC) {
       piece.cells.forEach(([dr, dc]) => {
-        bbGrid[startR + dr][startC + dc] = piece.color;
+        bbGrid[anchorR + dr][anchorC + dc] = piece.color;
       });
       bbTray[slotIdx] = null;
       bbScore += piece.cells.length * 10;
@@ -4215,172 +4220,147 @@
       MgSound.place();
       unlockMgAchievement("first_block");
 
-      if (bbTray.every(p => p === null)) {
-        refillBbTray();
-      }
-
       const fullRows = [];
       const fullCols = [];
       for (let r = 0; r < 8; r++) {
         if (bbGrid[r].every(cell => cell !== null)) fullRows.push(r);
       }
       for (let c = 0; c < 8; c++) {
-        if (bbGrid.every(row => row[c] !== null)) fullCols.push(c);
+        let full = true;
+        for (let r = 0; r < 8; r++) if (bbGrid[r][c] === null) full = false;
+        if (full) fullCols.push(c);
       }
 
-      const clearedLines = fullRows.length + fullCols.length;
-      if (clearedLines > 0) {
-        const clearedCoords = [];
+      const clearedCount = fullRows.length + fullCols.length;
+      if (clearedCount > 0) {
+        const clearedColors = {};
         fullRows.forEach(r => {
           for (let c = 0; c < 8; c++) {
-            clearedCoords.push([r, c]);
+            clearedColors[`${r},${c}`] = bbGrid[r][c];
             bbGrid[r][c] = null;
           }
         });
         fullCols.forEach(c => {
           for (let r = 0; r < 8; r++) {
-            clearedCoords.push([r, c]);
+            if (!clearedColors[`${r},${c}`]) clearedColors[`${r},${c}`] = bbGrid[r][c];
             bbGrid[r][c] = null;
           }
         });
 
-        bbScore += clearedLines * 100 + (clearedLines > 1 ? clearedLines * 50 : 0);
-        MgSound.clear(clearedLines);
+        bbScore += clearedCount * 100 * (clearedCount > 1 ? 2 : 1);
+        MgSound.clear(clearedCount);
         unlockMgAchievement("first_clear");
-        if (clearedLines >= 2) unlockMgAchievement("combo_master");
+        if (clearedCount >= 2) unlockMgAchievement("combo_master");
 
-        document.getElementById("bb-speech").textContent = clearedLines >= 2 ? `COMBO x${clearedLines}!` : "Mantap! Baris hancur!";
+        document.getElementById("bb-speech").textContent = clearedCount > 1 ? `COMBO x${clearedCount}!` : "Mantap! Baris hancur!";
         document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
         setTimeout(() => {
-          document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
+          if (document.getElementById("screen-blockblast").classList.contains("active")) {
+            document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-idle-blockblast");
+          }
         }, 1200);
 
         renderBbBoard();
-        clearedCoords.forEach(([r, c]) => {
-          const cellEl = document.querySelector(`#bb-board .bb-cell[data-r="${r}"][data-c="${c}"]`);
-          if (cellEl) {
+        Object.entries(clearedColors).forEach(([key, col]) => {
+          const [r, c] = key.split(",");
+          const cellEl = document.querySelector(`.bb-cell[data-r="${r}"][data-c="${c}"]`);
+          if (cellEl && col) {
             const fx = document.createElement("div");
             fx.className = "bb-cell-clear-fx";
+            fx.style.background = col;
             cellEl.appendChild(fx);
+            setTimeout(() => fx.remove(), 380);
           }
         });
       } else {
         renderBbBoard();
       }
 
+      if (bbTray.every(p => p === null)) {
+        refillBbTray();
+      }
       renderBbTray();
       updateBbHud();
 
+      saveBlockBlastState();
+
+      const checkMoveAfterStep = () => {
+        if (!hasAnyValidBbMove()) {
+          triggerBlockBlastGameOver();
+        }
+      };
+
       if (bbPlacedCounter % 5 === 0) {
-        saveBlockBlastState();
-        triggerMiniGameQuiz((isRight) => {
-          if (isRight) {
-            bbScore += 150;
-            bbQuizCorrect++;
-            document.getElementById("bb-speech").textContent = "Jawaban benar +150!";
-            if (bbQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
+        setTimeout(() => {
+          triggerMiniGameQuiz((isRight) => {
+            if (isRight) {
+              bbScore += 150;
+              bbQuizCorrect++;
+              document.getElementById("bb-speech").textContent = "Jenius! +150 Poin!";
+              if (bbQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
+            } else {
+              document.getElementById("bb-speech").textContent = "Tetap semangat!";
+            }
             updateBbHud();
-          }
-          if (!hasAnyValidBbMove()) {
-            triggerBlockBlastGameOver();
-          } else {
             saveBlockBlastState();
-          }
-        });
-        return;
-      }
-
-      if (!hasAnyValidBbMove()) {
-        triggerBlockBlastGameOver();
+            checkMoveAfterStep();
+          });
+        }, 300);
       } else {
-        saveBlockBlastState();
+        checkMoveAfterStep();
       }
-    }
-
-    function updateBbHud() {
-      const mg = ensureMiniGameStats();
-      mg.bbHigh = Math.max(mg.bbHigh, bbScore);
-      saveCurrentUser();
-
-      if (bbScore >= 500) unlockMgAchievement("score_500");
-      if (bbScore >= 1000) unlockMgAchievement("score_1000");
-
-      document.getElementById("bb-score-val").textContent = bbScore;
-      document.getElementById("bb-high-val").textContent = mg.bbHigh;
-      document.getElementById("bb-quiz-val").textContent = bbQuizCorrect;
-      const rem = 5 - (bbPlacedCounter % 5);
-      document.getElementById("bb-next-quiz").textContent = `Quiz dalam ${rem} blok lagi`;
     }
 
     // =========================================================================
     // MINI GAME 2: DINO SPACE SHOOTER (METEOR EMAS = KUIS)
     // =========================================================================
-    let shRafId = null;
-    let shRunning = false;
-    let shPaused = false;
-    let shDinoY = 0.5;
-    let shLives = 3;
-    let shScore = 0;
-    let shQuizRight = 0;
-    let shBullets = [];
-    let shMeteors = [];
-    let shParticles = [];
-    let shStars = [];
-    let shKeys = { up: false, down: false };
-    let shFireTimer = 0;
-    let shSpawnTimer = 0;
-    let shSpawnCount = 0;
+    let shRaf = null;
+    let shState = null;
 
     function startShooterGame() {
-      navigateTo("shooter");
       const mg = ensureMiniGameStats();
+      navigateTo("shooter");
       const canvas = document.getElementById("shooter-canvas");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      shDinoY = 0.5;
-      shLives = 3;
-      shScore = 0;
-      shQuizRight = 0;
-      shBullets = [];
-      shMeteors = [];
-      shParticles = [];
-      shStars = Array.from({ length: 42 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1 + Math.random() * 2.2,
-        spd: 1.5 + Math.random() * 3
-      }));
+      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = ${getMiniGameQuizModeLabel(mg.quizMode)}`;
 
-      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = Kuis ${getMiniGameQuizModeLabel(mg.quizMode)}`;
-      document.getElementById("shooter-dino-overlay").innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
-      updateShooterHud();
+      const dinoOverlay = document.getElementById("shooter-dino-overlay");
+      dinoOverlay.innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
 
-      shRunning = true;
-      shPaused = false;
-      window.addEventListener("keydown", onShooterKeyDown);
-      window.addEventListener("keyup", onShooterKeyUp);
-      canvas.onpointermove = (e) => {
-        if (!shRunning || shPaused) return;
-        shDinoY = Math.min(Math.max(e.clientY / canvas.height, 0.12), 0.88);
+      shState = {
+        dinoY: canvas.height / 2,
+        targetY: canvas.height / 2,
+        bullets: [],
+        meteors: [],
+        particles: [],
+        stars: Array.from({ length: 42 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1 + Math.random() * 2.2,
+          s: 1 + Math.random() * 2.5
+        })),
+        score: 0,
+        lives: 3,
+        quizRight: 0,
+        paused: false,
+        gameOver: false,
+        lastShot: 0,
+        lastSpawn: 0
       };
 
-      let lastTime = performance.now();
-      function loop(now) {
-        if (!shRunning) return;
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        if (!shPaused) updateAndDrawShooter(canvas, dt);
-        shRafId = requestAnimationFrame(loop);
-      }
-      shRafId = requestAnimationFrame(loop);
+      updateShooterHud();
+      bindShooterControls(canvas);
+      shRaf = requestAnimationFrame(loopShooterGame);
     }
 
     function stopShooterLoop() {
-      shRunning = false;
-      if (shRafId) cancelAnimationFrame(shRafId);
-      window.removeEventListener("keydown", onShooterKeyDown);
-      window.removeEventListener("keyup", onShooterKeyUp);
+      if (shRaf) {
+        cancelAnimationFrame(shRaf);
+        shRaf = null;
+      }
+      window.onkeydown = null;
     }
 
     function exitShooterGame() {
@@ -4388,198 +4368,202 @@
       navigateTo("minigames");
     }
 
-    function onShooterKeyDown(e) {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = true;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = true;
-    }
-    function onShooterKeyUp(e) {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = false;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = false;
-    }
-
     function updateShooterHud() {
+      if (!shState) return;
       const mg = ensureMiniGameStats();
-      mg.shHigh = Math.max(mg.shHigh, shScore);
-      saveCurrentUser();
-      if (shScore >= 500) unlockMgAchievement("score_500");
-      if (shScore >= 1000) unlockMgAchievement("score_1000");
+      if (shState.score > mg.shHigh) {
+        mg.shHigh = shState.score;
+        saveCurrentUser();
+      }
+      if (shState.score >= 500) unlockMgAchievement("score_500");
+      if (shState.score >= 1000) unlockMgAchievement("score_1000");
 
-      document.getElementById("sh-score-val").textContent = shScore;
-      document.getElementById("sh-lives-val").textContent = "♥".repeat(Math.max(0, shLives));
+      document.getElementById("sh-score-val").textContent = shState.score;
+      document.getElementById("sh-lives-val").textContent = "♥".repeat(Math.max(0, shState.lives)) + "♡".repeat(Math.max(0, 3 - shState.lives));
     }
 
-    function updateAndDrawShooter(canvas, dt) {
+    function bindShooterControls(canvas) {
+      canvas.onpointermove = (e) => {
+        if (!shState || shState.paused || shState.gameOver) return;
+        shState.targetY = Math.max(70, Math.min(canvas.height - 60, e.clientY));
+      };
+      canvas.onpointerdown = (e) => {
+        if (!shState || shState.paused || shState.gameOver) return;
+        shState.targetY = Math.max(70, Math.min(canvas.height - 60, e.clientY));
+      };
+      window.onkeydown = (e) => {
+        if (!shState || shState.paused || shState.gameOver) return;
+        if (e.key === "ArrowUp" || e.key === "w") shState.targetY = Math.max(70, shState.targetY - 42);
+        if (e.key === "ArrowDown" || e.key === "s") shState.targetY = Math.min(canvas.height - 60, shState.targetY + 42);
+      };
+    }
+
+    function loopShooterGame(now) {
+      if (!shState || shState.gameOver) return;
+      const canvas = document.getElementById("shooter-canvas");
       const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
+      const W = canvas.width;
+      const H = canvas.height;
 
-      if (shKeys.up) shDinoY = Math.max(0.12, shDinoY - 0.75 * dt);
-      if (shKeys.down) shDinoY = Math.min(0.88, shDinoY + 0.75 * dt);
+      if (!shState.paused) {
+        shState.dinoY += (shState.targetY - shState.dinoY) * 0.22;
+        const dinoOverlay = document.getElementById("shooter-dino-overlay");
+        dinoOverlay.style.top = `${shState.dinoY}px`;
 
-      const dinoX = w * 0.095;
-      const dinoCenterY = shDinoY * h;
-      const overlay = document.getElementById("shooter-dino-overlay");
-      overlay.style.top = `${dinoCenterY}px`;
+        if (now - shState.lastShot > 240) {
+          shState.lastShot = now;
+          shState.bullets.push({ x: W * 0.055 + 68, y: shState.dinoY });
+          MgSound.shoot();
+        }
 
-      shFireTimer += dt;
-      if (shFireTimer >= 0.24) {
-        shFireTimer = 0;
-        shBullets.push({ x: dinoX + 34, y: dinoCenterY + 4, r: 9 });
-        MgSound.shoot();
-      }
+        if (now - shState.lastSpawn > 920) {
+          shState.lastSpawn = now;
+          const isQuizMeteor = Math.random() < 0.24;
+          shState.meteors.push({
+            x: W + 45,
+            y: 75 + Math.random() * (H - 140),
+            r: isQuizMeteor ? 28 : 22 + Math.random() * 12,
+            speed: isQuizMeteor ? 3.5 : 3.8 + Math.random() * 2.4,
+            hp: isQuizMeteor ? 1 : 2,
+            isQuiz: isQuizMeteor
+          });
+        }
 
-      shSpawnTimer += dt;
-      const interval = Math.max(0.55, 1.35 - shScore / 2200);
-      if (shSpawnTimer >= interval) {
-        shSpawnTimer = 0;
-        shSpawnCount++;
-        const isGolden = shSpawnCount % 4 === 0;
-        const radius = isGolden ? 31 : (22 + Math.random() * 14);
-        shMeteors.push({
-          x: w + 40,
-          y: 75 + Math.random() * (h - 150),
-          r: radius,
-          vx: (210 + Math.min(shScore * 0.14, 240)) * (isGolden ? 0.9 : 1),
-          hp: isGolden ? 2 : (radius > 30 ? 2 : 1),
-          isGolden,
-          rot: 0
+        shState.stars.forEach(st => {
+          st.x -= st.s;
+          if (st.x < 0) { st.x = W; st.y = Math.random() * H; }
         });
+
+        shState.bullets.forEach(b => b.x += 12);
+        shState.bullets = shState.bullets.filter(b => b.x < W + 30);
+
+        const dinoX = W * 0.055 + 40;
+        for (let i = shState.meteors.length - 1; i >= 0; i--) {
+          const m = shState.meteors[i];
+          m.x -= m.speed;
+
+          for (let j = shState.bullets.length - 1; j >= 0; j--) {
+            const b = shState.bullets[j];
+            if (Math.hypot(b.x - m.x, b.y - m.y) < m.r + 12) {
+              shState.bullets.splice(j, 1);
+              m.hp--;
+              if (m.hp <= 0) {
+                MgSound.hit(true);
+                for (let p = 0; p < 10; p++) {
+                  const ang = (Math.PI * 2 * p) / 10;
+                  shState.particles.push({
+                    x: m.x, y: m.y,
+                    vx: Math.cos(ang) * (2 + Math.random() * 3),
+                    vy: Math.sin(ang) * (2 + Math.random() * 3),
+                    life: 1,
+                    color: m.isQuiz ? "#FFD600" : "#FF7043"
+                  });
+                }
+                const wasQuiz = m.isQuiz;
+                shState.meteors.splice(i, 1);
+                shState.score += wasQuiz ? 50 : 30;
+                updateShooterHud();
+
+                if (wasQuiz) {
+                  shState.paused = true;
+                  triggerMiniGameQuiz((isRight) => {
+                    if (isRight) {
+                      shState.score += 150;
+                      shState.quizRight++;
+                      if (shState.quizRight >= 3) unlockMgAchievement("quiz_whiz");
+                    }
+                    updateShooterHud();
+                    shState.paused = false;
+                  });
+                }
+              } else {
+                MgSound.hit(false);
+              }
+              break;
+            }
+          }
+
+          if (shState.meteors[i] && Math.hypot(dinoX - m.x, shState.dinoY - m.y) < m.r + 28) {
+            shState.meteors.splice(i, 1);
+            shState.lives--;
+            MgSound.damage();
+            updateShooterHud();
+            if (shState.lives <= 0) {
+              shState.gameOver = true;
+              showMiniGameOverModal(
+                "shooter",
+                shState.score,
+                "Nyawa Dino habis terkena meteor luar angkasa!",
+                `Meteor Kuis berhasil dijawab: ${shState.quizRight}`
+              );
+              return;
+            }
+          } else if (shState.meteors[i] && m.x < -50) {
+            shState.meteors.splice(i, 1);
+          }
+        }
+
+        shState.particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 0.04;
+        });
+        shState.particles = shState.particles.filter(p => p.life > 0);
       }
 
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255,255,255,0.75)";
-      shStars.forEach(s => {
-        s.x -= s.spd * 60 * dt;
-        if (s.x < 0) { s.x = w; s.y = Math.random() * h; }
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
+      shState.stars.forEach(st => {
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      shBullets.forEach(b => {
-        b.x += 620 * dt;
-        const grad = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r * 1.4);
-        grad.addColorStop(0, "#FFFFFF");
-        grad.addColorStop(0.5, "#FFD600");
-        grad.addColorStop(1, "rgba(255, 107, 0, 0)");
-        ctx.fillStyle = grad;
+      shState.bullets.forEach(b => {
+        ctx.fillStyle = "#FF6B00";
         ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r * 1.4, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFF58C";
+        ctx.beginPath();
+        ctx.arc(b.x + 2, b.y, 5, 0, Math.PI * 2);
         ctx.fill();
       });
-      shBullets = shBullets.filter(b => b.x < w + 30);
 
-      for (let i = shMeteors.length - 1; i >= 0; i--) {
-        const m = shMeteors[i];
-        m.x -= m.vx * dt;
-        m.rot += 1.6 * dt;
-
-        let destroyed = false;
-        for (let j = shBullets.length - 1; j >= 0; j--) {
-          const b = shBullets[j];
-          if (Math.hypot(m.x - b.x, m.y - b.y) < m.r + b.r) {
-            shBullets.splice(j, 1);
-            m.hp--;
-            MgSound.hit(m.hp <= 0);
-            for (let k = 0; k < 8; k++) {
-              const ang = Math.random() * Math.PI * 2;
-              shParticles.push({
-                x: b.x, y: b.y,
-                vx: Math.cos(ang) * 140, vy: Math.sin(ang) * 140,
-                life: 0.35, color: m.isGolden ? "#FFD600" : "#FF8A65"
-              });
-            }
-            if (m.hp <= 0) {
-              destroyed = true;
-              shScore += m.isGolden ? 100 : 30;
-              updateShooterHud();
-              if (m.isGolden) {
-                shPaused = true;
-                triggerMiniGameQuiz((isRight) => {
-                  if (isRight) {
-                    shScore += 150;
-                    shQuizRight++;
-                    if (shQuizRight >= 3) unlockMgAchievement("quiz_whiz");
-                    updateShooterHud();
-                  }
-                  shPaused = false;
-                });
-              }
-            }
-            break;
-          }
-        }
-
-        if (destroyed) {
-          shMeteors.splice(i, 1);
-          continue;
-        }
-
-        if (Math.hypot(m.x - dinoX, m.y - dinoCenterY) < m.r + 28) {
-          shMeteors.splice(i, 1);
-          shLives--;
-          MgSound.damage();
-          updateShooterHud();
-          if (shLives <= 0) {
-            const finalShooterScore = shScore;
-            const mg = ensureMiniGameStats();
-            stopShooterLoop();
-            showMiniGameOverModal(
-              "shooter",
-              finalShooterScore,
-              "Nyawa Dino habis karena tertabrak meteor!",
-              `Rekor Dino Shooter Terbaik: ${mg.shHigh}`
-            );
-            return;
-          }
-          continue;
-        }
-
-        if (m.x < -50) {
-          shMeteors.splice(i, 1);
-          continue;
-        }
-
-        ctx.save();
-        ctx.translate(m.x, m.y);
-        ctx.rotate(m.rot);
-        ctx.fillStyle = m.isGolden ? "#FFD600" : "#8D6E63";
-        ctx.strokeStyle = m.isGolden ? "#FFFFFF" : "#4E342E";
+      shState.meteors.forEach(m => {
+        ctx.fillStyle = m.isQuiz ? "#FFD600" : "#8D6E63";
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = m.isQuiz ? "#FFFFFF" : "#5D4037";
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, m.r, 0, Math.PI * 2);
-        ctx.fill();
         ctx.stroke();
-        ctx.rotate(-m.rot);
-        if (m.isGolden) {
+
+        if (m.isQuiz) {
           ctx.fillStyle = "#310A49";
           ctx.font = "900 22px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("?", 0, 2);
+          ctx.fillText("?", m.x, m.y + 1);
         }
-        ctx.restore();
-      }
+      });
 
-      for (let i = shParticles.length - 1; i >= 0; i--) {
-        const p = shParticles[i];
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.life -= dt;
-        if (p.life <= 0) { shParticles.splice(i, 1); continue; }
+      shState.particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.max(0, p.life / 0.35);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 1;
-      }
+      });
+      ctx.globalAlpha = 1;
+
+      shRaf = requestAnimationFrame(loopShooterGame);
     }
 
     // =========================================================================
-    // BOOTSTRAP APP ON LOAD
+    // APP STARTUP & AUTO-LOGIN SESSION
     // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
+    (function initApp() {
       const savedUsername = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
       const all = loadAccounts();
       if (savedUsername && all[savedUsername]) {
@@ -4588,7 +4572,7 @@
       } else {
         navigateTo("auth");
       }
-    });
+    })();
   </script>
 </body>
 </html>
