@@ -38,7 +38,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    input {
+    input, textarea {
       user-select: auto;
       -webkit-user-select: auto;
     }
@@ -659,6 +659,7 @@
       align-items: center;
       margin-bottom: 12px;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .ganti-kelas-btn {
       background: var(--yellow-fill);
@@ -672,7 +673,7 @@
       white-space: nowrap;
     }
 
-    /* ================= MATERI VIEW ================= */
+    /* ================= MATERI VIEW, HIGHLIGHT & NOTES ================= */
     .materi-scroll {
       flex: 1;
       overflow-y: auto;
@@ -685,14 +686,148 @@
       color: var(--text-dark);
       font-size: 25px;
       font-weight: 800;
-      margin: 4px 0 14px 0;
+      margin: 4px 0 12px 0;
     }
+    .materi-tools-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #F4EDF8;
+      border: 1.5px solid #DFCFEA;
+      border-radius: 16px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+    }
+    .hl-palette {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .hl-color-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #4A3D52;
+      cursor: pointer;
+      transition: transform 0.12s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .hl-color-btn:active { transform: scale(0.9); }
+    .hl-action-btn {
+      background: #fff;
+      border: 1.5px solid var(--bg-purple);
+      color: var(--bg-purple);
+      border-radius: 50px;
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hl-action-btn:active { transform: scale(0.95); }
+
     .materi-body {
       color: var(--body-text);
       font-size: 15.5px;
-      line-height: 1.68;
+      line-height: 1.72;
       white-space: pre-line;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      cursor: text;
     }
+    .materi-body * {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+    mark.user-hl {
+      border-radius: 5px;
+      padding: 1px 3px;
+      color: #1F1326;
+      cursor: pointer;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: opacity 0.15s;
+    }
+    mark.user-hl:hover {
+      opacity: 0.78;
+      outline: 1.5px dashed #310A49;
+    }
+
+    /* Floating Popover saat blok teks materi */
+    #hl-floating-popover {
+      position: fixed;
+      z-index: 2500;
+      background: #310A49;
+      color: #fff;
+      border: 2px solid var(--yellow-border);
+      border-radius: 50px;
+      padding: 6px 12px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Panel Catatan (Notes) Materi */
+    .materi-notes-section {
+      margin-top: 24px;
+      background: #FFFDF2;
+      border: 2px solid var(--yellow-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .notes-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: flex-start;
+    }
+    .notes-textarea {
+      flex: 1;
+      min-height: 62px;
+      max-height: 140px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1.5px solid #C8B8D4;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      background: #fff;
+      outline: none;
+    }
+    .notes-textarea:focus {
+      border-color: var(--bg-purple);
+    }
+    .note-card-item {
+      background: #fff;
+      border: 1.5px solid #E5D9EC;
+      border-left: 4px solid var(--bg-purple);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .note-del-btn {
+      background: #FFEBEE;
+      color: #C62828;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .btn-green-pill {
       background: var(--green-btn);
       color: var(--green-text);
@@ -702,7 +837,7 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 20px;
+      margin-top: 18px;
     }
     .btn-green-pill.done {
       background: var(--blue-card);
@@ -1365,15 +1500,54 @@
             <div id="jenjang-jumping-dino" class="jenjang-jumping-dino"></div>
           </div>
 
-          <!-- Sub-view B: Materi Content -->
+          <!-- Sub-view B: Materi Content + Highlight & Add Notes -->
           <div id="view-materi" style="display: none; flex: 1; flex-direction: column; overflow: hidden; position: relative;">
             <div class="materi-scroll" id="materi-scroll-box">
               <div class="active-jenjang-bar">
-                <span id="materi-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
-                <button class="ganti-kelas-btn" onclick="resetSelectedBab()">← Ganti Bab</button>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span id="materi-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
+                  <span id="materi-notes-count-chip" class="status-chip">0 Catatan • 0 Highlight</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button class="ganti-kelas-btn" style="background:var(--blue-card); border-color:var(--navy-card);" onclick="scrollToMateriNotes()">📝 Catatan Saya</button>
+                  <button class="ganti-kelas-btn" onclick="resetSelectedBab()">← Ganti Bab</button>
+                </div>
               </div>
+
               <h1 id="materi-judul" class="materi-title"></h1>
+
+              <!-- Toolbar Stabilo / Highlight Teks -->
+              <div class="materi-tools-bar">
+                <div class="hl-palette">
+                  <span style="font-size: 12px; font-weight: 800; color: var(--text-dark);">🖍️ Blok teks lalu pilih stabilo:</span>
+                  <button class="hl-color-btn" style="background: #FFF176;" title="Stabilo Kuning" onclick="applyHighlightToSelection('#FFF176')"></button>
+                  <button class="hl-color-btn" style="background: #B9F6CA;" title="Stabilo Hijau" onclick="applyHighlightToSelection('#B9F6CA')"></button>
+                  <button class="hl-color-btn" style="background: #B3E5FC;" title="Stabilo Biru" onclick="applyHighlightToSelection('#B3E5FC')"></button>
+                  <button class="hl-color-btn" style="background: #F8BBD0;" title="Stabilo Pink" onclick="applyHighlightToSelection('#F8BBD0')"></button>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="font-size: 11px; color: #6A5875;">(Tap teks stabilo untuk hapus)</span>
+                  <button class="hl-action-btn" onclick="clearAllHighlightsCurrentBab()">Hapus Semua Stabilo</button>
+                </div>
+              </div>
+
               <div id="materi-isi" class="materi-body"></div>
+
+              <!-- Bagian Catatan Pribadi User (Add Notes) -->
+              <div class="materi-notes-section" id="materi-notes-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="font-size: 15px; font-weight: 800; color: var(--text-dark);">📝 Catatan Pribadi untuk Modul Ini</div>
+                  <span style="font-size: 11px; font-weight: 700; color: #6A5875;">Tersimpan otomatis di akunmu</span>
+                </div>
+
+                <div class="notes-input-row">
+                  <textarea id="materi-note-input" class="notes-textarea" placeholder="Tulis ringkasan rumus, poin penting, atau pertanyaanmu di sini..."></textarea>
+                  <button class="primary-yellow-btn" style="width: auto; height: 42px; padding: 0 18px; margin-top: 0; font-size: 13.5px; flex-shrink: 0;" onclick="addMateriNote()">+ Tambah</button>
+                </div>
+
+                <div id="materi-notes-list"></div>
+              </div>
+
               <button id="materi-done-btn" class="btn-green-pill" onclick="markCurrentMateriDone()">Tandai Selesai Dibaca</button>
             </div>
             <div id="materi-patrol-dino" class="materi-patrol-dino"></div>
@@ -1522,6 +1696,10 @@
                 <div style="font-size: 12px; color: var(--navy-card); font-weight: 600;">Rata-Rata Quiz Mapel</div>
                 <div id="stat-avg-quiz" style="font-size: 20px; color: var(--navy-card); font-weight: 800;">0 Poin</div>
               </div>
+              <div style="flex: 1; background: #E8F5E9; border: 1.5px solid #2E7D32; border-radius: 16px; padding: 12px;">
+                <div style="font-size: 12px; color: #1B5E20; font-weight: 600;">Catatan &amp; Stabilo</div>
+                <div id="stat-notes-hl" style="font-size: 20px; color: #1B5E20; font-weight: 800;">0 Catatan</div>
+              </div>
             </div>
 
             <div id="profile-mapel-cards" style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;"></div>
@@ -1632,6 +1810,15 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Floating Popover Stabilo Teks Materi -->
+  <div id="hl-floating-popover">
+    <span style="font-size:11.5px; font-weight:800; color:var(--yellow-fill);">Stabilo:</span>
+    <button class="hl-color-btn" style="width:22px; height:22px; background:#FFF176; border-color:#fff;" onclick="applyHighlightToSelection('#FFF176')"></button>
+    <button class="hl-color-btn" style="width:22px; height:22px; background:#B9F6CA; border-color:#fff;" onclick="applyHighlightToSelection('#B9F6CA')"></button>
+    <button class="hl-color-btn" style="width:22px; height:22px; background:#B3E5FC; border-color:#fff;" onclick="applyHighlightToSelection('#B3E5FC')"></button>
+    <button class="hl-color-btn" style="width:22px; height:22px; background:#F8BBD0; border-color:#fff;" onclick="applyHighlightToSelection('#F8BBD0')"></button>
   </div>
 
   <!-- Mini-Game Achievement Toast -->
@@ -2241,7 +2428,7 @@
           q: "Sebuah bola dilempar ke atas dengan ketinggian h(t) = 10t - t² (dalam meter) setelah t detik. Tinggi maksimum yang dicapai bola tersebut adalah...",
           opts: ["5 meter", "10 meter", "20 meter", "25 meter", "50 meter"],
           ans: 3,
-          pembahasan: "Waktu puncak tp = -10 / (2·(-1)) = 5 detik. Tinggi maksimum h(5) = 10(5) - 5² = 50 - 25 = 25 meter."
+          pembahasan: "Waktu puncak tp = -10 / (2·(-1)) = 5 detik → h(5) = 10(5) - 5² = 50 - 25 = 25 meter."
         }
       ],
       "Pendidikan Pancasila": [
@@ -2411,6 +2598,11 @@
       return DAFTAR_MAPEL.reduce((sum, m) => sum + (DATA_MATERI[m]?.length || 0), 0);
     }
 
+    function ensureUserNotesAndHighlights() {
+      if (!currentUser.materiHighlights) currentUser.materiHighlights = {};
+      if (!currentUser.materiNotes) currentUser.materiNotes = {};
+    }
+
     // =========================================================================
     // LAYERED DINO RENDERER
     // =========================================================================
@@ -2522,6 +2714,8 @@
           outfit: { mata: "mata1.png", mulut: "mulut1.png", aksesori: [] },
           quizScores: {},
           completedMateri: [],
+          materiHighlights: {},
+          materiNotes: {},
           miniGames: { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel", bbState: null }
         };
         saveCurrentUser();
@@ -2555,6 +2749,7 @@
 
     function navigateTo(screenName) {
       if (screenName !== "shooter") stopShooterLoop();
+      hideHighlightPopover();
       document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
       document.getElementById(`screen-${screenName}`).classList.add("active");
 
@@ -2664,6 +2859,7 @@
     }
 
     function resetSelectedBab() {
+      hideHighlightPopover();
       if (activeStudyMode === "materi") {
         selectedBabIndex = null;
         renderStudyView();
@@ -2673,6 +2869,7 @@
     }
 
     function renderStudyView() {
+      hideHighlightPopover();
       const vJenjang = document.getElementById("view-jenjang");
       const vMateri = document.getElementById("view-materi");
       const vQuiz = document.getElementById("view-quiz");
@@ -2707,6 +2904,7 @@
     }
 
     function renderBabSelection(listBab) {
+      ensureUserNotesAndHighlights();
       isJumpingToJenjang = false;
       document.getElementById("jenjang-title").textContent = `Materi ${selectedMapel} • Kelas X (Fase E)`;
       document.getElementById("jenjang-subtitle").textContent = `Pilih sub-materi yang ingin kamu pelajari (${listBab.length} Bab tersedia)`;
@@ -2715,6 +2913,12 @@
       const gridEl = document.getElementById("jenjang-grid");
       gridEl.innerHTML = listBab.map((bab, idx) => {
         const isDone = (currentUser.completedMateri || []).includes(bab.id);
+        const noteCnt = (currentUser.materiNotes[bab.id] || []).length;
+        const hlCnt = (currentUser.materiHighlights[bab.id] || []).length;
+        const extraTag = (noteCnt > 0 || hlCnt > 0)
+          ? `<div style="font-size: 11px; font-weight: 800; color: var(--bg-purple);">📝 ${noteCnt} Catatan • 🖍️ ${hlCnt} Stabilo</div>`
+          : "";
+
         return `
           <div id="jenjang-card-${idx}" class="jenjang-card ${isDone ? 'completed' : ''}" onclick="handleSelectBab(${idx})">
             <div class="jenjang-card-top">
@@ -2723,6 +2927,7 @@
             </div>
             <div class="jenjang-topic">${bab.judul}</div>
             <div style="font-size: 12px; color: #5A4E61; line-height: 1.4;">${bab.ringkas}</div>
+            ${extraTag}
           </div>
         `;
       }).join("");
@@ -2861,13 +3066,240 @@
     }
 
     // =========================================================================
-    // MATERI VIEW LOGIC
+    // MATERI VIEW LOGIC + TEXT HIGHLIGHTER & PERSONAL NOTES
     // =========================================================================
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function buildHighlightedMateriHTML(rawText, highlights) {
+      if (!highlights || highlights.length === 0) {
+        return escapeHtml(rawText);
+      }
+
+      const sorted = [...highlights]
+        .filter(h => typeof h.start === "number" && typeof h.end === "number" && h.end > h.start)
+        .sort((a, b) => a.start - b.start);
+
+      let out = "";
+      let cursor = 0;
+
+      sorted.forEach(hl => {
+        const start = Math.max(cursor, Math.min(hl.start, rawText.length));
+        const end = Math.max(start, Math.min(hl.end, rawText.length));
+        if (start > cursor) {
+          out += escapeHtml(rawText.slice(cursor, start));
+        }
+        if (end > start) {
+          out += `<mark class="user-hl" style="background:${hl.color};" title="Tap untuk hapus stabilo ini" onclick="removeSingleHighlight('${hl.id}')">${escapeHtml(rawText.slice(start, end))}</mark>`;
+        }
+        cursor = end;
+      });
+
+      if (cursor < rawText.length) {
+        out += escapeHtml(rawText.slice(cursor));
+      }
+      return out;
+    }
+
+    function getSelectionCharOffsets(containerEl) {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+      const range = sel.getRangeAt(0);
+      if (!containerEl.contains(range.commonAncestorContainer)) return null;
+
+      const preRange = range.cloneRange();
+      preRange.selectNodeContents(containerEl);
+      preRange.setEnd(range.startContainer, range.startOffset);
+      const start = preRange.toString().length;
+      const selectedLen = range.toString().length;
+      if (selectedLen === 0) return null;
+      return { start, end: start + selectedLen };
+    }
+
+    function applyHighlightToSelection(color) {
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex];
+      const bodyEl = document.getElementById("materi-isi");
+      if (!bab || !bodyEl) return;
+
+      const offsets = getSelectionCharOffsets(bodyEl);
+      if (!offsets) {
+        alert("Blok / pilih dulu kalimat pada teks materi yang ingin distabilo ya!");
+        return;
+      }
+
+      ensureUserNotesAndHighlights();
+      const existing = currentUser.materiHighlights[bab.id] || [];
+
+      // Hapus atau potong irisan highlight lama yang tumpang tindih
+      const updated = [];
+      existing.forEach(h => {
+        if (h.end <= offsets.start || h.start >= offsets.end) {
+          updated.push(h);
+        } else {
+          if (h.start < offsets.start) {
+            updated.push({ ...h, end: offsets.start });
+          }
+          if (h.end > offsets.end) {
+            updated.push({ ...h, id: "hl-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), start: offsets.end });
+          }
+        }
+      });
+
+      updated.push({
+        id: "hl-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        start: offsets.start,
+        end: offsets.end,
+        color
+      });
+
+      currentUser.materiHighlights[bab.id] = updated;
+      saveCurrentUser();
+
+      const sel = window.getSelection();
+      if (sel) sel.removeAllRanges();
+      hideHighlightPopover();
+      renderMateriBodyAndNotesOnly();
+    }
+
+    function removeSingleHighlight(hlId) {
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex];
+      if (!bab) return;
+      ensureUserNotesAndHighlights();
+      currentUser.materiHighlights[bab.id] = (currentUser.materiHighlights[bab.id] || []).filter(h => h.id !== hlId);
+      saveCurrentUser();
+      renderMateriBodyAndNotesOnly();
+    }
+
+    function clearAllHighlightsCurrentBab() {
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex];
+      if (!bab) return;
+      ensureUserNotesAndHighlights();
+      if ((currentUser.materiHighlights[bab.id] || []).length === 0) return;
+      currentUser.materiHighlights[bab.id] = [];
+      saveCurrentUser();
+      renderMateriBodyAndNotesOnly();
+    }
+
+    function showHighlightPopoverNearSelection() {
+      const vMateri = document.getElementById("view-materi");
+      const bodyEl = document.getElementById("materi-isi");
+      const pop = document.getElementById("hl-floating-popover");
+      if (!vMateri || vMateri.style.display === "none" || !bodyEl) {
+        hideHighlightPopover();
+        return;
+      }
+
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        hideHighlightPopover();
+        return;
+      }
+
+      const range = sel.getRangeAt(0);
+      if (!bodyEl.contains(range.commonAncestorContainer) || range.toString().trim().length === 0) {
+        hideHighlightPopover();
+        return;
+      }
+
+      const rect = range.getBoundingClientRect();
+      pop.style.display = "flex";
+      const popRect = pop.getBoundingClientRect();
+      const left = Math.min(Math.max(12, rect.left + rect.width / 2 - popRect.width / 2), window.innerWidth - popRect.width - 12);
+      const top = Math.max(12, rect.top - popRect.height - 10);
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    }
+
+    function hideHighlightPopover() {
+      const pop = document.getElementById("hl-floating-popover");
+      if (pop) pop.style.display = "none";
+    }
+
+    document.addEventListener("selectionchange", () => {
+      showHighlightPopoverNearSelection();
+    });
+
+    function addMateriNote() {
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex];
+      const inputEl = document.getElementById("materi-note-input");
+      if (!bab || !inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      ensureUserNotesAndHighlights();
+      if (!currentUser.materiNotes[bab.id]) currentUser.materiNotes[bab.id] = [];
+
+      const nowStr = new Date().toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      currentUser.materiNotes[bab.id].unshift({
+        id: "note-" + Date.now(),
+        text,
+        createdAt: nowStr
+      });
+
+      inputEl.value = "";
+      saveCurrentUser();
+      renderMateriBodyAndNotesOnly();
+    }
+
+    function deleteMateriNote(noteId) {
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex];
+      if (!bab) return;
+      ensureUserNotesAndHighlights();
+      currentUser.materiNotes[bab.id] = (currentUser.materiNotes[bab.id] || []).filter(n => n.id !== noteId);
+      saveCurrentUser();
+      renderMateriBodyAndNotesOnly();
+    }
+
+    function scrollToMateriNotes() {
+      const box = document.getElementById("materi-notes-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderMateriBodyAndNotesOnly() {
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex] || { id: "", kode: "", judul: "", isi: "" };
+      ensureUserNotesAndHighlights();
+      const highlights = currentUser.materiHighlights[bab.id] || [];
+      const notes = currentUser.materiNotes[bab.id] || [];
+
+      document.getElementById("materi-notes-count-chip").textContent = `${notes.length} Catatan • ${highlights.length} Stabilo`;
+      document.getElementById("materi-isi").innerHTML = buildHighlightedMateriHTML(bab.isi, highlights);
+
+      const notesListEl = document.getElementById("materi-notes-list");
+      if (notes.length === 0) {
+        notesListEl.innerHTML = `<div style="font-size:12.5px; color:#7E6E87; margin-top:10px; font-style:italic;">Belum ada catatan untuk modul ini. Tambahkan catatan pertamamu di atas!</div>`;
+      } else {
+        notesListEl.innerHTML = notes.map(n => `
+          <div class="note-card-item">
+            <div style="flex:1;">
+              <div style="font-size:13.5px; color:var(--text-dark); line-height:1.48; white-space:pre-line;">${escapeHtml(n.text)}</div>
+              <div style="font-size:11px; color:#7E6E87; margin-top:4px;">Ditambahkan: ${escapeHtml(n.createdAt)}</div>
+            </div>
+            <button class="note-del-btn" onclick="deleteMateriNote('${n.id}')">Hapus</button>
+          </div>
+        `).join("");
+      }
+    }
+
     function renderMateriContent() {
       const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex] || { id: "", kode: "", judul: "", isi: "" };
       document.getElementById("materi-badge-info").textContent = `${selectedMapel} • ${bab.kode} (Kelas X SMA)`;
       document.getElementById("materi-judul").textContent = bab.judul;
-      document.getElementById("materi-isi").textContent = bab.isi;
+      document.getElementById("materi-note-input").value = "";
+      renderMateriBodyAndNotesOnly();
       document.getElementById("materi-scroll-box").scrollTop = 0;
 
       const isDone = (currentUser.completedMateri || []).includes(bab.id);
@@ -3162,6 +3594,7 @@
     // PROFILE & PROGRESS LOGIC (10 MAPEL SMA KELAS X)
     // =========================================================================
     function renderProfileScreen() {
+      ensureUserNotesAndHighlights();
       document.getElementById("profile-dino-preview").innerHTML = renderDinoHTML(currentUser.outfit);
       document.getElementById("profile-display-name").textContent = currentUser.displayName;
       document.getElementById("profile-username").textContent = `@${currentUser.username} • Kelas X SMA (Fase E)`;
@@ -3170,18 +3603,23 @@
       const scores = Object.values(currentUser.quizScores || {});
       const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
 
+      const totalNotes = Object.values(currentUser.materiNotes || {}).reduce((s, arr) => s + (arr?.length || 0), 0);
+      const totalHighlights = Object.values(currentUser.materiHighlights || {}).reduce((s, arr) => s + (arr?.length || 0), 0);
+
       document.getElementById("stat-total-materi").textContent = `${completedCount} / ${totalMateriCount()} Modul`;
       document.getElementById("stat-avg-quiz").textContent = `${avgScore} Poin`;
+      document.getElementById("stat-notes-hl").textContent = `${totalNotes} Catatan • ${totalHighlights} Stabilo`;
 
       document.getElementById("profile-mapel-cards").innerHTML = DAFTAR_MAPEL.map(m => {
         const babList = DATA_MATERI[m] || [];
         const doneBab = babList.filter(b => (currentUser.completedMateri || []).includes(b.id)).length;
         const skor = (currentUser.quizScores || {})[m];
+        const mapelNotes = babList.reduce((s, b) => s + ((currentUser.materiNotes[b.id] || []).length), 0);
         return `
           <div style="background: #fff; border: 1px solid #E0D7E6; border-radius: 14px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center;">
             <div>
               <div style="font-size: 15.5px; font-weight: 700; color: var(--text-dark);">${m}</div>
-              <div style="font-size: 11.5px; color: #6A5875;">Kelas X (Fase E) • ${babList.length} Sub-Materi</div>
+              <div style="font-size: 11.5px; color: #6A5875;">Kelas X (Fase E) • ${babList.length} Sub-Materi • ${mapelNotes} Catatan</div>
             </div>
             <div style="display: flex; gap: 8px;">
               <span class="status-chip ${doneBab === babList.length ? 'done' : ''}" style="font-size: 11px; padding: 4px 10px; ${doneBab === 0 ? 'background:#EEEEEE; color:#757575;' : ''}">
@@ -3346,7 +3784,7 @@
       document.getElementById("mg-ach-modal").classList.remove("show");
     }
 
-    // Quiz Pop-up untuk Block Blast & Dino Shooter (Auto-close 5 detik / Tap layar)
+    // Quiz Pop-up untuk Block Blast & Dino Shooter
     let mgQuizCallback = null;
     let mgQuizAnswered = false;
     let mgQuizAutoCloseTimer = null;
@@ -3529,24 +3967,20 @@
     function cloneBbPiece(piece) {
       if (!piece) return null;
       return {
-        cells: piece.cells.map(c => [c[0], c[1]]),
+        cells: piece.cells.map(([r, c]) => [r, c]),
         color: piece.color
       };
     }
 
     function saveBlockBlastState() {
       const mg = ensureMiniGameStats();
-      if (bbIsGameOver) {
-        mg.bbState = null;
-      } else {
-        mg.bbState = {
-          grid: bbGrid.map(row => [...row]),
-          tray: bbTray.map(p => cloneBbPiece(p)),
-          score: bbScore,
-          quizCorrect: bbQuizCorrect,
-          placedCounter: bbPlacedCounter
-        };
-      }
+      mg.bbState = {
+        grid: bbGrid.map(row => [...row]),
+        tray: bbTray.map(p => cloneBbPiece(p)),
+        score: bbScore,
+        quizCorrect: bbQuizCorrect,
+        placedCounter: bbPlacedCounter
+      };
       saveCurrentUser();
     }
 
@@ -3557,15 +3991,12 @@
     }
 
     function startBlockBlastGame() {
-      activeMiniGameType = "blockblast";
       navigateTo("blockblast");
       const mg = ensureMiniGameStats();
-
-      bbDragState = null;
-      bbIsGameOver = false;
-      document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
+      document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
       document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
       document.getElementById("bb-mode-tag").textContent = `Mode: ${getMiniGameQuizModeLabel(mg.quizMode)}`;
+      bbIsGameOver = false;
 
       if (mg.bbState && Array.isArray(mg.bbState.grid) && mg.bbState.grid.length === 8) {
         bbGrid = mg.bbState.grid.map(row => [...row]);
@@ -3573,49 +4004,36 @@
         bbScore = mg.bbState.score || 0;
         bbQuizCorrect = mg.bbState.quizCorrect || 0;
         bbPlacedCounter = mg.bbState.placedCounter || 0;
-
+        document.getElementById("bb-speech").textContent = "Lanjutkan permainanmu!";
         if (bbTray.every(p => p === null)) {
           refillBbTray();
         }
-        document.getElementById("bb-speech").textContent = bbScore > 0
-          ? "Lanjutkan permainanmu!"
-          : "Tarik blok ke papan!";
       } else {
         bbGrid = Array.from({ length: 8 }, () => Array(8).fill(null));
         bbScore = 0;
         bbQuizCorrect = 0;
         bbPlacedCounter = 0;
-        refillBbTray();
         document.getElementById("bb-speech").textContent = "Tarik blok ke papan!";
+        refillBbTray();
+        saveBlockBlastState();
       }
 
       renderBbBoard();
       renderBbTray();
       updateBbHud();
-      saveBlockBlastState();
 
-      // Cek langsung jika papan & tray yang tersisa sudah buntu
-      checkBlockBlastGameOver();
+      setTimeout(() => {
+        if (!bbIsGameOver && !hasAnyValidBbMove()) {
+          triggerBlockBlastGameOver();
+        }
+      }, 280);
     }
 
     function refillBbTray() {
-      bbTray = [0, 1, 2].map(() => {
+      for (let i = 0; i < 3; i++) {
         const s = BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)];
-        return cloneBbPiece(s);
-      });
-    }
-
-    function updateBbHud() {
-      const mg = ensureMiniGameStats();
-      if (bbScore > mg.bbHigh) {
-        mg.bbHigh = bbScore;
-        saveCurrentUser();
+        bbTray[i] = { cells: s.cells.map(c => [...c]), color: s.color };
       }
-      document.getElementById("bb-score-val").textContent = bbScore;
-      document.getElementById("bb-high-val").textContent = mg.bbHigh;
-      document.getElementById("bb-quiz-val").textContent = bbQuizCorrect;
-      const rem = 5 - (bbPlacedCounter % 5);
-      document.getElementById("bb-next-quiz").textContent = `Quiz dalam ${rem} blok lagi`;
     }
 
     function renderBbBoard(ghostCells = [], ghostColor = "") {
@@ -3638,294 +4056,331 @@
       boardEl.innerHTML = html;
     }
 
-    function triggerBbClearFx(coords) {
-      const boardEl = document.getElementById("bb-board");
-      coords.forEach(([r, c]) => {
-        const cell = boardEl.querySelector(`.bb-cell[data-r="${r}"][data-c="${c}"]`);
-        if (cell) {
-          const fx = document.createElement("div");
-          fx.className = "bb-cell-clear-fx";
-          cell.appendChild(fx);
-        }
-      });
-    }
-
     function renderBbTray() {
-      [0, 1, 2].forEach(idx => {
-        const slot = document.getElementById(`bb-slot-${idx}`);
-        const piece = bbTray[idx];
-        if (!piece || (bbDragState && bbDragState.trayIdx === idx)) {
+      for (let i = 0; i < 3; i++) {
+        const slot = document.getElementById(`bb-slot-${i}`);
+        const piece = bbTray[i];
+        if (!piece) {
           slot.innerHTML = "";
-          return;
+          slot.onpointerdown = null;
+          continue;
         }
         const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
         const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
-        const set = new Set(piece.cells.map(c => `${c[0]},${c[1]}`));
-        let cellsHtml = "";
+        const cellSet = new Set(piece.cells.map(([r, c]) => `${r},${c}`));
+
+        let gridHtml = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${maxC}, 22px); grid-template-rows:repeat(${maxR}, 22px);">`;
         for (let r = 0; r < maxR; r++) {
           for (let c = 0; c < maxC; c++) {
-            cellsHtml += set.has(`${r},${c}`)
-              ? `<div class="bb-piece-block" style="width:24px; height:24px; background:${piece.color};"></div>`
-              : `<div style="width:24px; height:24px;"></div>`;
+            if (cellSet.has(`${r},${c}`)) {
+              gridHtml += `<div class="bb-piece-block" style="width:22px; height:22px; background:${piece.color};"></div>`;
+            } else {
+              gridHtml += `<div style="width:22px; height:22px;"></div>`;
+            }
           }
         }
-        slot.innerHTML = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${maxC}, 24px);">${cellsHtml}</div>`;
-      });
+        gridHtml += `</div>`;
+        slot.innerHTML = gridHtml;
+        slot.onpointerdown = (e) => startBbDrag(e, i);
+      }
     }
 
     function canPlaceBbPiece(piece, startR, startC) {
-      if (!piece) return false;
-      for (const [dr, dc] of piece.cells) {
-        const r = startR + dr;
-        const c = startC + dc;
-        if (r < 0 || r >= 8 || c < 0 || c >= 8 || bbGrid[r][c] !== null) return false;
-      }
-      return true;
+      return piece.cells.every(([dr, dc]) => {
+        const nr = startR + dr;
+        const nc = startC + dc;
+        return nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && bbGrid[nr][nc] === null;
+      });
     }
 
     function hasAnyValidBbMove() {
-      for (const piece of bbTray) {
-        if (!piece) continue;
+      return bbTray.some(piece => {
+        if (!piece) return false;
         for (let r = 0; r < 8; r++) {
           for (let c = 0; c < 8; c++) {
-            if (canPlaceBbPiece(piece, r, c)) {
-              return true;
-            }
+            if (canPlaceBbPiece(piece, r, c)) return true;
           }
         }
-      }
-      return false;
-    }
-
-    function checkBlockBlastGameOver() {
-      const remainingCount = bbTray.filter(p => p !== null).length;
-      if (remainingCount === 0 || bbIsGameOver) return false;
-
-      if (!hasAnyValidBbMove()) {
-        bbIsGameOver = true;
-        clearSavedBlockBlastState();
-        document.getElementById("bb-speech").textContent = "Yah, papan penuh!";
-        const mg = ensureMiniGameStats();
-        setTimeout(() => {
-          showMiniGameOverModal(
-            "blockblast",
-            bbScore,
-            `Tidak ada ruang tersisa di papan untuk ${remainingCount} balok di kanan!`,
-            `Rekor Tertinggi: ${mg.bbHigh} • Quiz Benar: ${bbQuizCorrect} soal`
-          );
-        }, 380);
-        return true;
-      }
-      return false;
-    }
-
-    // Drag & Drop Touch/Mouse Handler untuk Block Blast
-    [0, 1, 2].forEach(idx => {
-      const slot = document.getElementById(`bb-slot-${idx}`);
-      slot.addEventListener("pointerdown", e => {
-        if (bbIsGameOver) return;
-        const piece = bbTray[idx];
-        if (!piece) return;
-        e.preventDefault();
-        bbDragState = { trayIdx: idx, piece, targetR: null, targetC: null };
-        renderBbTray();
-
-        const floater = document.getElementById("bb-drag-floating");
-        const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
-        const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
-        const set = new Set(piece.cells.map(c => `${c[0]},${c[1]}`));
-        const cellPx = Math.floor((document.getElementById("bb-board").clientWidth - 55) / 8);
-
-        let html = "";
-        for (let r = 0; r < maxR; r++) {
-          for (let c = 0; c < maxC; c++) {
-            html += set.has(`${r},${c}`)
-              ? `<div class="bb-piece-block" style="width:${cellPx}px; height:${cellPx}px; background:${piece.color};"></div>`
-              : `<div style="width:${cellPx}px; height:${cellPx}px;"></div>`;
-          }
-        }
-        floater.style.display = "grid";
-        floater.style.gridTemplateColumns = `repeat(${maxC}, ${cellPx}px)`;
-        floater.innerHTML = html;
-        updateBbDragPosition(e.clientX, e.clientY);
+        return false;
       });
-    });
+    }
 
-    function updateBbDragPosition(clientX, clientY) {
+    function triggerBlockBlastGameOver() {
+      if (bbIsGameOver) return;
+      bbIsGameOver = true;
+      const finalScore = bbScore;
+      const mg = ensureMiniGameStats();
+      mg.bbHigh = Math.max(mg.bbHigh, finalScore);
+      clearSavedBlockBlastState();
+      updateMiniGamesHubHud();
+      showMiniGameOverModal(
+        "blockblast",
+        finalScore,
+        "Tidak ada ruang tersisa di papan 8×8 untuk balok berikutnya!",
+        `Rekor Block Blast Terbaik: ${mg.bbHigh} • Quiz Benar: ${bbQuizCorrect}`
+      );
+    }
+
+    function startBbDrag(e, slotIdx) {
+      if (bbIsGameOver) return;
+      const piece = bbTray[slotIdx];
+      if (!piece) return;
+      e.preventDefault();
+
+      const boardRect = document.getElementById("bb-board").getBoundingClientRect();
+      const cellSize = (boardRect.width - 55) / 8;
+      const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
+      const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
+      const cellSet = new Set(piece.cells.map(([r, c]) => `${r},${c}`));
+
+      const floatEl = document.getElementById("bb-drag-floating");
+      floatEl.style.display = "grid";
+      floatEl.style.gridTemplateColumns = `repeat(${maxC}, ${cellSize}px)`;
+      floatEl.style.gridTemplateRows = `repeat(${maxR}, ${cellSize}px)`;
+
+      let html = "";
+      for (let r = 0; r < maxR; r++) {
+        for (let c = 0; c < maxC; c++) {
+          if (cellSet.has(`${r},${c}`)) {
+            html += `<div class="bb-piece-block" style="width:${cellSize}px; height:${cellSize}px; background:${piece.color};"></div>`;
+          } else {
+            html += `<div style="width:${cellSize}px; height:${cellSize}px;"></div>`;
+          }
+        }
+      }
+      floatEl.innerHTML = html;
+      document.getElementById(`bb-slot-${slotIdx}`).style.opacity = "0.25";
+
+      bbDragState = { slotIdx, piece, cellSize, maxR, maxC, snapR: -1, snapC: -1 };
+      moveBbDrag(e.clientX, e.clientY);
+
+      window.addEventListener("pointermove", onBbPointerMove);
+      window.addEventListener("pointerup", onBbPointerUp);
+    }
+
+    function moveBbDrag(clientX, clientY) {
       if (!bbDragState) return;
-      const floater = document.getElementById("bb-drag-floating");
-      const rect = floater.getBoundingClientRect();
-      const offsetY = 58;
-      floater.style.left = `${clientX - rect.width / 2}px`;
-      floater.style.top = `${clientY - rect.height / 2 - offsetY}px`;
+      const { piece, cellSize, maxR, maxC } = bbDragState;
+      const floatEl = document.getElementById("bb-drag-floating");
+      const liftY = cellSize * 1.15;
+      const leftPx = clientX - (maxC * cellSize) / 2;
+      const topPx = clientY - (maxR * cellSize) / 2 - liftY;
+      floatEl.style.left = `${leftPx}px`;
+      floatEl.style.top = `${topPx}px`;
 
       const boardRect = document.getElementById("bb-board").getBoundingClientRect();
       const step = boardRect.width / 8;
-      const dropX = clientX - rect.width / 2 + step * 0.45;
-      const dropY = clientY - rect.height / 2 - offsetY + step * 0.45;
+      const r = Math.round((topPx - boardRect.top) / step);
+      const c = Math.round((leftPx - boardRect.left) / step);
 
-      const c = Math.floor((dropX - boardRect.left) / step);
-      const r = Math.floor((dropY - boardRect.top) / step);
-
-      if (canPlaceBbPiece(bbDragState.piece, r, c)) {
-        bbDragState.targetR = r;
-        bbDragState.targetC = c;
-        const ghost = bbDragState.piece.cells.map(([dr, dc]) => [r + dr, c + dc]);
-        renderBbBoard(ghost, bbDragState.piece.color);
+      if (canPlaceBbPiece(piece, r, c)) {
+        bbDragState.snapR = r;
+        bbDragState.snapC = c;
+        renderBbBoard(piece.cells.map(([dr, dc]) => [r + dr, c + dc]), piece.color);
       } else {
-        bbDragState.targetR = null;
-        bbDragState.targetC = null;
+        bbDragState.snapR = -1;
+        bbDragState.snapC = -1;
         renderBbBoard();
       }
     }
 
-    window.addEventListener("pointermove", e => {
-      if (bbDragState) updateBbDragPosition(e.clientX, e.clientY);
-    });
+    function onBbPointerMove(e) {
+      moveBbDrag(e.clientX, e.clientY);
+    }
 
-    window.addEventListener("pointerup", () => {
+    function onBbPointerUp() {
+      window.removeEventListener("pointermove", onBbPointerMove);
+      window.removeEventListener("pointerup", onBbPointerUp);
       if (!bbDragState) return;
-      const floater = document.getElementById("bb-drag-floating");
-      floater.style.display = "none";
 
-      const { trayIdx, piece, targetR, targetC } = bbDragState;
+      const { slotIdx, piece, snapR, snapC } = bbDragState;
+      document.getElementById("bb-drag-floating").style.display = "none";
+      document.getElementById(`bb-slot-${slotIdx}`).style.opacity = "1";
       bbDragState = null;
 
-      if (targetR !== null && targetC !== null && canPlaceBbPiece(piece, targetR, targetC)) {
-        MgSound.place();
-        piece.cells.forEach(([dr, dc]) => {
-          bbGrid[targetR + dr][targetC + dc] = piece.color;
-        });
-        bbTray[trayIdx] = null;
-        bbScore += piece.cells.length * 10;
-        bbPlacedCounter++;
-        unlockMgAchievement("first_block");
-
-        // Cek baris & kolom penuh
-        const fullRows = [];
-        const fullCols = [];
-        for (let r = 0; r < 8; r++) if (bbGrid[r].every(v => v !== null)) fullRows.push(r);
-        for (let c = 0; c < 8; c++) {
-          let ok = true;
-          for (let r = 0; r < 8; r++) if (bbGrid[r][c] === null) ok = false;
-          if (ok) fullCols.push(c);
-        }
-
-        const totalLines = fullRows.length + fullCols.length;
-        const clearedCoords = [];
-        if (totalLines > 0) {
-          MgSound.clear(totalLines);
-          fullRows.forEach(r => {
-            for (let c = 0; c < 8; c++) {
-              bbGrid[r][c] = null;
-              clearedCoords.push([r, c]);
-            }
-          });
-          fullCols.forEach(c => {
-            for (let r = 0; r < 8; r++) {
-              bbGrid[r][c] = null;
-              clearedCoords.push([r, c]);
-            }
-          });
-          bbScore += totalLines * 100 + (totalLines > 1 ? (totalLines - 1) * 50 : 0);
-          unlockMgAchievement("first_clear");
-          if (totalLines >= 2) unlockMgAchievement("combo_master");
-          document.getElementById("bb-speech").textContent = totalLines > 1 ? `COMBO ${totalLines}x! Keren!` : "Mantap! Baris hancur!";
-        } else {
-          document.getElementById("bb-speech").textContent = "Bagus! Lanjutkan!";
-        }
-
-        if (bbScore >= 500) unlockMgAchievement("score_500");
-        if (bbScore >= 1000) unlockMgAchievement("score_1000");
-
-        if (bbTray.every(p => p === null)) refillBbTray();
-        renderBbBoard();
-        if (clearedCoords.length > 0) triggerBbClearFx(clearedCoords);
-        renderBbTray();
-        updateBbHud();
-        saveBlockBlastState();
-
-        if (bbPlacedCounter % 5 === 0) {
-          setTimeout(() => {
-            triggerMiniGameQuiz(isRight => {
-              if (isRight) {
-                bbScore += 150;
-                bbQuizCorrect++;
-                document.getElementById("bb-speech").textContent = "Jenius! +150 Poin!";
-                if (bbQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
-                if (bbScore >= 500) unlockMgAchievement("score_500");
-                if (bbScore >= 1000) unlockMgAchievement("score_1000");
-                updateBbHud();
-              } else {
-                document.getElementById("bb-speech").textContent = "Semangat terus!";
-              }
-              saveBlockBlastState();
-              checkBlockBlastGameOver();
-            });
-          }, 260);
-        } else {
-          checkBlockBlastGameOver();
-        }
+      if (snapR >= 0 && snapC >= 0 && canPlaceBbPiece(piece, snapR, snapC)) {
+        placeBbPiece(slotIdx, piece, snapR, snapC);
       } else {
         renderBbBoard();
-        renderBbTray();
       }
-    });
+    }
+
+    function placeBbPiece(slotIdx, piece, startR, startC) {
+      piece.cells.forEach(([dr, dc]) => {
+        bbGrid[startR + dr][startC + dc] = piece.color;
+      });
+      bbTray[slotIdx] = null;
+      bbScore += piece.cells.length * 10;
+      bbPlacedCounter++;
+      MgSound.place();
+      unlockMgAchievement("first_block");
+
+      if (bbTray.every(p => p === null)) {
+        refillBbTray();
+      }
+
+      const fullRows = [];
+      const fullCols = [];
+      for (let r = 0; r < 8; r++) {
+        if (bbGrid[r].every(cell => cell !== null)) fullRows.push(r);
+      }
+      for (let c = 0; c < 8; c++) {
+        if (bbGrid.every(row => row[c] !== null)) fullCols.push(c);
+      }
+
+      const clearedLines = fullRows.length + fullCols.length;
+      if (clearedLines > 0) {
+        const clearedCoords = [];
+        fullRows.forEach(r => {
+          for (let c = 0; c < 8; c++) {
+            clearedCoords.push([r, c]);
+            bbGrid[r][c] = null;
+          }
+        });
+        fullCols.forEach(c => {
+          for (let r = 0; r < 8; r++) {
+            clearedCoords.push([r, c]);
+            bbGrid[r][c] = null;
+          }
+        });
+
+        bbScore += clearedLines * 100 + (clearedLines > 1 ? clearedLines * 50 : 0);
+        MgSound.clear(clearedLines);
+        unlockMgAchievement("first_clear");
+        if (clearedLines >= 2) unlockMgAchievement("combo_master");
+
+        document.getElementById("bb-speech").textContent = clearedLines >= 2 ? `COMBO x${clearedLines}!` : "Mantap! Baris hancur!";
+        document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
+        setTimeout(() => {
+          document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
+        }, 1200);
+
+        renderBbBoard();
+        clearedCoords.forEach(([r, c]) => {
+          const cellEl = document.querySelector(`#bb-board .bb-cell[data-r="${r}"][data-c="${c}"]`);
+          if (cellEl) {
+            const fx = document.createElement("div");
+            fx.className = "bb-cell-clear-fx";
+            cellEl.appendChild(fx);
+          }
+        });
+      } else {
+        renderBbBoard();
+      }
+
+      renderBbTray();
+      updateBbHud();
+
+      if (bbPlacedCounter % 5 === 0) {
+        saveBlockBlastState();
+        triggerMiniGameQuiz((isRight) => {
+          if (isRight) {
+            bbScore += 150;
+            bbQuizCorrect++;
+            document.getElementById("bb-speech").textContent = "Jawaban benar +150!";
+            if (bbQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
+            updateBbHud();
+          }
+          if (!hasAnyValidBbMove()) {
+            triggerBlockBlastGameOver();
+          } else {
+            saveBlockBlastState();
+          }
+        });
+        return;
+      }
+
+      if (!hasAnyValidBbMove()) {
+        triggerBlockBlastGameOver();
+      } else {
+        saveBlockBlastState();
+      }
+    }
+
+    function updateBbHud() {
+      const mg = ensureMiniGameStats();
+      mg.bbHigh = Math.max(mg.bbHigh, bbScore);
+      saveCurrentUser();
+
+      if (bbScore >= 500) unlockMgAchievement("score_500");
+      if (bbScore >= 1000) unlockMgAchievement("score_1000");
+
+      document.getElementById("bb-score-val").textContent = bbScore;
+      document.getElementById("bb-high-val").textContent = mg.bbHigh;
+      document.getElementById("bb-quiz-val").textContent = bbQuizCorrect;
+      const rem = 5 - (bbPlacedCounter % 5);
+      document.getElementById("bb-next-quiz").textContent = `Quiz dalam ${rem} blok lagi`;
+    }
 
     // =========================================================================
-    // MINI GAME 2: DINO SPACE SHOOTER (METEOR KECIL LEBIH LAMBAT)
+    // MINI GAME 2: DINO SPACE SHOOTER (METEOR EMAS = KUIS)
     // =========================================================================
-    let shLoopId = null;
+    let shRafId = null;
+    let shRunning = false;
     let shPaused = false;
-    let shPlayerY = 0.5;
-    let shKeys = { up: false, down: false };
+    let shDinoY = 0.5;
+    let shLives = 3;
+    let shScore = 0;
+    let shQuizRight = 0;
     let shBullets = [];
     let shMeteors = [];
     let shParticles = [];
     let shStars = [];
-    let shScore = 0;
-    let shLives = 3;
-    let shQuizCorrect = 0;
-    let shLastFire = 0;
-    let shLastSpawn = 0;
+    let shKeys = { up: false, down: false };
+    let shFireTimer = 0;
+    let shSpawnTimer = 0;
+    let shSpawnCount = 0;
 
     function startShooterGame() {
-      activeMiniGameType = "shooter";
       navigateTo("shooter");
       const mg = ensureMiniGameStats();
+      const canvas = document.getElementById("shooter-canvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
 
-      shPaused = false;
-      shPlayerY = 0.5;
+      shDinoY = 0.5;
+      shLives = 3;
+      shScore = 0;
+      shQuizRight = 0;
       shBullets = [];
       shMeteors = [];
       shParticles = [];
-      shScore = 0;
-      shLives = 3;
-      shQuizCorrect = 0;
-      shLastFire = 0;
-      shLastSpawn = performance.now();
-
       shStars = Array.from({ length: 42 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 1 + Math.random() * 2,
-        v: 0.001 + Math.random() * 0.0025
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1 + Math.random() * 2.2,
+        spd: 1.5 + Math.random() * 3
       }));
 
-      const dinoEl = document.getElementById("shooter-dino-overlay");
-      dinoEl.innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
-      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = Kuis (${getMiniGameQuizModeLabel(mg.quizMode)})`;
+      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = Kuis ${getMiniGameQuizModeLabel(mg.quizMode)}`;
+      document.getElementById("shooter-dino-overlay").innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
       updateShooterHud();
 
-      stopShooterLoop();
-      shLoopId = requestAnimationFrame(shooterFrame);
+      shRunning = true;
+      shPaused = false;
+      window.addEventListener("keydown", onShooterKeyDown);
+      window.addEventListener("keyup", onShooterKeyUp);
+      canvas.onpointermove = (e) => {
+        if (!shRunning || shPaused) return;
+        shDinoY = Math.min(Math.max(e.clientY / canvas.height, 0.12), 0.88);
+      };
+
+      let lastTime = performance.now();
+      function loop(now) {
+        if (!shRunning) return;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        if (!shPaused) updateAndDrawShooter(canvas, dt);
+        shRafId = requestAnimationFrame(loop);
+      }
+      shRafId = requestAnimationFrame(loop);
     }
 
     function stopShooterLoop() {
-      if (shLoopId) {
-        cancelAnimationFrame(shLoopId);
-        shLoopId = null;
-      }
+      shRunning = false;
+      if (shRafId) cancelAnimationFrame(shRafId);
+      window.removeEventListener("keydown", onShooterKeyDown);
+      window.removeEventListener("keyup", onShooterKeyUp);
     }
 
     function exitShooterGame() {
@@ -3933,230 +4388,198 @@
       navigateTo("minigames");
     }
 
+    function onShooterKeyDown(e) {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = true;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = true;
+    }
+    function onShooterKeyUp(e) {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = false;
+    }
+
     function updateShooterHud() {
       const mg = ensureMiniGameStats();
-      if (shScore > mg.shHigh) {
-        mg.shHigh = shScore;
-        saveCurrentUser();
-      }
+      mg.shHigh = Math.max(mg.shHigh, shScore);
+      saveCurrentUser();
+      if (shScore >= 500) unlockMgAchievement("score_500");
+      if (shScore >= 1000) unlockMgAchievement("score_1000");
+
       document.getElementById("sh-score-val").textContent = shScore;
       document.getElementById("sh-lives-val").textContent = "♥".repeat(Math.max(0, shLives));
     }
 
-    function shooterFrame(now) {
-      if (!document.getElementById("screen-shooter").classList.contains("active")) return;
-      const canvas = document.getElementById("shooter-canvas");
-      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+    function updateAndDrawShooter(canvas, dt) {
       const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
+      const w = canvas.width;
+      const h = canvas.height;
 
-      if (!shPaused) {
-        if (shKeys.up) shPlayerY = Math.max(0.14, shPlayerY - 0.014);
-        if (shKeys.down) shPlayerY = Math.min(0.88, shPlayerY + 0.014);
+      if (shKeys.up) shDinoY = Math.max(0.12, shDinoY - 0.75 * dt);
+      if (shKeys.down) shDinoY = Math.min(0.88, shDinoY + 0.75 * dt);
 
-        if (now - shLastFire > 235) {
-          shBullets.push({ x: 0.13, y: shPlayerY });
-          MgSound.shoot();
-          shLastFire = now;
-        }
+      const dinoX = w * 0.095;
+      const dinoCenterY = shDinoY * h;
+      const overlay = document.getElementById("shooter-dino-overlay");
+      overlay.style.top = `${dinoCenterY}px`;
 
-        const spawnInterval = Math.max(680, 1280 - shScore * 0.3);
-        if (now - shLastSpawn > spawnInterval) {
-          const isQuiz = Math.random() < 0.25;
-          const meteorSpeed = isQuiz
-            ? 0.0036
-            : (0.0028 + Math.random() * 0.0024 + Math.min(shScore / 350000, 0.0012));
+      shFireTimer += dt;
+      if (shFireTimer >= 0.24) {
+        shFireTimer = 0;
+        shBullets.push({ x: dinoX + 34, y: dinoCenterY + 4, r: 9 });
+        MgSound.shoot();
+      }
 
-          shMeteors.push({
-            x: 1.05,
-            y: 0.15 + Math.random() * 0.72,
-            r: isQuiz ? 28 : (18 + Math.random() * 14),
-            vx: meteorSpeed,
-            hp: isQuiz ? 2 : 1,
-            isQuiz
-          });
-          shLastSpawn = now;
-        }
-
-        shStars.forEach(s => {
-          s.x -= s.v;
-          if (s.x < 0) s.x = 1;
+      shSpawnTimer += dt;
+      const interval = Math.max(0.55, 1.35 - shScore / 2200);
+      if (shSpawnTimer >= interval) {
+        shSpawnTimer = 0;
+        shSpawnCount++;
+        const isGolden = shSpawnCount % 4 === 0;
+        const radius = isGolden ? 31 : (22 + Math.random() * 14);
+        shMeteors.push({
+          x: w + 40,
+          y: 75 + Math.random() * (h - 150),
+          r: radius,
+          vx: (210 + Math.min(shScore * 0.14, 240)) * (isGolden ? 0.9 : 1),
+          hp: isGolden ? 2 : (radius > 30 ? 2 : 1),
+          isGolden,
+          rot: 0
         });
+      }
 
-        shBullets.forEach(b => b.x += 0.022);
-        shBullets = shBullets.filter(b => b.x < 1.05);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      shStars.forEach(s => {
+        s.x -= s.spd * 60 * dt;
+        if (s.x < 0) { s.x = w; s.y = Math.random() * h; }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
-        shMeteors.forEach(m => m.x -= m.vx);
+      shBullets.forEach(b => {
+        b.x += 620 * dt;
+        const grad = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r * 1.4);
+        grad.addColorStop(0, "#FFFFFF");
+        grad.addColorStop(0.5, "#FFD600");
+        grad.addColorStop(1, "rgba(255, 107, 0, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      shBullets = shBullets.filter(b => b.x < w + 30);
 
-        // Deteksi tabrakan peluru & meteor
-        for (let bi = shBullets.length - 1; bi >= 0; bi--) {
-          const b = shBullets[bi];
-          const bx = b.x * W;
-          const by = b.y * H;
-          for (let mi = shMeteors.length - 1; mi >= 0; mi--) {
-            const m = shMeteors[mi];
-            const mx = m.x * W;
-            const my = m.y * H;
-            if (Math.hypot(bx - mx, by - my) < m.r + 12) {
-              shBullets.splice(bi, 1);
-              m.hp--;
-              for (let k = 0; k < 7; k++) {
-                shParticles.push({
-                  x: mx, y: my,
-                  vx: (Math.random() - 0.5) * 6,
-                  vy: (Math.random() - 0.5) * 6,
-                  color: m.isQuiz ? "#FFD600" : "#FF9F1C",
-                  life: 18
+      for (let i = shMeteors.length - 1; i >= 0; i--) {
+        const m = shMeteors[i];
+        m.x -= m.vx * dt;
+        m.rot += 1.6 * dt;
+
+        let destroyed = false;
+        for (let j = shBullets.length - 1; j >= 0; j--) {
+          const b = shBullets[j];
+          if (Math.hypot(m.x - b.x, m.y - b.y) < m.r + b.r) {
+            shBullets.splice(j, 1);
+            m.hp--;
+            MgSound.hit(m.hp <= 0);
+            for (let k = 0; k < 8; k++) {
+              const ang = Math.random() * Math.PI * 2;
+              shParticles.push({
+                x: b.x, y: b.y,
+                vx: Math.cos(ang) * 140, vy: Math.sin(ang) * 140,
+                life: 0.35, color: m.isGolden ? "#FFD600" : "#FF8A65"
+              });
+            }
+            if (m.hp <= 0) {
+              destroyed = true;
+              shScore += m.isGolden ? 100 : 30;
+              updateShooterHud();
+              if (m.isGolden) {
+                shPaused = true;
+                triggerMiniGameQuiz((isRight) => {
+                  if (isRight) {
+                    shScore += 150;
+                    shQuizRight++;
+                    if (shQuizRight >= 3) unlockMgAchievement("quiz_whiz");
+                    updateShooterHud();
+                  }
+                  shPaused = false;
                 });
               }
-              if (m.hp <= 0) {
-                MgSound.hit(true);
-                shMeteors.splice(mi, 1);
-                if (m.isQuiz) {
-                  shPaused = true;
-                  triggerMiniGameQuiz(isRight => {
-                    if (isRight) {
-                      shScore += 150;
-                      shQuizCorrect++;
-                      if (shQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
-                    } else {
-                      shScore += 25;
-                    }
-                    if (shScore >= 500) unlockMgAchievement("score_500");
-                    if (shScore >= 1000) unlockMgAchievement("score_1000");
-                    updateShooterHud();
-                    shPaused = false;
-                  });
-                } else {
-                  shScore += 25;
-                  if (shScore >= 500) unlockMgAchievement("score_500");
-                  if (shScore >= 1000) unlockMgAchievement("score_1000");
-                  updateShooterHud();
-                }
-              } else {
-                MgSound.hit(false);
-              }
-              break;
             }
+            break;
           }
         }
 
-        // Deteksi meteor menabrak Dino / lolos ke kiri
-        const px = 0.095 * W;
-        const py = shPlayerY * H;
-        for (let mi = shMeteors.length - 1; mi >= 0; mi--) {
-          const m = shMeteors[mi];
-          const mx = m.x * W;
-          const my = m.y * H;
-          if (Math.hypot(px - mx, py - my) < m.r + 28 || m.x < -0.04) {
-            shMeteors.splice(mi, 1);
-            shLives--;
-            MgSound.damage();
-            updateShooterHud();
-            if (shLives <= 0) {
-              stopShooterLoop();
-              const mg = ensureMiniGameStats();
-              showMiniGameOverModal(
-                "shooter",
-                shScore,
-                "Nyawa Dino luar angkasa telah habis!",
-                `Rekor Tertinggi: ${mg.shHigh} • Quiz Bonus Benar: ${shQuizCorrect}`
-              );
-              return;
-            }
-          }
+        if (destroyed) {
+          shMeteors.splice(i, 1);
+          continue;
         }
 
-        shParticles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
-        shParticles = shParticles.filter(p => p.life > 0);
-      }
+        if (Math.hypot(m.x - dinoX, m.y - dinoCenterY) < m.r + 28) {
+          shMeteors.splice(i, 1);
+          shLives--;
+          MgSound.damage();
+          updateShooterHud();
+          if (shLives <= 0) {
+            const finalShooterScore = shScore;
+            const mg = ensureMiniGameStats();
+            stopShooterLoop();
+            showMiniGameOverModal(
+              "shooter",
+              finalShooterScore,
+              "Nyawa Dino habis karena tertabrak meteor!",
+              `Rekor Dino Shooter Terbaik: ${mg.shHigh}`
+            );
+            return;
+          }
+          continue;
+        }
 
-      // Render Canvas
-      ctx.clearRect(0, 0, W, H);
-      shStars.forEach(s => {
-        ctx.fillStyle = "rgba(255,255,255,0.6)";
-        ctx.beginPath();
-        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
+        if (m.x < -50) {
+          shMeteors.splice(i, 1);
+          continue;
+        }
 
-      // Bola api Dino
-      shBullets.forEach(b => {
-        const bx = b.x * W;
-        const by = b.y * H;
-        ctx.fillStyle = "#FF6B35";
-        ctx.beginPath();
-        ctx.arc(bx, by, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#FFF58C";
-        ctx.beginPath();
-        ctx.arc(bx + 3, by, 5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Meteor
-      shMeteors.forEach(m => {
-        const mx = m.x * W;
-        const my = m.y * H;
-        ctx.fillStyle = m.isQuiz ? "#FFD600" : "#8E6C88";
-        ctx.beginPath();
-        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.save();
+        ctx.translate(m.x, m.y);
+        ctx.rotate(m.rot);
+        ctx.fillStyle = m.isGolden ? "#FFD600" : "#8D6E63";
+        ctx.strokeStyle = m.isGolden ? "#FFFFFF" : "#4E342E";
         ctx.lineWidth = 3;
-        ctx.strokeStyle = m.isQuiz ? "#FFF58C" : "#4A2C47";
+        ctx.beginPath();
+        ctx.arc(0, 0, m.r, 0, Math.PI * 2);
+        ctx.fill();
         ctx.stroke();
-
-        if (m.isQuiz) {
+        ctx.rotate(-m.rot);
+        if (m.isGolden) {
           ctx.fillStyle = "#310A49";
           ctx.font = "900 22px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("?", mx, my + 1);
+          ctx.fillText("?", 0, 2);
         }
-      });
+        ctx.restore();
+      }
 
-      // Partikel Ledakan
-      shParticles.forEach(p => {
+      for (let i = shParticles.length - 1; i >= 0; i--) {
+        const p = shParticles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) { shParticles.splice(i, 1); continue; }
         ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life / 0.35);
         ctx.beginPath();
         ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
         ctx.fill();
-      });
-
-      const dinoEl = document.getElementById("shooter-dino-overlay");
-      dinoEl.style.top = `${shPlayerY * 100}%`;
-
-      shLoopId = requestAnimationFrame(shooterFrame);
+        ctx.globalAlpha = 1;
+      }
     }
 
-    // Kontrol Keyboard & Touch/Drag untuk Dino Shooter
-    window.addEventListener("keydown", e => {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = true;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = true;
-    });
-    window.addEventListener("keyup", e => {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = false;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = false;
-    });
-
-    const shCanvas = document.getElementById("shooter-canvas");
-    shCanvas.addEventListener("pointermove", e => {
-      if (e.buttons > 0 || e.pointerType === "touch") {
-        shPlayerY = Math.min(0.88, Math.max(0.14, e.clientY / window.innerHeight));
-      }
-    });
-    shCanvas.addEventListener("pointerdown", e => {
-      shPlayerY = Math.min(0.88, Math.max(0.14, e.clientY / window.innerHeight));
-    });
-
     // =========================================================================
-    // APP BOOTSTRAP
+    // BOOTSTRAP APP ON LOAD
     // =========================================================================
-    (function boot() {
+    window.addEventListener("DOMContentLoaded", () => {
       const savedUsername = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
       const all = loadAccounts();
       if (savedUsername && all[savedUsername]) {
@@ -4165,7 +4588,7 @@
       } else {
         navigateTo("auth");
       }
-    })();
+    });
   </script>
 </body>
 </html>
