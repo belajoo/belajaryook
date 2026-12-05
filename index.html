@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Belajoo" />
   <link rel="apple-touch-icon" href="images/logo_belajoo.png" />
-  <title>Belajoo - Belajar SD Kelas 1–6 & Gaya Dino!</title>
+  <title>Belajoo - Belajar SMA Kelas X (Fase E) & Gaya Dino!</title>
   <style>
     :root {
       --bg-purple: #671398;
@@ -59,7 +59,6 @@
       background-color: var(--cream-bg);
     }
 
-    /* Portrait Hint Overlay for Phones */
     #rotate-warning {
       display: none;
       position: fixed;
@@ -312,7 +311,9 @@
       position: absolute;
       left: -65px;
       bottom: -145px;
+      width: auto;
       height: 118vh;
+      max-width: none;
       max-height: 860px;
       object-fit: contain;
       cursor: pointer;
@@ -322,7 +323,9 @@
       .home-mascot {
         left: -8vw;
         bottom: -16vh;
+        width: auto;
         height: min(128vh, 84vw);
+        max-width: none;
         max-height: none;
       }
       .home-greeting {
@@ -441,7 +444,6 @@
       z-index: 20;
       pointer-events: auto;
       cursor: pointer;
-      transition: transform 0.08s linear;
     }
 
     /* ================= SIDEBAR LAYOUT (MATERI, QUIZ, FLASHCARD) ================= */
@@ -452,10 +454,10 @@
       background: var(--cream-bg);
     }
     .sidebar {
-      width: 205px;
+      width: 225px;
       height: 100%;
       background: var(--bg-purple);
-      padding: 16px 0;
+      padding: 12px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -472,7 +474,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 14px;
+      padding: 2px 14px 8px 14px;
+      flex-shrink: 0;
     }
     .hamburger-btn {
       width: 34px;
@@ -487,10 +490,15 @@
       align-items: center;
       justify-content: center;
     }
+    #sidebar-mapel-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 6px;
+    }
     .mapel-item {
-      padding: 12px 18px;
+      padding: 9px 18px;
       color: #fff;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 500;
       cursor: pointer;
     }
@@ -499,7 +507,7 @@
       font-weight: 800;
     }
     .sidebar-home-btn {
-      margin: 0 16px;
+      margin: 6px 16px 0 16px;
       padding: 8px 12px;
       border-radius: 50px;
       background: rgba(255, 255, 255, 0.16);
@@ -507,10 +515,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       border: none;
+      flex-shrink: 0;
     }
 
     .main-area {
@@ -547,7 +556,7 @@
       gap: 6px;
     }
 
-    /* ================= JENJANG SELECTION GRID (MATERI, QUIZ, FLASHCARD) ================= */
+    /* ================= BAB / TOPIK SELECTION GRID ================= */
     .jenjang-container {
       position: relative;
       width: 100%;
@@ -568,11 +577,11 @@
     }
     .jenjang-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       align-content: start;
       align-items: start;
       gap: 16px;
-      padding-bottom: 12px;
+      padding-bottom: 16px;
     }
     .jenjang-card {
       background: #fff;
@@ -607,7 +616,7 @@
       color: #fff;
       padding: 4px 12px;
       border-radius: 50px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
     }
     .status-chip {
@@ -647,6 +656,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 10px;
     }
     .ganti-kelas-btn {
       background: var(--yellow-fill);
@@ -657,6 +667,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* ================= MATERI VIEW ================= */
@@ -670,14 +681,14 @@
     }
     .materi-title {
       color: var(--text-dark);
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 800;
       margin: 4px 0 14px 0;
     }
     .materi-body {
       color: var(--body-text);
-      font-size: 16.5px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.68;
       white-space: pre-line;
     }
     .btn-green-pill {
@@ -709,7 +720,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 18px 36px;
+      padding: 16px 36px;
       overflow: hidden;
     }
     .sidebar.collapsed + .main-area .quiz-container {
@@ -720,20 +731,21 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       padding-right: 95px;
+      padding-top: 4px;
     }
     .quiz-question-row {
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .quiz-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 18px;
-      padding-left: 28px;
+      gap: 10px 14px;
+      padding-left: 24px;
     }
     .quiz-option-pill {
       display: flex;
@@ -741,8 +753,8 @@
       gap: 10px;
       background: #FFF89A;
       border: 2px solid transparent;
-      border-radius: 50px;
-      padding: 6px 14px 6px 6px;
+      border-radius: 22px;
+      padding: 7px 14px 7px 8px;
       cursor: pointer;
       transition: transform 0.1s;
     }
@@ -759,13 +771,13 @@
       opacity: 0.6;
     }
     .option-letter {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #FDE64B;
       color: var(--text-dark);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -778,6 +790,17 @@
     .quiz-option-pill.wrong .option-letter {
       background: #E53935;
       color: #fff;
+    }
+    .quiz-pembahasan-box {
+      margin-top: 12px;
+      margin-left: 24px;
+      background: #E8F5E9;
+      border-left: 4px solid #2E7D32;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #1B5E20;
+      line-height: 1.45;
     }
 
     .nav-footer-bar {
@@ -841,7 +864,7 @@
     }
     .flashcard-wrapper {
       position: relative;
-      width: 72%;
+      width: 74%;
       height: 84%;
       cursor: pointer;
     }
@@ -957,42 +980,45 @@
       object-fit: contain;
     }
 
-    .kelas-filter-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 0;
-    }
-    .kelas-filter-pill {
-      padding: 5px 13px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 1.5px solid var(--yellow-border);
-      background: #FFF89A;
-      color: var(--text-dark);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .kelas-filter-pill.active {
-      background: var(--bg-purple);
-      border-color: var(--bg-purple);
-      color: #fff;
-    }
-
     /* ================= MINI GAMES HUB, BLOCK BLAST & SHOOTER ================= */
     #screen-minigames {
       flex-direction: column;
       background: radial-gradient(circle at center, var(--bg-purple-light), var(--bg-purple));
       color: #fff;
-      padding: 20px 32px;
+      padding: 18px 32px;
       justify-content: space-between;
     }
     .mg-hub-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    .mg-mode-selector {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 245, 140, 0.55);
+      border-radius: 50px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .mg-mode-pill {
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mg-mode-pill.active {
+      background: var(--yellow-fill);
+      color: var(--text-dark);
     }
     .mg-cards-row {
       display: grid;
@@ -1009,11 +1035,11 @@
       color: var(--text-dark);
       border: 3.5px solid var(--yellow-border);
       border-radius: 26px;
-      padding: 24px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: transform 0.16s ease;
@@ -1042,7 +1068,7 @@
       background: #310A49;
       border: 2.5px solid var(--yellow-fill);
       border-radius: 22px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
     }
     .bb-board-wrap {
@@ -1144,6 +1170,7 @@
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
+      gap: 8px;
     }
     .shooter-hud > * { pointer-events: auto; }
     #shooter-dino-overlay {
@@ -1181,7 +1208,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 1100;
     }
     .mg-modal-overlay.show { display: flex; }
@@ -1190,8 +1217,10 @@
       color: var(--text-dark);
       border: 3.5px solid var(--yellow-border);
       border-radius: 26px;
-      padding: 22px 26px;
-      max-width: 600px;
+      padding: 20px 24px;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
       width: 100%;
       text-align: center;
     }
@@ -1199,14 +1228,14 @@
       width: 100%;
       background: #F3ECF8;
       border: 2px solid var(--yellow-border);
-      border-radius: 50px;
-      padding: 10px 16px;
-      font-size: 14.5px;
+      border-radius: 18px;
+      padding: 9px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-dark);
       text-align: left;
       cursor: pointer;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: flex;
       gap: 10px;
     }
@@ -1238,7 +1267,7 @@
       <div class="auth-left">
         <div style="text-align: center; position: relative; z-index: 2;">
           <img src="images/text_belajoo.png" alt="Belajoo" style="height: 58px; object-fit: contain;" />
-          <div style="font-size: 12.5px; opacity: 0.9; margin-top: 4px;">Belajar SD Kelas 1–6 & Gaya Dino!</div>
+          <div style="font-size: 12.5px; opacity: 0.9; margin-top: 4px;">Belajar SMA Kelas X (Fase E) & Gaya Dino!</div>
         </div>
         <div id="auth-saved-container" class="auth-saved-list"></div>
         <div style="font-size: 11px; opacity: 0.72; position: relative; z-index: 2;">100% Offline • Tersimpan di Safari/Perangkat</div>
@@ -1295,12 +1324,11 @@
     <div id="screen-study" class="screen">
       <div class="workspace-layout">
         <div id="study-sidebar" class="sidebar">
-          <div>
+          <div style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
             <div class="sidebar-top-bar">
               <button class="hamburger-btn" onclick="toggleSidebar(false)">☰</button>
-              <img src="images/text_belajoo.png" alt="Belajoo" style="height: 34px; cursor: pointer;" onclick="navigateTo('home')" />
+              <img src="images/text_belajoo.png" alt="Belajoo" style="height: 32px; cursor: pointer;" onclick="navigateTo('home')" />
             </div>
-            <div style="height: 14px;"></div>
             <div id="sidebar-mapel-list"></div>
           </div>
 
@@ -1317,15 +1345,15 @@
             <button class="float-pill-btn" onclick="navigateTo('home')">← Home</button>
           </div>
 
-          <!-- Sub-view A: Jenjang Selection (Kelas 1 - 6) -->
+          <!-- Sub-view A: Pemilihan Bab / Paket Kelas X SMA -->
           <div id="view-jenjang" class="jenjang-container" style="display: none;">
             <div class="jenjang-header">
               <div>
-                <h2 style="margin: 0; color: var(--text-dark); font-size: 26px; font-weight: 800;">Pilih Jenjang Kelas SD</h2>
-                <div id="jenjang-subtitle" style="color: #6A5875; font-size: 13.5px; font-weight: 600;">Materi Belajar • Matematika</div>
+                <h2 id="jenjang-title" style="margin: 0; color: var(--text-dark); font-size: 24px; font-weight: 800;">Pilih Bab / Paket Kelas X SMA</h2>
+                <div id="jenjang-subtitle" style="color: #6A5875; font-size: 13.5px; font-weight: 600;">Materi Belajar • Fisika (Fase E)</div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <div id="jenjang-bubble" class="speech-bubble" style="font-size: 12px; padding: 5px 12px;">Mau belajar kelas berapa?</div>
+                <div id="jenjang-bubble" class="speech-bubble" style="font-size: 12px; padding: 5px 12px;">Mau belajar bab mana?</div>
                 <div id="jenjang-dino-anchor" class="jenjang-dino-anchor"></div>
               </div>
             </div>
@@ -1338,8 +1366,8 @@
           <div id="view-materi" style="display: none; flex: 1; flex-direction: column; overflow: hidden; position: relative;">
             <div class="materi-scroll" id="materi-scroll-box">
               <div class="active-jenjang-bar">
-                <span id="materi-badge-info" class="kelas-chip">Matematika • Kelas 1 SD</span>
-                <button class="ganti-kelas-btn" onclick="resetSelectedKelas()">← Ganti Kelas</button>
+                <span id="materi-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
+                <button class="ganti-kelas-btn" onclick="resetSelectedBab()">← Ganti Bab</button>
               </div>
               <h1 id="materi-judul" class="materi-title"></h1>
               <div id="materi-isi" class="materi-body"></div>
@@ -1352,16 +1380,17 @@
           <div id="view-quiz" class="quiz-container" style="display: none; position: relative;">
             <div id="quiz-active-area" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
               <div class="active-jenjang-bar">
-                <span id="quiz-badge-info" class="kelas-chip">Matematika • Kelas 1 SD</span>
-                <button class="ganti-kelas-btn" onclick="resetSelectedKelas()">← Ganti Kelas</button>
+                <span id="quiz-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
+                <button class="ganti-kelas-btn" onclick="resetSelectedBab()">← Pilih Mapel</button>
               </div>
 
               <div class="quiz-body">
                 <div class="quiz-question-row">
-                  <div id="quiz-q-num" style="color: var(--text-dark); font-size: 24px; font-weight: 800;">1)</div>
-                  <div id="quiz-q-text" style="color: #3E2D47; font-size: 18px; font-weight: 600; line-height: 1.4;"></div>
+                  <div id="quiz-q-num" style="color: var(--text-dark); font-size: 22px; font-weight: 800;">1)</div>
+                  <div id="quiz-q-text" style="color: #3E2D47; font-size: 16.5px; font-weight: 600; line-height: 1.45;"></div>
                 </div>
                 <div id="quiz-options-grid" class="quiz-options-grid"></div>
+                <div id="quiz-pembahasan-box" class="quiz-pembahasan-box" style="display: none;"></div>
               </div>
 
               <div class="nav-footer-bar">
@@ -1379,13 +1408,13 @@
             <div id="quiz-result-area" style="display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
               <div id="quiz-result-bubble" class="speech-bubble" style="font-size: 13px; padding: 5px 14px; margin-bottom: 8px;">Yeay! Hebat banget!</div>
               <div id="quiz-result-dino" style="width: 105px; height: 105px;"></div>
-              <h2 id="quiz-result-title" style="margin: 8px 0 4px 0; color: var(--text-dark); font-size: 23px; font-weight: 800;"></h2>
+              <h2 id="quiz-result-title" style="margin: 8px 0 4px 0; color: var(--text-dark); font-size: 22px; font-weight: 800;"></h2>
               <div id="quiz-result-score" style="font-size: 36px; font-weight: 900; color: var(--bg-purple);">Skor Kamu: 100</div>
               <div id="quiz-result-detail" style="color: #4A3D52; font-size: 14px; font-weight: 600; margin: 4px 0 18px 0;"></div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
                 <button class="btn-green-nav" style="width: auto; padding: 0 20px;" onclick="retryQuiz(false)">Ulangi Quiz</button>
                 <button class="ganti-kelas-btn" style="height: 42px; padding: 0 20px; font-size: 14px;" onclick="retryQuiz(true)">Acak Soal</button>
-                <button class="btn-pink" style="width: auto; padding: 0 20px;" onclick="resetSelectedKelas()">Ganti Kelas</button>
+                <button class="btn-pink" style="width: auto; padding: 0 20px;" onclick="resetSelectedBab()">Pilih Mapel Lain</button>
               </div>
             </div>
           </div>
@@ -1393,8 +1422,8 @@
           <!-- Sub-view D: Flashcard Content -->
           <div id="view-flashcard" class="quiz-container" style="display: none; position: relative;">
             <div class="active-jenjang-bar">
-              <span id="flash-badge-info" class="kelas-chip">Matematika • Kelas 1 SD</span>
-              <button class="ganti-kelas-btn" onclick="resetSelectedKelas()">← Ganti Kelas</button>
+              <span id="flash-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
+              <button class="ganti-kelas-btn" onclick="resetSelectedBab()">← Pilih Mapel</button>
             </div>
 
             <div class="flashcard-stage">
@@ -1403,13 +1432,13 @@
                 <div id="flashcard-inner" class="flashcard-inner">
                   <div class="flashcard-face flashcard-front">
                     <div id="flash-front-topic" style="align-self: flex-end; font-size: 13px; font-weight: 700; color: #3E2D47;"></div>
-                    <div id="flash-front-text" style="font-size: 20px; font-weight: 700; color: #3E2D47; line-height: 1.45; padding: 0 12px;"></div>
-                    <div style="font-size: 13px; font-weight: 600; color: #3E2D47;">Tap untuk melihat jawaban</div>
+                    <div id="flash-front-text" style="font-size: 19px; font-weight: 700; color: #3E2D47; line-height: 1.45; padding: 0 12px;"></div>
+                    <div style="font-size: 13px; font-weight: 600; color: #3E2D47;">Tap untuk melihat konsep &amp; pembahasan</div>
                   </div>
                   <div class="flashcard-face flashcard-back">
                     <div id="flash-back-topic" style="align-self: flex-end; font-size: 13px; font-weight: 700; color: #3E2D47;"></div>
-                    <div id="flash-back-text" style="font-size: 17.5px; font-weight: 700; color: #3E2D47; line-height: 1.45; padding: 0 12px;"></div>
-                    <div style="font-size: 13px; font-weight: 600; color: #3E2D47;">Tap untuk kembali ke pertanyaan</div>
+                    <div id="flash-back-text" style="font-size: 16.5px; font-weight: 700; color: #3E2D47; line-height: 1.48; padding: 0 12px;"></div>
+                    <div style="font-size: 13px; font-weight: 600; color: #3E2D47;">Tap untuk kembali ke kartu soal</div>
                   </div>
                 </div>
               </div>
@@ -1417,7 +1446,7 @@
 
             <div class="nav-footer-bar">
               <button id="flash-prev-btn" class="btn-pink" onclick="prevFlashcard()">Sebelumnya</button>
-              <div id="flash-counter" style="color: var(--text-dark); font-size: 18px; font-weight: 800;">1/2</div>
+              <div id="flash-counter" style="color: var(--text-dark); font-size: 18px; font-weight: 800;">1/5</div>
               <button id="flash-next-btn" class="btn-green-nav" onclick="nextFlashcard()">Berikutnya</button>
             </div>
 
@@ -1469,30 +1498,29 @@
           <div style="text-align: center; color: #fff;">
             <div id="profile-dino-preview" style="width: 135px; height: 135px; margin: 0 auto;"></div>
             <h2 id="profile-display-name" style="margin: 6px 0 2px 0; font-size: 22px; font-weight: 800;">Nara</h2>
-            <div id="profile-username" style="color: var(--yellow-fill); font-size: 13px; font-weight: 600;">@nara</div>
+            <div id="profile-username" style="color: var(--yellow-fill); font-size: 13px; font-weight: 600;">@nara • Kelas X SMA</div>
           </div>
           <button class="btn-pink" style="width: 100%; height: 40px; font-size: 13px;" onclick="logoutUser()">Ganti Akun / Keluar</button>
         </div>
 
         <div class="split-right-content">
-          <div style="flex: 1;">
+          <div style="flex: 1; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <h2 style="margin: 0; color: var(--text-dark); font-size: 25px; font-weight: 800;">Progres Belajar SD</h2>
+              <h2 style="margin: 0; color: var(--text-dark); font-size: 24px; font-weight: 800;">Progres Belajar Kelas X SMA</h2>
               <button class="tab-pill" onclick="resetUserProgress()">Reset Progres</button>
             </div>
 
             <div style="display: flex; gap: 12px; margin-bottom: 12px;">
               <div style="flex: 1; background: #FFF89A; border: 1.5px solid var(--yellow-border); border-radius: 16px; padding: 12px;">
-                <div style="font-size: 12px; color: var(--text-dark); font-weight: 600;">Total Modul Dibaca</div>
-                <div id="stat-total-materi" style="font-size: 20px; color: var(--text-dark); font-weight: 800;">0 / 30 Modul</div>
+                <div style="font-size: 12px; color: var(--text-dark); font-weight: 600;">Total Sub-Materi Dibaca</div>
+                <div id="stat-total-materi" style="font-size: 20px; color: var(--text-dark); font-weight: 800;">0 / 23 Modul</div>
               </div>
               <div style="flex: 1; background: var(--blue-card); border: 1.5px solid var(--navy-card); border-radius: 16px; padding: 12px;">
-                <div style="font-size: 12px; color: var(--navy-card); font-weight: 600;">Rata-Rata Quiz</div>
+                <div style="font-size: 12px; color: var(--navy-card); font-weight: 600;">Rata-Rata Quiz Mapel</div>
                 <div id="stat-avg-quiz" style="font-size: 20px; color: var(--navy-card); font-weight: 800;">0 Poin</div>
               </div>
             </div>
 
-            <div class="kelas-filter-row" id="profile-kelas-filters"></div>
             <div id="profile-mapel-cards" style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;"></div>
           </div>
         </div>
@@ -1504,19 +1532,27 @@
       <div class="mg-hub-header">
         <button class="sidebar-home-btn" style="margin: 0;" onclick="navigateTo('home')">← Home</button>
         <div style="text-align: center;">
-          <h2 style="margin: 0; font-size: 24px; font-weight: 900; color: var(--yellow-fill);">Mini Games Edukasi Dino</h2>
-          <div style="font-size: 12.5px; opacity: 0.9;">Bermain sambil mengasah otak dengan soal pelajaran SD!</div>
+          <h2 style="margin: 0; font-size: 23px; font-weight: 900; color: var(--yellow-fill);">Mini Games Edukasi Dino</h2>
+          <div style="font-size: 12px; opacity: 0.9;">Pilih jenis soal kuis yang akan muncul saat bermain!</div>
         </div>
         <button class="badge-btn-yellow" onclick="openMgAchievementModal()">🏆 Pencapaian (<span id="mg-ach-count">0</span>/6)</button>
+      </div>
+
+      <!-- Pilihan Kategori Kuis Mini-Game -->
+      <div class="mg-mode-selector">
+        <span style="font-size: 12.5px; font-weight: 800; color: var(--yellow-fill);">Kategori Soal Kuis:</span>
+        <button id="mg-qmode-mapel" class="mg-mode-pill active" onclick="setMiniGameQuizMode('mapel')">📚 Materi Mapel SMA (10 Mapel)</button>
+        <button id="mg-qmode-umum" class="mg-mode-pill" onclick="setMiniGameQuizMode('umum')">🌍 Pengetahuan Umum</button>
+        <button id="mg-qmode-campur" class="mg-mode-pill" onclick="setMiniGameQuizMode('campur')">🎲 Campuran (SMA + Umum)</button>
       </div>
 
       <div class="mg-cards-row">
         <div class="mg-select-card" onclick="startBlockBlastGame()">
           <div>
-            <div style="font-size: 36px; margin-bottom: 6px;">🧱</div>
-            <h3 style="margin: 0 0 6px 0; font-size: 22px; font-weight: 900;">Block Blast Quiz</h3>
-            <p style="margin: 0; font-size: 13.5px; color: #5A4E61; line-height: 1.45;">
-              Susun balok warna-warni di papan 8×8, hancurkan baris &amp; kolom, dan jawab kuis pengetahuan setiap 5 balok!
+            <div style="font-size: 34px; margin-bottom: 6px;">🧱</div>
+            <h3 style="margin: 0 0 6px 0; font-size: 21px; font-weight: 900;">Block Blast Quiz</h3>
+            <p style="margin: 0; font-size: 13px; color: #5A4E61; line-height: 1.45;">
+              Susun balok di papan 8×8, hancurkan baris &amp; kolom, dan jawab kuis setiap 5 balok!
             </p>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1527,10 +1563,10 @@
 
         <div class="mg-select-card" onclick="startShooterGame()">
           <div>
-            <div style="font-size: 36px; margin-bottom: 6px;">🔥</div>
-            <h3 style="margin: 0 0 6px 0; font-size: 22px; font-weight: 900;">Dino Space Shooter</h3>
-            <p style="margin: 0; font-size: 13.5px; color: #5A4E61; line-height: 1.45;">
-              Kendalikan Dinomu terbang di luar angkasa, tembak meteor, dan hancurkan Meteor Emas (?) untuk kuis bonus!
+            <div style="font-size: 34px; margin-bottom: 6px;">🔥</div>
+            <h3 style="margin: 0 0 6px 0; font-size: 21px; font-weight: 900;">Dino Space Shooter</h3>
+            <p style="margin: 0; font-size: 13px; color: #5A4E61; line-height: 1.45;">
+              Terbang di luar angkasa, tembak meteor, dan hancurkan Meteor Emas (?) untuk kuis bonus!
             </p>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1551,14 +1587,15 @@
 
         <div class="bb-score-card">
           <div style="color:var(--yellow-fill); font-size:11px; font-weight:800; letter-spacing:1px;">SKOR</div>
-          <div id="bb-score-val" style="font-size:34px; font-weight:900;">0</div>
-          <div style="font-size:11.5px; opacity:0.85; margin-bottom:6px;">Rekor: <span id="bb-high-val">0</span> • Quiz Benar: <span id="bb-quiz-val">0</span></div>
-          <div id="bb-next-quiz" style="display:inline-block; background:rgba(255,255,255,0.14); color:var(--green-btn); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:50px;">Quiz dalam 5 blok lagi</div>
+          <div id="bb-score-val" style="font-size:32px; font-weight:900;">0</div>
+          <div style="font-size:11px; opacity:0.85; margin-bottom:4px;">Rekor: <span id="bb-high-val">0</span> • Quiz Benar: <span id="bb-quiz-val">0</span></div>
+          <div id="bb-mode-tag" style="font-size:10.5px; color:var(--yellow-fill); font-weight:800; margin-bottom:4px;">Mode: Materi Mapel SMA</div>
+          <div id="bb-next-quiz" style="display:inline-block; background:rgba(255,255,255,0.14); color:var(--green-btn); font-size:11px; font-weight:700; padding:4px 10px; border-radius:50px;">Quiz dalam 5 blok lagi</div>
         </div>
 
         <div style="display:flex; flex-direction:column; align-items:center;">
           <div id="bb-speech" class="speech-bubble" style="font-size:11.5px; padding:4px 12px; margin-bottom:4px;">Tarik blok ke papan!</div>
-          <div id="bb-dino-avatar" style="width:104px; height:104px;"></div>
+          <div id="bb-dino-avatar" style="width:100px; height:100px;"></div>
         </div>
       </div>
 
@@ -1583,7 +1620,7 @@
 
       <div class="shooter-hud">
         <button class="sidebar-home-btn" style="margin:0; padding: 7px 14px; font-size:13px;" onclick="exitShooterGame()">← Menu</button>
-        <div class="badge-btn-purple" style="cursor:default;">Geser naik/turun atau tombol ↑/↓ • Tembak Meteor Emas (?) untuk Kuis!</div>
+        <div id="sh-mode-banner" class="badge-btn-purple" style="cursor:default;">↑/↓ atau Geser • Meteor Emas (?) = Kuis Mapel SMA</div>
         <div style="display:flex; gap:8px; align-items:center;">
           <div style="background:var(--pink-btn); color:var(--pink-text); padding:6px 14px; border-radius:50px; font-size:13px; font-weight:800;">
             Nyawa: <span id="sh-lives-val">♥♥♥</span>
@@ -1603,12 +1640,13 @@
     </div>
   </div>
 
-  <!-- Mini-Game Quiz Modal (Klik untuk lanjut setelah menjawab / otomatis 2 detik) -->
+  <!-- Mini-Game Quiz Modal -->
   <div id="mg-quiz-modal" class="mg-modal-overlay" onclick="handleMgQuizOverlayClick()">
     <div class="mg-modal-box" onclick="handleMgQuizCardClick(event)">
       <div id="mg-quiz-badge" class="kelas-chip" style="display:inline-block; margin-bottom:10px;">Tantangan Pengetahuan (+150 Poin!)</div>
-      <div id="mg-quiz-q" style="font-size: 18px; font-weight: 800; margin-bottom: 14px; line-height: 1.4;">Pertanyaan...</div>
+      <div id="mg-quiz-q" style="font-size: 16.5px; font-weight: 800; margin-bottom: 12px; line-height: 1.45;">Pertanyaan...</div>
       <div id="mg-quiz-opts"></div>
+      <div id="mg-quiz-pembahasan" style="display:none; background:#E8F5E9; border-radius:12px; padding:8px 12px; font-size:12.5px; color:#1B5E20; text-align:left; margin-top:6px;"></div>
       <div id="mg-quiz-hint" style="display:none; margin-top:8px; font-size:12px; font-weight:700; color:#6A5875;">Tap di mana saja untuk lanjut...</div>
     </div>
   </div>
@@ -1641,10 +1679,20 @@
 
   <script>
     // =========================================================================
-    // DATA ASET DINO & KURIKULUM SD KELAS 1 - 6 (5 MAPEL LENGKAP)
+    // DATA ASET DINO & KURIKULUM SMA KELAS X (FASE E) - 10 MATA PELAJARAN
     // =========================================================================
-    const DAFTAR_MAPEL = ["Matematika", "Bahasa Indonesia", "Bahasa Inggris", "IPA", "IPS"];
-    const DAFTAR_KELAS = [1, 2, 3, 4, 5, 6];
+    const DAFTAR_MAPEL = [
+      "Fisika",
+      "Kimia",
+      "Biologi",
+      "Ekonomi",
+      "Sejarah",
+      "Sosiologi",
+      "Geografi",
+      "Informatika",
+      "Matematika",
+      "Pendidikan Pancasila"
+    ];
 
     const MATA_LIST = [
       { id: "mata1", label: "Mata 1", file: "mata1.png" },
@@ -1679,561 +1727,606 @@
       { id: "acc_bintang1", label: "Kilau", file: "acc_bintang1.png" }
     ];
 
-    const TOPIK_RINGKAS = {
-      "Matematika": {
-        1: "Bilangan, Penjumlahan & Pengurangan",
-        2: "Nilai Tempat, Perkalian & Waktu",
-        3: "Operasi Campuran, Pecahan & Satuan",
-        4: "FPB, KPK, Sudut & Bangun Datar",
-        5: "Pecahan, Persen, Kecepatan & Kubus",
-        6: "Lingkaran, Tabung/Bola & Statistika"
-      },
-      "Bahasa Indonesia": {
-        1: "Huruf Vokal, Konsonan & Suku Kata",
-        2: "Jenis Kata & Tanda Baca Dasar",
-        3: "Jenis Kalimat, Sinonim & Antonim",
-        4: "Unsur Cerita, Pantun & Puisi",
-        5: "Jenis Teks, Ide Pokok & Ringkasan",
-        6: "Peribahasa, Ungkapan & Kata Baku"
-      },
-      "Bahasa Inggris": {
-        1: "Greetings, School Objects & Colors",
-        2: "Demonstratives, Animals & My House",
-        3: "Telling Time, Prepositions & Can/Can't",
-        4: "Simple Present, Continuous & Jobs",
-        5: "Comparison, Directions & Past Tense",
-        6: "Irregular Verbs, Future & Procedure"
-      },
-      "IPA": {
-        1: "Pancaindra, Makhluk Hidup & Cuaca",
-        2: "Hewan, Tumbuhan, Wujud Benda & Energi",
-        3: "Vertebrata, Metamorfosis & Ekosistem",
-        4: "Fotosintesis, Perubahan Wujud & Gaya",
-        5: "Cahaya, Bunyi, Rantai Makanan & Siklus Air",
-        6: "Sistem Gerak, Adaptasi, Listrik & Tata Surya"
-      },
-      "IPS": {
-        1: "Identitas Diri, Keluarga & Rumah",
-        2: "Tetangga, Arah Mata Angin & Denah",
-        3: "Kenampakan Alam & Pemerintahan Lokal",
-        4: "Kerajaan Nusantara, Kearifan Lokal & Ekonomi",
-        5: "Geografi Indonesia, Fauna & Kemerdekaan",
-        6: "Globalisasi, ASEAN & Lingkungan Global"
-      }
-    };
-
+    // RANGKUMAN MATERI KELAS X (FASE E) - 10 MAPEL (23 SUB-MATERI)
     const DATA_MATERI = {
-      "Matematika": {
-        1: {
-          judul: "Kelas 1 • Bilangan & Hitung Dasar",
-          isi: "1. Pengertian Bilangan & Nilai Tempat\nBilangan digunakan untuk menyatakan jumlah, urutan, atau nilai (contoh: 1 = satu, 5 = lima, 10 = sepuluh, 100 = seratus).\nNilai tempat dasar dimulai dari Satuan dan Puluhan.\n• Bilangan Genap (habis dibagi 2): 2, 4, 6, 8, 10, 12.\n• Bilangan Ganjil (tidak habis dibagi 2): 1, 3, 5, 7, 9, 11.\n\n2. Penjumlahan (+) & Pengurangan (−)\n• Penjumlahan adalah menggabungkan dua bilangan. Contoh: 25 + 15 = 40.\n• Pengurangan adalah mengambil sebagian jumlah atau mencari selisih. Contoh: 75 − 32 = 43.\n\n3. Pola Bilangan Sederhana\nContoh: 2, 4, 6, 8, ... (pola bertambah 2, angka berikutnya adalah 10)."
+      "Fisika": [
+        {
+          id: "fis-1a",
+          kode: "Materi 1A",
+          judul: "Hakikat Fisika, Metode Ilmiah & Keselamatan Kerja",
+          ringkas: "Tiga pilar hakikat fisika, 9 langkah metode ilmiah, APD, dan simbol bahaya laboratorium.",
+          isi: "1. Pengertian dan Peran Fisika\nMenurut Richard P. Feynman, fisika adalah cabang sains fundamental yang menjelaskan fenomena alam semesta ke dalam hukum-hukum dasar universal melalui pengamatan sistematis dan eksperimen terkontrol.\n• Seni, Desain & Ilustrasi: Optika geometri, pemantulan, pembiasan cahaya, biomekanika.\n• Film, Animasi & Game: Mekanika klasik, kinematika, dinamika partikel (physics engine).\n• Musik & Audio: Gelombang bunyi, frekuensi nada, resonansi, akustik.\n• Olahraga: Dinamika rotasi, torsi, titik berat tubuh.\n• Gadget, AI & Teknologi: Elektronika semikonduktor, gelombang elektromagnetik, sensor kapasitif layar sentuh.\n\n2. Tiga Pilar Hakikat Fisika\n• Fisika sebagai Produk (A Body of Knowledge): Fakta (kenyataan objektif, misal es mencair di atas 0°C pada 1 atm), Konsep (abstraksi ciri umum: massa, gaya, suhu), Prinsip (Asas Black, kontinuitas fluida), Hukum (Hukum I & II Newton F = m × a, Hukum Ohm V = I × R, Hukum Archimedes), Teori (Teori Relativitas Khusus, Teori Kinetik Gas, Atom Bohr), Rumus/Persamaan (v = s/t, EP = m × g × h), dan Model (Heliosentris, Roti Kismis Thomson).\n• Fisika sebagai Sikap (A Way of Thinking): Rasa ingin tahu, teliti, berpikir kreatif, jujur, objektif, terbuka, kritis, kerja sama, tanggung jawab, dan tekun.\n• Fisika sebagai Proses (Metode Ilmiah): (1) Observasi → (2) Merumuskan masalah → (3) Dasar teori → (4) Hipotesis kerja (dugaan sementara) → (5) Menentukan variabel (bebas, terikat, kontrol) → (6) Percobaan → (7) Analisis data → (8) Kesimpulan → (9) Publikasi.\n\n3. Keselamatan Kerja & Simbol Bahaya Laboratorium\n• APD Utama: Jas laboratorium lengan panjang, kacamata goggle, sarung tangan nitril/lateks, masker, sepatu tertutup.\n• Simbol Bahaya: Irritating (kloroform), Toxic/Poison (kalium sianida, merkuri), Corrosive (H2SO4 pekat, NaOH), Radioactive (uranium, kobalt-60), Explosive (TNT, amonium nitrat), Flammable (etanol 96%, aseton), Oxidizing (KMnO4, H2O2), Bahaya Lingkungan (timbal klorida), Karsinogenik (benzena, formaldehida, asbes), Gas Bertekanan (nitrogen cair, asetilena)."
         },
-        2: {
-          judul: "Kelas 2 • Nilai Tempat, Perkalian & Waktu",
-          isi: "1. Nilai Tempat Ratusan & Ribuan\nUrutan nilai tempat: Satuan, Puluhan, Ratusan, Ribuan.\nContoh angka 3.542 memiliki: 3.000 (ribuan) + 500 (ratusan) + 40 (puluhan) + 2 (satuan).\n\n2. Perkalian (×) & Pembagian (÷)\n• Perkalian adalah penjumlahan berulang. Contoh: 4 × 3 = 3 + 3 + 3 + 3 = 12, dan 25 × 4 = 100.\n• Pembagian adalah membagi sama banyak. Contoh: 20 ÷ 4 = 5.\n\n3. Satuan Waktu Dasar\n• 1 menit = 60 detik | 1 jam = 60 menit (2 jam = 120 menit).\n• 1 hari = 24 jam | 1 minggu = 7 hari | 1 tahun = 12 bulan."
+        {
+          id: "fis-1b",
+          kode: "Materi 1B",
+          judul: "Pengukuran (Alat Ukur, Aspek & Ketidakpastian)",
+          ringkas: "Alat ukur besaran pokok & turunan, presisi vs akurasi, jangka sorong, mikrometer sekrup.",
+          isi: "1. Klasifikasi Alat Ukur\n• Besaran Pokok (JIWASMP): Jumlah zat (konversi massa molar), Intensitas cahaya (Luxmeter), Waktu (Stopwatch), Kuat arus (Amperemeter), Suhu (Termometer), Massa (Neraca analitis, Neraca Ohaus / tiga lengan), Panjang (Mistar, Jangka sorong, Mikrometer sekrup).\n• Besaran Turunan: Speedometer (kelajuan sesaat), Dinamometer (gaya), Higrometer (kelembapan), Ohmmeter (hambatan), Voltmeter (tegangan), Barometer (tekanan atmosfer), Hidrometer (massa jenis zat cair), Manometer (tekanan tertutup), Kalorimeter (pertukaran kalor).\n\n2. Empat Aspek & Tiga Kesalahan Pengukuran\n• Presisi (ketepatan/konsistensi ulang), Akurasi (ketelitian/kedekatan ke nilai sebenarnya), Sensitivitas (kepekaan alat), Kalibrasi.\n• Kesalahan Umum (keteledoran pengamat), Kesalahan Acak (fluktuasi listrik/getaran), Kesalahan Sistematis (kalibrasi nol meleset, pegas aus, kesalahan paralaks).\n\n3. Cara Membaca Alat Ukur\n• Mistar: Skala terkecil 1 mm (0,1 cm), ketelitian 0,5 mm (0,05 cm).\n• Jangka Sorong: Ketelitian 0,01 cm. Hasil = Skala Utama + (Skala Nonius × 0,01 cm). Contoh: SU = 2,4 cm dan SN = 6 → 2,4 + 0,06 = 2,46 cm.\n• Mikrometer Sekrup: Ketelitian 0,01 mm. Hasil = Skala Utama + (Skala Nonius × 0,01 mm)."
         },
-        3: {
-          judul: "Kelas 3 • Urutan Operasi, Pecahan & Satuan",
-          isi: "1. Urutan Operasi Hitung Campuran\n1) Kerjakan yang di dalam kurung terlebih dahulu.\n2) Perkalian dan pembagian.\n3) Penjumlahan dan pengurangan.\nContoh: 10 + 5 × 2 = 10 + 10 = 20.\n\n2. Mengenal Pecahan (a/b)\n• Pecahan senilai: 1/2 = 2/4 = 3/6.\n• Menyederhanakan pecahan: 12/18 dibagi 6 menjadi 2/3.\n\n3. Satuan Panjang, Berat & Volume\n• 2 meter = 200 cm | 3 kg = 3.000 gram | 1 liter = 1.000 ml."
+        {
+          id: "fis-1c",
+          kode: "Materi 1C",
+          judul: "Besaran, Satuan, dan Dimensi",
+          ringkas: "7 Besaran Pokok SI, penurunan dimensi besaran turunan, skalar vs vektor, dan peran dimensi.",
+          isi: "1. Tujuh Besaran Pokok SI & Dimensinya\n• Panjang: meter (m) → [L]\n• Massa: kilogram (kg) → [M]\n• Waktu: sekon (s) → [T]\n• Suhu Mutlak: kelvin (K) → [θ]\n• Intensitas Cahaya: candela (cd) → [J]\n• Jumlah Zat: mole (mol) → [N]\n• Kuat Arus Listrik: ampere (A) → [I]\n\n2. Contoh Dimensi Besaran Turunan\n• Kecepatan (v = s/t): [L][T]⁻¹\n• Percepatan (a = Δv/Δt): [L][T]⁻²\n• Gaya (F = m × a): [M][L][T]⁻²\n• Tekanan (P = F/A): [M][L]⁻¹[T]⁻²\n• Usaha / Energi (W = F × s): [M][L]²[T]⁻²\n• Daya (P = W/t): [M][L]²[T]⁻³\n• Momentum & Impuls: [M][L][T]⁻¹\n\n3. Tiga Peran Pokok Dimensi Fisika\n• Menganalisis kesetaraan fisis dua besaran (misal Usaha dan Energi Potensial sama-sama berdimensi [M][L]²[T]⁻²).\n• Menguji validitas rumus fisika (seperti s = v0·t + 1/2·a·t² → [L] = [L] + [L]).\n• Menurunkan dimensi konstanta (seperti konstanta gravitasi G berdimensi [M]⁻¹[L]³[T]⁻²)."
         },
-        4: {
-          judul: "Kelas 4 • FPB, KPK, Sudut & Bangun Datar",
-          isi: "1. Faktor, Kelipatan, FPB & KPK\n• FPB (Faktor Persekutuan Terbesar): FPB dari 12 dan 18 adalah 6.\n• KPK (Kelipatan Persekutuan Terkecil): KPK dari 4 dan 6 adalah 12.\n\n2. Sudut dan Garis\n• Sudut lancip (< 90°), sudut siku-siku (90°), sudut tumpul (90°–180°), sudut lurus (180°).\n\n3. Luas & Keliling Bangun Datar\n• Persegi: Luas = s × s | Keliling = 4 × s.\n• Persegi Panjang: Luas = p × l | Keliling = 2 × (p + l).\n• Segitiga: Luas = 1/2 × alas × tinggi."
+        {
+          id: "fis-1d",
+          kode: "Materi 1D",
+          judul: "Angka Penting dan Notasi Ilmiah",
+          ringkas: "Penulisan baku ilmiah a × 10ⁿ, 6 aturan angka penting, serta kaidah pembulatan & operasi hitung.",
+          isi: "1. Notasi Ilmiah (a × 10ⁿ)\n• Syarat mantisa: 1 ≤ a < 10, dan n adalah eksponen bilangan bulat.\n• Contoh: Jarak Bumi–Bulan 384.000.000 m = 3,84 × 10⁸ m; Muatan elektron 1,6 × 10⁻¹⁹ C.\n\n2. Enam Aturan Angka Penting (AP)\n• Semua angka bukan nol adalah AP (147,38 → 5 AP).\n• Angka nol di antara angka bukan nol adalah AP (300,05 → 5 AP).\n• Angka nol di kanan angka bukan nol setelah desimal adalah AP (45,700 → 5 AP).\n• Angka nol di kiri angka bukan nol pertama pada desimal BUKAN AP (0,00042 → 2 AP).\n• Angka nol di akhir bilangan bulat tanpa desimal BUKAN AP (5.600 → 2 AP), kecuali diberi garis bawah khusus.\n\n3. Pembulatan & Operasi Angka Penting\n• Angka tepat 5 dibulatkan ke atas jika digit sebelumnya ganjil (23,75 → 23,8), dan dibulatkan ke bawah jika digit sebelumnya genap (23,25 → 23,2).\n• Perkalian/Pembagian: Hasil dibulatkan mengikuti jumlah AP paling sedikit (12,5 [3 AP] × 4,2 [2 AP] = 52,5 → 52 cm² [2 AP])."
         },
-        5: {
-          judul: "Kelas 5 • Operasi Pecahan, Persen & Bangun Ruang",
-          isi: "1. Operasi Hitung Pecahan & Persen\n• Samakan penyebut saat menjumlahkan pecahan: 1/2 + 1/4 = 2/4 + 1/4 = 3/4.\n• Persen: 20% dari 200 = 20/100 × 200 = 40.\n\n2. Skala & Kecepatan\n• Skala 1 : 100.000, jarak peta 2 cm = 200.000 cm = 2 km.\n• Kecepatan = Jarak ÷ Waktu.\n\n3. Kubus & Balok\n• Kubus: Volume = s × s × s | Balok: Volume = p × l × t."
-        },
-        6: {
-          judul: "Kelas 6 • Lingkaran, Bangun Ruang Lanjut & Statistika",
-          isi: "1. Lingkaran (π = 22/7 atau 3,14)\n• Luas = π × r × r | Keliling = 2 × π × r.\n\n2. Tabung, Kerucut & Bola\n• Tabung: Volume = π × r² × t | Kerucut: Volume = 1/3 × π × r² × t.\n• Bola: Volume = 4/3 × π × r³ (tidak memiliki rusuk maupun titik sudut).\n\n3. Statistika Sederhana\n• Mean = Rata-rata | Median = Nilai tengah terurut | Modus = Nilai paling sering muncul."
+        {
+          id: "fis-1e",
+          kode: "Materi 1E",
+          judul: "Vektor & Penguraian Komponen Kartesius",
+          ringkas: "Proyeksi komponen Fx & Fy, sudut istimewa, resultan analitis & grafis, serta vektor satuan.",
+          isi: "1. Penguraian Vektor pada Koordinat Kartesius\nVektor gaya F yang membentuk sudut elevasi θ terhadap sumbu horizontal X positif diuraikan menjadi:\n• Komponen Horizontal: Fx = F cos θ\n• Komponen Vertikal: Fy = F sin θ\nContoh: F = 20 N, θ = 60° → Fx = 20 × 0,5 = 10 N; Fy = 20 × 0,5√3 = 10√3 N.\n\n2. Resultan Vektor\n• Aturan Kosinus (dua vektor bertitik tangkap sama): R = √(F1² + F2² + 2·F1·F2·cos α).\n• Metode Penguraian Komponen: |R| = √((ΣFx)² + (ΣFy)²) dengan arah tan θ = ΣFy / ΣFx.\n• Metode Grafis: Segitiga, Jajaran Genjang, dan Poligon (untuk lebih dari dua vektor).\n\n3. Vektor Satuan\nVektor tak berdimensi bernilai 1 satuan searah sumbu koordinat (i, j, k). Rumus vektor satuan searah A: Â = A / |A|."
         }
-      },
-      "Bahasa Indonesia": {
-        1: {
-          judul: "Kelas 1 • Huruf Vokal, Konsonan & Suku Kata",
-          isi: "1. Mengenal Huruf Vokal dan Konsonan\n• Huruf vokal: A, I, U, E, dan O.\n• Huruf konsonan: huruf mati selain vokal (B, C, D, F, G, H, ...).\n\n2. Memenggal Suku Kata\n• Buku = bu-ku (2 suku kata)\n• Sepatu = se-pa-tu (3 suku kata)\n• Sekolah = se-ko-lah (3 suku kata)"
-        },
-        2: {
-          judul: "Kelas 2 • Jenis Kata & Tanda Baca Dasar",
-          isi: "1. Jenis-Jenis Kata\n• Kata benda: meja, sekolah, kucing, buku.\n• Kata kerja: membaca, menulis, berlari.\n• Kata sifat: cantik, besar, rajin, pintar.\n\n2. Tanda Baca\n• Titik (.) mengakhiri kalimat berita.\n• Tanda tanya (?) mengakhiri kalimat tanya.\n• Tanda seru (!) menunjukkan perintah atau seruan."
-        },
-        3: {
-          judul: "Kelas 3 • Jenis Kalimat, Sinonim & Antonim",
-          isi: "1. Jenis-Jenis Kalimat\n• Kalimat berita (.), kalimat tanya (?), kalimat perintah (!), dan kalimat seru (!).\n\n2. Sinonim dan Antonim\n• Sinonim (persamaan kata): senang = gembira, pintar = pandai, indah = cantik.\n• Antonim (lawan kata): besar × kecil, rajin × malas, panas × dingin."
-        },
-        4: {
-          judul: "Kelas 4 • Unsur Cerita, Pantun & Puisi",
-          isi: "1. Unsur-Unsur Intrinsik Cerita\n• Tema: ide pokok cerita | Tokoh: pelaku cerita | Latar: tempat, waktu, suasana | Alur: urutan peristiwa | Amanat: pesan moral cerita.\n\n2. Pantun\n• Terdiri atas 4 baris bersajak a-b-a-b. Baris 1–2 sampiran, baris 3–4 isi."
-        },
-        5: {
-          judul: "Kelas 5 • Jenis Teks, Ide Pokok & Ringkasan",
-          isi: "1. Jenis-Jenis Teks\n• Narasi (cerita berurutan), Deskripsi (penggambaran rinci), Prosedur (langkah-langkah), Eksplanasi (proses fenomena alam), Persuasi (ajakan).\n\n2. Ide Pokok & Ringkasan\n• Ide pokok adalah gagasan utama dalam kalimat utama paragraf."
-        },
-        6: {
-          judul: "Kelas 6 • Peribahasa, Ungkapan & Kata Baku",
-          isi: "1. Peribahasa & Ungkapan\n• Rajin pangkal pandai: rajin belajar membuat pintar.\n• Buah tangan = oleh-oleh | Kutu buku = gemar membaca | Rendah hati = tidak sombong.\n\n2. Kata Baku\n• Apotek, Aktivitas, Nasihat, Izin, Risiko, Praktik."
+      ],
+      "Kimia": [
+        {
+          id: "kim-1",
+          kode: "Bab 1",
+          judul: "Kimia di Sekitar Kita & Kimia Hijau (Green Chemistry)",
+          ringkas: "Sifat intensif vs ekstensif, perubahan fisika vs kimia, alat lab, dan 12 prinsip Kimia Hijau.",
+          isi: "1. Sifat dan Perubahan Materi\n• Sifat Ekstensif: Bergantung pada jumlah zat (massa, volume, kapasitas kalor).\n• Sifat Intensif: Tidak bergantung pada jumlah zat (titik didih, titik leleh, massa jenis, kalor jenis).\n• Perubahan Fisika: Tidak menghasilkan zat baru dan bersifat reversibel (es mencair, kapur barus menyublim, gula larut dalam air).\n• Perubahan Kimia: Menghasilkan zat baru dengan sifat berbeda (besi berkarat, fermentasi singkong menjadi tape, pembakaran kayu).\n\n2. Alat Laboratorium Kimia\n• Gelas Kimia (Beaker glass): Wadah melarutkan dan memanaskan cairan.\n• Labu Erlenmeyer: Wadah titrasi asam-basa.\n• Labu Ukur / Labu Takar: Mengencerkan dan membuat larutan standar molar secara presisi hingga garis batas tera tunggal.\n• Pipet Gondok: Memindahkan volume cairan secara sangat presisi pada satu ukuran.\n\n3. Kimia Hijau (Green Chemistry - Paul Anastas & John Warner, 1998)\n• 12 Prinsip Kimia Hijau mencakup: Pencegahan limbah, ekonomi atom, sintesis bahan kimia yang tidak berbahaya, desain bahan kimia aman, efisiensi energi, pengurangan turunan, katalis selektif, desain produk mudah terurai (biodegradable), dan pemanfaatan bahan baku terbarukan.\n• Contoh Implementasi: Mengganti gas freon (CFC) perusak ozon dan memproduksi bioplastik dari pati singkong yang mudah terurai alami."
         }
-      },
-      "Bahasa Inggris": {
-        1: {
-          judul: "Grade 1 • Greetings, School Objects & Colors",
-          isi: "1. Greetings & Introduction\n• Good Morning = Selamat Pagi | Good Afternoon = Selamat Siang/Sore | Good Night = Selamat Malam.\n• What is your name? → My name is Ani.\n\n2. Classroom Objects & Colors\n• Book, Pencil, Bag, Eraser, Ruler.\n• Artikel 'a' untuk bunyi konsonan (a book), 'an' untuk bunyi vokal (an eraser)."
+      ],
+      "Biologi": [
+        {
+          id: "bio-3a",
+          kode: "Materi 3A",
+          judul: "Biologi Sel: Struktur Organel & Transpor Membran",
+          ringkas: "Tokoh penemu sel, prokariotik vs eukariotik, sel hewan vs tumbuhan, dan osmosis/difusi.",
+          isi: "1. Sejarah Penemuan Sel\n• Robert Hooke (1665): Mengamati sel gabus mati (cellula).\n• Antonie van Leeuwenhoek (1674): Mengamati sel mikroskopis hidup pertama kali (animalcules).\n• Schleiden & Schwann (1838–1839): Sel adalah unit struktural dan fungsional terkecil makhluk hidup.\n• Rudolf Virchow (1855): Postulat 'Omnis cellula e cellula' (setiap sel hidup berasal dari sel yang telah ada sebelumnya).\n\n2. Sel Prokariotik vs Eukariotik\n• Prokariotik (Bakteri & Archaea): Tidak memiliki membran inti (karioteka), materi genetik di nukleoid, ribosom 70S, dinding sel peptidoglikan.\n• Eukariotik (Protista, Fungi, Plantae, Animalia): Memiliki membran inti sejati (karioteka), organel bermembran lengkap (mitokondria, RE, Badan Golgi), ribosom 80S.\n\n3. Sel Hewan vs Sel Tumbuhan & Transpor Membran\n• Khusus Sel Hewan: Lisosom (enzim hidrolase) dan sentrosom/sentriol.\n• Khusus Sel Tumbuhan: Dinding sel selulosa, kloroplas, plasmodesmata, dan vakuola sentral berukuran besar (menjaga tekanan turgor).\n• Transpor Pasif (tanpa ATP): Difusi sederhana, difusi terfasilitasi, dan Osmosis (perpindahan pelarut air dari hipotonik ke hipertonik). Sel darah merah di larutan hipertonik mengalami pengerutan (krenasi), sedangkan sel tumbuhan mengalami plasmolisis.\n• Transpor Aktif (memerlukan ATP): Pompa ion Na⁺/K⁺, endositosis (fagositosis/pinositosis), dan eksositosis."
         },
-        2: {
-          judul: "Grade 2 • Demonstratives, Animals & My House",
-          isi: "1. Demonstrative Pronouns\n• This (ini, 1), That (itu, 1), These (ini, jamak), Those (itu, jamak).\n\n2. Rooms & Feelings\n• Kitchen (dapur), Bedroom (kamar tidur), Living room (ruang tamu).\n• Happy (senang), Hungry (lapar), Thirsty (haus), Sleepy (mengantuk)."
-        },
-        3: {
-          judul: "Grade 3 • Telling Time, Prepositions & Can/Can't",
-          isi: "1. Telling Time & Days\n• 08.00 = It is eight o'clock | 07.10 = ten past seven | 06.50 = ten to seven.\n\n2. Prepositions & Abilities\n• In (di dalam), On (di atas menempel), Under (di bawah).\n• A fish can swim, but it cannot walk."
-        },
-        4: {
-          judul: "Grade 4 • Simple Present, Present Continuous & Jobs",
-          isi: "1. Simple Present Tense\n• Subjek He/She/It memakai Verb 1 + -s/-es (Budi goes to school).\n\n2. Present Continuous & Jobs\n• Subject + am/is/are + Verb-ing (The children are playing).\n• Doctor works in a hospital, Teacher works in a school."
-        },
-        5: {
-          judul: "Grade 5 • Comparison, Directions & Past Tense",
-          isi: "1. Degrees of Comparison\n• Comparative: bigger than, more expensive than.\n• Superlative: the biggest, the highest, the most expensive.\n\n2. Directions & Simple Past\n• Turn left (belok kiri), Turn right (belok kanan).\n• Regular Past: play → played, visit → visited."
-        },
-        6: {
-          judul: "Grade 6 • Irregular Verbs, Future & Procedure Text",
-          isi: "1. Irregular Verbs & Future Tense\n• Go → Went, Eat → Ate, Buy → Bought, See → Saw.\n• Future: Subject + will + Verb 1 (Next week, we will go to Yogyakarta).\n\n2. Procedure Text\n• First, Second, Next, Finally."
+        {
+          id: "bio-3b",
+          kode: "Materi 3B",
+          judul: "Fungi (Jamur): Struktur, Klasifikasi & Peranan",
+          ringkas: "Ciri heterotrof berdinding kitin, struktur hifa/miselium, dan 4 divisi utama Fungi.",
+          isi: "1. Ciri Umum & Struktur Tubuh Fungi\n• Eukariotik, tidak berklorofil (heterotrof: saprofit, parasit, atau simbiosis mutualisme seperti mikoriza dan liken), dinding sel tersusun atas zat kitin.\n• Tubuh tersusun atas benang halus disebut hifa (septat/bersekat atau aseptat/senositik) yang membentuk anyaman miselium.\n\n2. Empat Divisi Utama Fungi\n• Zygomycota: Hifa senositik (tidak bersekat), reproduksi seksual membentuk zigospora. Contoh: Rhizopus oryzae (ragi fermentasi tempe), Rhizopus stolonifer (jamur roti).\n• Ascomycota: Hifa bersekat, menghasilkan askospora dalam kantung askus. Contoh: Saccharomyces cerevisiae (ragi roti/tapai), Neurospora crassa (oncom), Penicillium chrysogenum (antibiotik penisilin).\n• Basidiomycota: Tubuh buah makroskopis basidiokarp, menghasilkan 4 basidiospora pada basidium. Contoh: Volvariella volvacea (jamur merang), Pleurotus ostreatus (jamur tiram), Auricularia polytricha (jamur kuping).\n• Deuteromycota: Fungi imperfecti yang belum diketahui fase reproduksi seksualnya (Aspergillus, Trichophyton penyebab kurap)."
         }
-      },
-      "IPA": {
-        1: {
-          judul: "Kelas 1 • Tubuh, Makhluk Hidup, Benda & Cuaca",
-          isi: "1. Anggota Tubuh dan Pancaindra\n• Anggota tubuh utama: kepala, badan, tangan, dan kaki.\n• Lima pancaindra: mata (melihat), telinga (mendengar), hidung (membau), lidah (mengecap rasa manis, asin, asam, pahit), dan kulit (meraba tekstur serta merasakan suhu).\n\n2. Kebutuhan Tubuh & Kebersihan Diri\n• Tubuh membutuhkan makanan bergizi, air minum bersih, udara segar, olahraga teratur, dan istirahat cukup.\n• Kebersihan diri dijaga dengan mandi dua kali sehari, mencuci tangan dengan sabun sebelum makan, serta menggosok gigi setelah sarapan dan sebelum tidur.\n\n3. Ciri Makhluk Hidup, Gerak Benda & Benda Langit\n• Makhluk hidup (manusia, hewan, tumbuhan) bernapas, bergerak, tumbuh besar, makan/minum, dan berkembang biak; benda mati (batu, kursi, pensil, air) tidak.\n• Benda bulat seperti bola mudah menggelinding dan bergerak paling cepat di permukaan halus atau miring.\n• Matahari tampak siang hari sebagai sumber cahaya dan panas; Bulan serta bintang tampak malam hari. Cuaca berubah antara cerah, berawan, mendung, dan hujan."
-        },
-        2: {
-          judul: "Kelas 2 • Hewan, Tumbuhan, Wujud Benda, Energi & Bayangan",
-          isi: "1. Bagian Tubuh Hewan dan Tumbuhan\n• Burung memiliki sayap untuk terbang, sedangkan ikan memiliki sirip untuk berenang dan insang untuk bernapas di air.\n• Tumbuhan terdiri atas akar (menyerap air), batang (menopang dan menyalurkan air), daun (membuat makanan), bunga, dan buah.\n\n2. Pertumbuhan, Habitat & Wujud Benda\n• Pertumbuhan: biji tumbuh menjadi kecambah lalu pohon; anak ayam tumbuh menjadi ayam dewasa. Habitat hewan: darat (kambing), air (ikan), atau darat dan air (katak).\n• Benda padat (pensil, batu, buku) memiliki bentuk dan ukuran tetap. Benda cair (air, minyak, sirup) bentuknya berubah mengikuti wadahnya, volumenya tetap, dan mengalir ke tempat rendah.\n\n3. Sumber Energi & Kedudukan Matahari\n• Sumber energi: Matahari (panas dan cahaya), listrik (lampu dan televisi), baterai (jam dinding dan senter), serta makanan (energi tubuh).\n• Matahari terbit di timur dan terbenam di barat. Bayangan selalu berlawanan arah dengan letak Matahari (panjang saat pagi/sore, paling pendek saat tengah hari)."
-        },
-        3: {
-          judul: "Kelas 3 • Klasifikasi Hewan, Metamorfosis, Ekosistem & Alam",
-          isi: "1. Pengelompokan Hewan & Siklus Metamorfosis\n• Vertebrata (bertulang belakang): ikan, katak, kadal, burung, kucing. Invertebrata (tidak bertulang belakang): cacing, siput, ubur-ubur, serangga.\n• Metamorfosis sempurna melewati tahap pupa/kepompong (telur → larva/ulat → pupa → dewasa, contoh: kupu-kupu, nyamuk).\n• Metamorfosis tidak sempurna tanpa tahap pupa (telur → nimfa → dewasa, contoh: belalang, kecoa).\n\n2. Ekosistem & Penghematan Energi\n• Ekosistem tersusun atas komponen biotik (makhluk hidup: tumbuhan, hewan, jamur, bakteri) dan komponen abiotik (benda tak hidup: air, tanah, udara, cahaya matahari, suhu).\n• Bentuk energi: panas, cahaya, bunyi, gerak, kimia, dan listrik. Hemat energi dilakukan dengan mematikan lampu saat tidak dipakai dan memanfaatkan cahaya matahari di siang hari.\n\n3. Bentang Alam dan Cuaca\n• Bentang alam daratan (gunung, dataran tinggi >500 mdpl berudara sejuk, dataran rendah, lembah) dan perairan (sungai, danau, laut). Cuaca bersifat singkat dan cepat berubah."
-        },
-        4: {
-          judul: "Kelas 4 • Fotosintesis, Perubahan Wujud, Gaya & SDA",
-          isi: "1. Bagian Tumbuhan dan Proses Fotosintesis\n• Fotosintesis berlangsung di daun menggunakan air, karbon dioksida, cahaya matahari, dan klorofil (zat hijau daun).\n• Hasil fotosintesis adalah glukosa (karbohidrat makanan tumbuhan) dan oksigen yang dilepaskan ke udara.\n\n2. Perubahan Wujud Zat & Macam-Macam Gaya\n• Mencair (padat → cair), membeku (cair → padat), menguap (cair → gas), mengembun (gas → cair), menyublim (padat → gas, contoh: kapur barus), dan mengkristal (gas → padat).\n• Gaya adalah tarikan atau dorongan: gaya otot, gaya gesek (menghambat gerak), gaya magnet, gaya gravitasi (menarik ke pusat Bumi), dan gaya pegas.\n\n3. Perubahan Bentuk Energi & Sumber Daya Alam (SDA)\n• Perubahan energi: kipas angin (listrik → gerak), setrika (listrik → panas), panel surya (cahaya → listrik), radio baterai (kimia → listrik → bunyi).\n• SDA dapat diperbarui (hutan, air, hewan, matahari) dan tidak dapat diperbarui (minyak bumi, batu bara, logam). Pelestarian melalui reboisasi dan prinsip 3R (Reduce, Reuse, Recycle)."
-        },
-        5: {
-          judul: "Kelas 5 • Cahaya, Bunyi, Rantai Makanan, Organ & Siklus Air",
-          isi: "1. Sifat Cahaya (Mata) & Sifat Bunyi (Telinga)\n• Cahaya merambat lurus, menembus benda bening, dipantulkan, dibiaskan, dan diuraikan (pelangi). Mata: kornea → pupil (diatur iris) → lensa → retina.\n• Bunyi berasal dari benda bergetar dan merambat melalui zat padat, cair, dan gas (tidak merambat di ruang hampa). Telinga meneruskan getaran hingga koklea.\n\n2. Rantai Makanan, Magnet & Listrik\n• Rantai makanan: produsen (tumbuhan) → konsumen tingkat I (herbivora) → konsumen tingkat II (karnivora/omnivora) → dekomposer (bakteri dan jamur).\n• Kutub magnet senama tolak-menolak, berbeda jenis tarik-menarik. Pada pembangkit listrik, turbin memutar generator untuk menghasilkan listrik.\n\n3. Sistem Tubuh Manusia & Siklus Air\n• Pernapasan: hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus (tempat pertukaran O₂ dan CO₂).\n• Pencernaan: mulut → kerongkongan → lambung → usus halus (penyerapan sari makanan) → usus besar (penyerapan air) → anus.\n• Siklus air: evaporasi (penguapan) → kondensasi (pembentukan awan) → presipitasi (hujan) → infiltrasi (meresap ke tanah)."
-        },
-        6: {
-          judul: "Kelas 6 • Sistem Gerak, Adaptasi, Listrik, Bumi & Tata Surya",
-          isi: "1. Sistem Gerak, Perkembangbiakan & Adaptasi\n• Rangka (alat gerak pasif), otot (alat gerak aktif), sendi engsel (siku/lutut), sendi peluru (bahu/panggul), serta sistem saraf pusat.\n• Tumbuhan: generatif (penyerbukan) dan vegetatif (alami: geragih stroberi, tunas, umbi; buatan: cangkok, setek). Hewan: ovipar (bertelur), vivipar (melahirkan), ovovivipar (ikan hiu, ular boa).\n• Adaptasi: morfologi (selaput kaki bebek, duri kaktus), fisiologi (enzim pencerna selulosa rayap), tingkah laku (autotomi cicak, mimikri bunglon).\n\n2. Rangkaian Listrik & Energi Terbarukan\n• Rangkaian seri disusun berurutan (satu padam semua ikut padam); rangkaian paralel bercabang (nyala lebih terang, satu padam lainnya tetap menyala).\n• Energi terbarukan: surya, angin (bayu), air, panas bumi (geotermal), dan biomassa.\n\n3. Rotasi/Revolusi Bumi, Gerhana & Tata Surya\n• Rotasi Bumi (24 jam): siang-malam dan perbedaan zona waktu. Revolusi Bumi (365,25 hari): pergantian musim.\n• Gerhana Matahari: Matahari – Bulan – Bumi | Gerhana Bulan: Matahari – Bumi – Bulan.\n• Urutan planet: Merkurius, Venus, Bumi, Mars, Jupiter (terbesar), Saturnus (bercincin), Uranus, Neptunus. Penumpukan gas rumah kaca (CO₂) memicu pemanasan global."
+      ],
+      "Ekonomi": [
+        {
+          id: "eko-4",
+          kode: "Bab 4",
+          judul: "Sistem Ekonomi Pasar (Liberal / Kapitalis)",
+          ringkas: "Konsep laissez-faire, mekanisme permintaan-penawaran, ciri, keunggulan, dan kelemahan.",
+          isi: "1. Pengertian dan Konsep Filosofis\nSistem Ekonomi Pasar (liberal / kapitalisme laissez-faire) adalah tatanan ekonomi di mana penentuan jenis produksi, jumlah barang, distribusi, dan penetapan harga sepenuhnya diserahkan kepada interaksi permintaan dan penawaran di pasar bebas serta kebebasan inisiatif swasta.\n\n2. Ciri-Ciri Utama Sistem Ekonomi Pasar\n• Pengakuan mutlak atas hak milik pribadi terhadap faktor produksi (tanah, modal, mesin).\n• Kebebasan individu untuk berinovasi, berusaha, dan bersaing secara terbuka.\n• Orientasi utama kegiatan ekonomi adalah mencari keuntungan maksimal.\n• Pemerintah tidak campur tangan dalam penetapan harga pasar; peran negara dibatasi sebagai penjaga hukum, keamanan, dan ketertiban (night-watchman state).\n• Terbentuk stratifikasi antara pemilik modal (borjuis) dan pekerja (proletar).\n\n3. Keunggulan dan Kelemahan\n• Keunggulan: Mendorong kreativitas, efisiensi biaya produksi, dan inovasi teknologi tinggi akibat persaingan kompetitif serta kualitas produk yang unggul.\n• Kelemahan: Melebarnya kesenjangan distribusi pendapatan, potensi eksploitasi buruh, munculnya monopoli/oligopoli, serta kerentanan terhadap krisis ekonomi (resesi)."
         }
-      },
-      "IPS": {
-        1: {
-          judul: "Kelas 1 • Identitas Diri, Keluarga & Lingkungan Rumah",
-          isi: "1. Mengenal Identitas Diri dan Keluarga Inti\n• Identitas diri membedakan seseorang dengan orang lain, meliputi nama lengkap, nama panggilan, usia, jenis kelamin, dan alamat tempat tinggal.\n• Keluarga inti terdiri atas ayah, ibu, dan anak (kakak dan adik). Ayah dan ibu bekerja mencari nafkah serta membimbing, sedangkan anak belajar dan membantu pekerjaan ringan.\n\n2. Aturan dan Kerja Sama di Lingkungan Rumah\n• Contoh aturan rumah: merapikan tempat tidur setelah bangun pagi, meletakkan sepatu pada raknya, meminta izin sebelum keluar rumah, dan merapikan mainan.\n• Kerja sama membersihkan rumah membuat pekerjaan terasa ringan dan mempererat kasih sayang keluarga.\n\n3. Ruangan Rumah & Rute Menuju Sekolah\n• Ruang tamu (menerima tamu), kamar tidur (istirahat), dapur (memasak), dan kamar mandi (membersihkan diri).\n• Mengenali rute perjalanan menuju sekolah beserta bangunan penting seperti warung, tempat ibadah, jembatan, dan persimpangan jalan."
+      ],
+      "Sejarah": [
+        {
+          id: "sej-5a",
+          kode: "Materi 5A",
+          judul: "Pengantar Ilmu Sejarah (Unsur, Ruang Lingkup & Pola Waktu)",
+          ringkas: "Etimologi syajaratun, 3 unsur sejarah, cara berpikir diakronik vs sinkronik, dan manfaat sejarah.",
+          isi: "1. Pengertian & Tiga Unsur Utama Sejarah\n• Secara etimologis berasal dari bahasa Arab 'syajaratun' (pohon kayu) dan Yunani 'istoria' (penyelidikan).\n• Tiga unsur utama yang tidak dapat dipisahkan: Manusia (pelaku/subjek), Ruang (tempat terjadinya peristiwa), dan Waktu (kronologi).\n\n2. Ruang Lingkup & Manfaat Sejarah\n• Ruang lingkup: Sejarah sebagai Peristiwa (abadi, unik, penting), sebagai Kisah (rekonstruksi narasi), sebagai Ilmu (empiris, metodologis), dan sebagai Seni.\n• Manfaat sejarah: Guna Inspiratif, Guna Instruktif, Guna Edukatif, dan Guna Rekreatif.\n\n3. Cara Berpikir Diakronik vs Sinkronik\n• Diakronik (kronologis): Mengkaji peristiwa secara memanjang dalam dimensi waktu dari awal hingga akhir, tetapi menyempit dalam dimensi ruang.\n• Sinkronik: Mengkaji struktur sosial, ekonomi, dan politik secara meluas dalam ruang pada satu kurun waktu tertentu yang sempit."
         },
-        2: {
-          judul: "Kelas 2 • Tetangga, Arah Mata Angin, Denah & Dokumen",
-          isi: "1. Hidup Rukun dan Kerja Sama dengan Tetangga\n• Tetangga adalah orang-orang yang rumahnya berdekatan dengan rumah kita.\n• Kerukunan bertetangga dijaga melalui saling menyapa, berbagi makanan, menjaga ketenangan, dan ikut gotong royong membersihkan lingkungan.\n\n2. Arah Mata Angin dan Denah Sederhana\n• Empat arah mata angin utama: Utara, Timur, Selatan, dan Barat.\n• Jika menghadap ke arah Matahari terbit (Timur), maka belakang adalah Barat, kiri adalah Utara, dan kanan adalah Selatan.\n• Denah adalah gambar sederhana yang menunjukkan letak ruangan atau jalan menuju suatu tempat.\n\n3. Konsep Waktu dan Dokumen Keluarga\n• Rangkaian waktu: masa lalu, masa kini, dan masa depan.\n• Dokumen penting keluarga: Kartu Keluarga (KK), Akta Kelahiran (mencatat nama dan tanggal lahir resmi), serta album foto."
+        {
+          id: "sej-5b",
+          kode: "Materi 5B",
+          judul: "Tahapan Metodologi Penelitian Sejarah & Historiografi",
+          ringkas: "Pemilihan topik, Heuristik, Verifikasi (kritik eksternal & internal), Interpretasi, Historiografi.",
+          isi: "1. Lima Tahapan Penelitian Sejarah\n• 1) Pemilihan Topik: Menentukan tema penelitian yang layak dan tersedia sumbernya.\n• 2) Heuristik: Tahap melacak dan mengumpulkan sumber sejarah (primer maupun sekunder; lisan, tulisan, dan benda).\n• 3) Verifikasi (Kritik Sumber): Menguji keaslian fisik dokumen seperti kertas dan tinta (Kritik Eksternal) serta menguji kebenaran dan kredibilitas isi informasi (Kritik Internal).\n• 4) Interpretasi: Menafsirkan keterkaitan fakta-fakta terverifikasi melalui analisis dan sintesis.\n• 5) Historiografi: Penulisan rekonstruksi kisah sejarah secara kronologis dan analitis.\n\n2. Perkembangan Historiografi di Indonesia\n• Historiografi Tradisional (istana-sentris, sarat mitologi), Kolonial (eropa-sentris / neerlando-sentris), Nasional (indonesia-sentris), dan Modern (kritis multidimensional)."
         },
-        3: {
-          judul: "Kelas 3 • Kenampakan Alam, Pemerintahan & Mata Pencaharian",
-          isi: "1. Kenampakan Alam dan Kenampakan Buatan\n• Kenampakan alam terbentuk secara alami: gunung, pegunungan, sungai, danau, lembah, dan pantai.\n• Kenampakan buatan sengaja dibangun manusia: waduk, bendungan, jalan raya, jembatan, pelabuhan, dan bandar udara.\n\n2. Struktur Pemerintahan Daerah\n• Susunan wilayah: RT → RW → Desa (dipimpin Kepala Desa dipilih warga) atau Kelurahan (dipimpin Lurah/ASN) → Kecamatan (Camat) → Kabupaten (Bupati) / Kota (Wali Kota) → Provinsi (Gubernur).\n\n3. Pengaruh Bentang Alam terhadap Mata Pencaharian\n• Dataran tinggi (suhu sejuk/dingin): petani sayuran, buah-buahan, dan perkebunan teh.\n• Dataran rendah: petani padi, pedagang, dan pekerja kantor/industri.\n• Pesisir pantai: nelayan, pembudidaya rumput laut, dan petambak garam."
+        {
+          id: "sej-5c",
+          kode: "Materi 5C",
+          judul: "Jalur Maritim & Teori Masuknya Hindu-Buddha ke Nusantara",
+          ringkas: "Peran Selat Malaka, Teori Waisya, Ksatria, Brahmana, Sudra, dan Teori Arus Balik.",
+          isi: "1. Jalur Perdagangan Maritim Nusantara\nKepulauan Nusantara berada pada jalur silang pelayaran antara India dan Tiongkok melalui Selat Malaka yang dipengaruhi angin muson, memperdagangkan rempah-rempah seperti cengkih, pala, dan kayu manis.\n\n2. Lima Teori Masuknya Hindu-Buddha\n• Teori Waisya (N.J. Krom): Disebarkan oleh kaum pedagang India yang menikah dengan penduduk lokal.\n• Teori Ksatria (F.D.K. Bosch): Disebarkan oleh prajurit/bangsawan India yang kalah perang dan mendirikan koloni.\n• Teori Brahmana (J.C. van Leur): Kaum pendeta Brahmana diundang penguasa lokal untuk memimpin upacara Vratyastoma; hanya Brahmana yang menguasai kitab Weda dan aksara Pallawa.\n• Teori Sudra (Von van Faber): Dibawa oleh pekerja kasar/budak buangan kasta rendah dari India.\n• Teori Arus Balik (G. Coedès): Cendekiawan dan pemuda Nusantara berlayar langsung belajar ke perguruan tinggi di India lalu pulang menyebarkannya (dibuktikan Prasasti Nalanda)."
         },
-        4: {
-          judul: "Kelas 4 • Kerajaan Nusantara, Kearifan Lokal, Ekonomi & Norma",
-          isi: "1. Sejarah Kerajaan-Kerajaan di Nusantara\n• Kerajaan Hindu tertua: Kerajaan Kutai (Kalimantan Timur, Raja Mulawarman, bukti 7 Prasasti Yupa).\n• Kerajaan Buddha maritim: Kerajaan Sriwijaya (Sumatra, menguasai Selat Malaka). Kerajaan Majapahit mencapai puncak kejayaan pada masa Raja Hayam Wuruk dan Patih Gajah Mada.\n• Kerajaan Islam: Samudra Pasai, Demak, dan Gowa-Tallo.\n\n2. Keragaman Budaya & Kearifan Lokal\n• Kearifan lokal adalah nilai luhur turun-temurun untuk menjaga harmoni manusia dan alam, seperti sistem irigasi Subak di Bali dan tradisi Sasi di Maluku serta Papua.\n\n3. Kebutuhan, Kegiatan Ekonomi & Norma\n• Kebutuhan: primer (pokok: pangan, sandang, papan), sekunder (pelengkap: sepeda, alat sekolah), dan tersier (barang mewah).\n• Sistem barter (tukar barang) digantikan uang. Kegiatan ekonomi: produksi (menghasilkan), distribusi (menyalurkan), konsumsi (memakai).\n• Norma tertulis (UUD 1945, aturan lalu lintas) dan norma tidak tertulis (adat istiadat dengan sanksi moral)."
-        },
-        5: {
-          judul: "Kelas 5 • Geografi Indonesia, Fauna, Budaya & Kemerdekaan",
-          isi: "1. Letak Geografis dan Astronomis Indonesia\n• Letak geografis: posisi silang di antara Benua Asia & Australia serta Samudra Hindia & Pasifik (jalur pelayaran dan perdagangan strategis).\n• Letak astronomis: 6° LU – 11° LS (iklim tropis, 2 musim) dan 95° BT – 141° BT (3 zona waktu: WIB, WITA, WIT).\n\n2. Negara Maritim, Agraris & Persebaran Fauna\n• Persebaran fauna dibagi Garis Wallace dan Weber: Tipe Asiatis di barat (gajah, harimau, orangutan), Tipe Peralihan di tengah (komodo, anoa, babirusa), Tipe Australis di timur (kanguru pohon, kasuari, cenderawasih).\n\n3. Warisan Budaya & Perjuangan Kemerdekaan\n• Budaya benda (Candi Borobudur, keris, angklung, batik) & tak benda (Tari Saman, Pencak Silat, wayang). Akulturasi: perpaduan budaya tanpa menghilangkan ciri asli (Masjid Menara Kudus).\n• Perlawanan daerah (Diponegoro, Imam Bonjol, Pattimura, Cut Nyak Dien) → Budi Utomo (1908) → Sumpah Pemuda (28 Okt 1928) → Proklamasi 17 Agustus 1945."
-        },
-        6: {
-          judul: "Kelas 6 • Globalisasi, ASEAN, Lingkungan & Bela Negara",
-          isi: "1. Globalisasi dan Modernisasi\n• Globalisasi adalah mendunianya informasi, teknologi, budaya, dan perdagangan sehingga batas jarak dan waktu antarnegara terasa tipis.\n• Dampak positif: kemudahan mengakses buku digital, belajar bahasa asing, dan komunikasi cepat. Tantangan negatif: gaya hidup konsumtif, hoaks, dan lunturnya minat seni daerah.\n\n2. Peran Indonesia dalam Kerja Sama Internasional\n• Indonesia adalah salah satu dari 5 negara pendiri ASEAN (Deklarasi Bangkok, 8 Agustus 1967) bersama Malaysia, Filipina, Singapura, dan Thailand.\n• Aktif mengirimkan Pasukan Perdamaian Garuda (PBB) dan menjadi pelopor Gerakan Non-Blok (GNB).\n\n3. Isu Lingkungan Global & Cinta Tanah Air\n• Pemanasan global akibat emisi gas rumah kaca memicu mencairnya es kutub dan naiknya permukaan air laut. Solusinya melalui pembangunan berkelanjutan, hemat listrik, prinsip 3R, dan menanam pohon.\n• Bela negara pelajar: belajar sungguh-sungguh, bangga produk Indonesia, melestarikan budaya daerah, dan menggunakan media digital secara santun."
+        {
+          id: "sej-5d",
+          kode: "Materi 5D",
+          judul: "Kerajaan-Kerajaan Hindu-Buddha di Indonesia",
+          ringkas: "Kutai, Tarumanagara, Sriwijaya, Mataram Kuno, Medang Kamulan, Kediri, Singasari, dan Majapahit.",
+          isi: "1. Kerajaan Awal Nusantara\n• Kerajaan Kutai Martadipura (Abad V M, Kaltim): Kerajaan Hindu tertua di Indonesia di hulu Sungai Mahakam. Peninggalan 7 Prasasti Yupa beraksara Pallawa & bahasa Sanskerta; mencapai puncak kejayaan pada masa Maharaja Mulawarman.\n• Kerajaan Tarumanagara (Jawa Barat): Raja Purnawarman membangun saluran Sungai Candrabhaga dan Gomati (Prasasti Tugu) serta meninggalkan Prasasti Ciaruteun.\n• Kerajaan Sriwijaya (Sumatra): Kemaharajaan maritim Buddha Mahayana penguasa Selat Malaka (Raja Balaputradewa, Prasasti Kedukan Bukit, catatan pendeta I-Tsing).\n\n2. Kerajaan di Jawa Tengah & Jawa Timur\n• Mataram Kuno: Dinasti Sanjaya (Hindu, Candi Prambanan) dan Dinasti Syailendra (Buddha, Candi Borobudur).\n• Medang Kamulan & Kediri: Didirikan Mpu Sindok (Wangsa Isyana); Airlangga membelah kerajaan menjadi Jenggala dan Panjalu/Kediri (Prabu Jayabhaya).\n• Singasari (1222–1292 M): Didirikan Ken Arok; memuncak pada Prabu Kertanagara (Ekspedisi Pamalayu).\n• Majapahit (1293–Abad XV M): Didirikan Raden Wijaya; mencapai puncak keemasan pada Prabu Hayam Wuruk dan Mahapatih Gajah Mada (Sumpah Palapa), dengan semboyan 'Bhinneka Tunggal Ika' dalam Kakawin Sutasoma karya Mpu Tantular."
         }
-      }
+      ],
+      "Sosiologi": [
+        {
+          id: "sos-6",
+          kode: "Bab 6",
+          judul: "Fungsi Sosiologi, Lembaga, Tindakan & Interaksi Sosial",
+          ringkas: "Auguste Comte (Hukum Tiga Stadia), ciri non-etis, fungsi manifes vs laten, Max Weber, & akulturasi.",
+          isi: "1. Hakikat Sosiologi & Tokoh Klasik\n• Berasal dari kata 'socius' (kawan/masyarakat) dan 'logos' (ilmu). Auguste Comte (Bapak Sosiologi) merumuskan Hukum Tiga Stadia perkembangan pemikiran manusia: Teologis → Metafisik → Positivisme.\n• Émile Durkheim meneliti Fakta Sosial serta Solidaritas Mekanik dan Organik; Karl Marx merumuskan Teori Pertentangan Kelas (borjuis vs proletar).\n• Empat Ciri Sosiologi: Empiris, Teoritis, Kumulatif, dan Non-Etis (tidak menilai baik/buruk suatu fenomena, melainkan menjelaskan fakta secara objektif).\n\n2. Lembaga Sosial & Tindakan Sosial (Max Weber)\n• Fungsi Manifes: Fungsi nyata yang disadari/diharapkan (sekolah mentransfer ilmu). Fungsi Laten: Konsekuensi tersembunyi yang tidak direncanakan (sekolah menunda usia pernikahan dini).\n• Empat Tipe Tindakan Sosial Max Weber: Rasional Instrumental (pertimbangan logis sarana-tujuan, misal belajar giat demi lolos PTN), Berorientasi Nilai, Tradisional, dan Afektif.\n\n3. Interaksi Sosial (Asosiatif & Disosiatif)\n• Syarat interaksi: Kontak sosial dan komunikasi. Faktor pendorong: imitasi, identifikasi, sugesti, simpati, empati, dan motivasi.\n• Asosiatif: Kerja sama, akomodasi, asimilasi (A + B = C), dan akulturasi (perpaduan dua budaya tanpa menghilangkan ciri asli unsur pembentuknya, A + B = AB, contoh Candi Borobudur).\n• Disosiatif: Persaingan, kontravensi, dan konflik sosial."
+        }
+      ],
+      "Geografi": [
+        {
+          id: "geo-7a",
+          kode: "Materi 7A",
+          judul: "Pengetahuan Dasar, Konsep Esensial & Pendekatan Geografi",
+          ringkas: "Objek material geosfer (biosfer, litosfer, dll.), 10 konsep esensial, 3 pendekatan, dan 4 prinsip.",
+          isi: "1. Pengertian & Objek Studi Geografi\n• Berasal dari bahasa Yunani 'geo' (bumi) dan 'graphein' (pelukisan). Bapak Geografi Dunia adalah Eratosthenes; Bapak Geografi Indonesia adalah Prof. R. Bintarto.\n• Objek Material (5 Lapisan Geosfer): Atmosfer (udara), Litosfer (batuan), Hidrosfer (perairan), Biosfer (kehidupan flora dan fauna), dan Antroposfer (manusia).\n• Objek Formal: Sudut pandang keruangan dengan analisis 5W + 1H.\n\n2. Sepuluh Konsep Esensial Geografi\nLokasi (absolut & relatif), Jarak, Keterjangkauan / Aksesibilitas (kemudahan akses transportasi/lokasi), Pola, Morfologi, Aglomerasi, Nilai Kegunaan, Interaksi & Interdependensi, Diferensiasi Area, dan Keterkaitan Ruang.\n\n3. Tiga Pendekatan & Empat Prinsip Geografi\n• Pendekatan: Keruangan (spasial), Kelingkungan (ekologis), dan Kompleks Wilayah (gabungan keruangan & kelingkungan, misal kajian banjir hilir akibat deforestasi hulu DAS).\n• Prinsip: Persebaran (distribusi), Interelasi (sebab-akibat), Deskripsi, dan Korologi (perpaduan ketiganya)."
+        },
+        {
+          id: "geo-7b",
+          kode: "Materi 7B",
+          judul: "Peta, Penginderaan Jauh & Sistem Informasi Geografis (SIG)",
+          ringkas: "Skala & proyeksi peta, 9 unsur interpretasi citra (asosiasi, situs, rona), serta komponen SIG.",
+          isi: "1. Kartografi & Perhitungan Skala Peta\n• Komponen peta: Judul, orientasi utara, skala, legenda, simbol, garis astronomis, inset, tata warna, lettering, sumber & tahun.\n• Rumus Skala: Skala = Jarak Peta (Jp) / Jarak Sebenarnya (Js). Contoh: Jp = 4 cm pada skala 1 : 250.000 → Js = 4 × 250.000 = 1.000.000 cm = 10 km.\n• Proyeksi Peta: Azimutal/Zenital (kutub), Kerucut (lintang sedang), Silinder (ekuator). Syarat: Ekuivalen, Ekuidistan, Konform.\n\n2. Penginderaan Jauh (Remote Sensing)\n• Menggunakan tenaga pasif (matahari) atau aktif (radar). Sembilan unsur interpretasi citra: Rona & warna, ukuran, bentuk, tekstur, pola, bayangan, situs, asosiasi (keterkaitan objek dengan objek pendukung di sekitarnya, misal gedung sekolah berbentuk I/L/U berasosiasi dengan lapangan dan tiang bendera), dan konvergensi bukti.\n\n3. Sistem Informasi Geografis (SIG)\n• Tiga subsistem: Input data, penyimpanan & manipulasi (buffering, overlay), serta output data.\n• Lima komponen pokok SIG: Hardware, Software (ArcGIS, QGIS), Data Geografis (spasial vektor/raster & atribut), Brainware, dan Metode Analisis."
+        }
+      ],
+      "Informatika": [
+        {
+          id: "inf-8",
+          kode: "Bab 8",
+          judul: "Berpikir Komputasional, Algoritma & Struktur Data",
+          ringkas: "4 pilar computational thinking, flowchart, Linear vs Binary Search, Sorting, Stack & Queue.",
+          isi: "1. Empat Pilar Berpikir Komputasional\n• Dekomposisi: Memecah masalah kompleks menjadi sub-masalah yang lebih kecil.\n• Pengenalan Pola: Menemukan kesamaan atau keteraturan data berulang.\n• Abstraksi: Menyaring informasi penting yang relevan dan mengabaikan detail teknis yang tidak diperlukan.\n• Perancangan Algoritma: Menyusun langkah penyelesaian masalah secara logis dan sistematis.\n\n2. Notasi Algoritma & Flowchart\n• Simbol Flowchart: Terminator oval (mulai/selesai), Persegi panjang (proses), Jajaran genjang (Input/Output), Belah ketupat / Decision (percabangan kondisi True/False).\n\n3. Algoritma Pencarian, Pengurutan & Struktur Data\n• Searching: Linear Search O(n) memeriksa satu per satu; Binary Search O(log n) membagi dua ruang pencarian secara berulang dengan syarat mutlak data sudah terurut (sorted).\n• Sorting: Bubble Sort (membandingkan dan menukar dua elemen berdampingan hingga elemen terbesar mengapung ke ujung), Insertion Sort, dan Selection Sort.\n• Struktur Data Linier: Stack / Tumpukan (prinsip LIFO: Last-In-First-Out, operasi Push & Pop) dan Queue / Antrean (prinsip FIFO: First-In-First-Out, operasi Enqueue & Dequeue)."
+        }
+      ],
+      "Matematika": [
+        {
+          id: "mat-9a",
+          kode: "Materi 9A",
+          judul: "Persamaan Kuadrat (Akar, Diskriminan & Teorema Vieta)",
+          ringkas: "Bentuk baku ax² + bx + c = 0, rumus ABC, sifat akar berdasarkan D = b² - 4ac, dan Teorema Vieta.",
+          isi: "1. Bentuk Umum & Metode Mencari Akar\n• Bentuk baku: ax² + bx + c = 0 dengan a ≠ 0.\n• Metode penyelesaian: Faktorisasi dan Rumus Kuadratik (ABC): x1,2 = (-b ± √(b² - 4ac)) / 2a.\n\n2. Diskriminan (D = b² - 4ac) & Sifat Akar\n• D > 0: Memiliki dua akar real berbeda (rasional jika D bilangan kuadrat sempurna, irasional jika bukan).\n• D = 0: Memiliki dua akar real kembar (x1 = x2 = -b / 2a).\n• D < 0: Tidak memiliki akar real (akar imajiner).\nContoh: 2x² - 5x - 3 = 0 → D = (-5)² - 4(2)(-3) = 25 + 24 = 49 > 0 (dua akar real berbeda rasional).\n\n3. Teorema Vieta (Jumlah & Hasil Kali Akar)\n• x1 + x2 = -b / a\n• x1 · x2 = c / a\n• Identitas kuadrat: x1² + x2² = (x1 + x2)² - 2(x1 · x2)\n• Menyusun persamaan kuadrat baru: x² - (x1 + x2)x + (x1 · x2) = 0."
+        },
+        {
+          id: "mat-9b",
+          kode: "Materi 9B",
+          judul: "Fungsi Kuadrat (Sifat Parabola, Titik Puncak & Aplikasi)",
+          ringkas: "Pengaruh koefisien a, b, c, D terhadap grafik parabola, titik balik (xp, yp), dan tinggi maksimum.",
+          isi: "1. Sifat Grafik Fungsi Kuadrat f(x) = ax² + bx + c\n• Arah terbuka parabola: Jika a > 0 terbuka ke atas (titik balik minimum); jika a < 0 terbuka ke bawah (titik balik maksimum).\n• Kedudukan terhadap sumbu X: D > 0 memotong sumbu X di dua titik; D = 0 menyinggung sumbu X; D < 0 tidak memotong sumbu X.\n• Definit Positif (a > 0 dan D < 0) dan Definit Negatif (a < 0 dan D < 0).\n• Posisi sumbu simetri terhadap sumbu Y: Jika a·b > 0 titik balik di kiri sumbu Y; jika a·b < 0 titik balik di kanan sumbu Y; jika b = 0 tepat di sumbu Y.\n\n2. Koordinat Titik Puncak (xp, yp)\n• Sumbu simetri: xp = -b / (2a)\n• Nilai optimum: yp = f(xp) = D / (-4a)\n\n3. Menyusun Fungsi Kuadrat & Aplikasi\n• Diketahui titik potong sumbu X (x1, 0) dan (x2, 0): y = a(x - x1)(x - x2).\n• Diketahui titik puncak (xp, yp): y = a(x - xp)² + yp.\n• Aplikasi lintasan benda: h(t) = v0·t - g·t² untuk menentukan tinggi maksimum pada tp = -b / (2a)."
+        }
+      ],
+      "Pendidikan Pancasila": [
+        {
+          id: "pp-10a",
+          kode: "Materi 10A",
+          judul: "Latar Belakang, Gagasan Tokoh & Perumusan Pancasila",
+          ringkas: "Sidang BPUPK, usulan Yamin, Soepomo, Soekarno (Trisila/Ekasila), Piagam Jakarta & Sidang PPKI.",
+          isi: "1. Pembentukan BPUPK & Sidang Pertama\n• BPUPK (Dokuritsu Zyunbi Tyoosakai) dibentuk 29 April 1945 dan diketuai Dr. K.R.T. Radjiman Wedyodiningrat.\n• Sidang Pertama BPUPK (29 Mei – 1 Juni 1945) merumuskan dasar negara:\n  - Mr. Mohammad Yamin (29 Mei 1945): Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat.\n  - Prof. Dr. Soepomo (31 Mei 1945): Konsep Negara Integralistik (Persatuan, Kekeluargaan, Keseimbangan Lahir Batin, Musyawarah, Keadilan Rakyat).\n  - Ir. Soekarno (1 Juni 1945): Menyampaikan pidato Pancasila yang dapat diperas menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan) dan diperas lagi menjadi Ekasila, yaitu Gotong Royong.\n\n2. Piagam Jakarta & Sidang Pertama PPKI (18 Agustus 1945)\n• Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945.\n• Pada Sidang PPKI 18 Agustus 1945, atas usul Mohammad Hatta demi menjaga persatuan dan integrasi bangsa dari keberatan perwakilan Indonesia bagian timur, sila pertama diubah menjadi 'Ketuhanan Yang Maha Esa'."
+        },
+        {
+          id: "pp-10b",
+          kode: "Materi 10B",
+          judul: "Membangun Perilaku Taat Hukum & Hierarki Peraturan",
+          ringkas: "Teori tujuan hukum (Etis, Utilitas, Campuran), motif ketaatan Kelman, dan UU No. 12 Tahun 2011.",
+          isi: "1. Tujuan Hukum & Motif Ketaatan Hukum\n• Teori Etis (Aristoteles): Mewujudkan keadilan.\n• Teori Utilitas / Utilitarianisme (Jeremy Bentham): Menjamin kemanfaatan dan kebahagiaan terbesar bagi sebanyak mungkin orang.\n• Teori Campuran (Mochtar Kusumaatmadja): Ketertiban, kepastian, keadilan, dan kemanfaatan.\n• Tiga Motif Ketaatan Hukum (H.C. Kelman): Compliance (kepatuhan karena takut sanksi), Identification (menjaga hubungan kelompok), dan Internalization (penghayatan tertinggi karena nilai hukum selaras dengan hati nurani).\n\n2. Hierarki Peraturan Perundang-Undangan (Pasal 7 ayat 1 UU No. 12 Tahun 2011)\n1) Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945)\n2) Ketetapan Majelis Permusyawaratan Rakyat (TAP MPR)\n3) Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)\n4) Peraturan Pemerintah (PP)\n5) Peraturan Presiden (Perpres)\n6) Peraturan Daerah Provinsi (Perda Provinsi)\n7) Peraturan Daerah Kabupaten/Kota (Perda Kabupaten/Kota)"
+        }
+      ]
     };
 
+    // BANK LATIHAN SOAL & PEMBAHASAN KELAS X (50 SOAL LENGKAP DARI PDF)
     const DATA_QUIZ = {
-      "Matematika": {
-        1: [
-          { q: "Manakah kelompok yang semuanya merupakan bilangan genap?", opts: ["1, 3, 5, 7", "2, 4, 6, 8", "2, 5, 8, 11", "3, 6, 9, 12"], ans: 1 },
-          { q: "Hasil dari 25 + 15 adalah...", opts: ["30", "35", "40", "45"], ans: 2 },
-          { q: "Budi memiliki 75 kelereng lalu diberikan 32 kelereng kepada adiknya. Sisa kelereng Budi adalah...", opts: ["43 kelereng", "47 kelereng", "33 kelereng", "53 kelereng"], ans: 0 },
-          { q: "Lanjutkan pola bilangan berikut: 2, 4, 6, 8, ...", opts: ["9", "10", "11", "12"], ans: 1 },
-          { q: "Angka 7 pada bilangan 47 menempati nilai tempat...", opts: ["Puluhan", "Ratusan", "Satuan", "Ribuan"], ans: 2 }
-        ],
-        2: [
-          { q: "Pada bilangan 3.542, angka 5 menempati nilai tempat...", opts: ["Satuan", "Puluhan", "Ratusan", "Ribuan"], ans: 2 },
-          { q: "Bentuk perkalian dari penjumlahan berulang 3 + 3 + 3 + 3 adalah...", opts: ["3 × 3", "4 × 3", "4 × 4", "3 × 5"], ans: 1 },
-          { q: "Ibu memiliki 20 permen yang dibagikan sama rata kepada 4 anak. Setiap anak mendapat...", opts: ["4 permen", "5 permen", "6 permen", "8 permen"], ans: 1 },
-          { q: "Lama waktu 2 jam sama dengan berapa menit?", opts: ["60 menit", "100 menit", "120 menit", "180 menit"], ans: 2 },
-          { q: "Hasil dari 25 × 4 adalah...", opts: ["80", "90", "100", "125"], ans: 2 }
-        ],
-        3: [
-          { q: "Hasil dari operasi hitung 10 + 5 × 2 adalah...", opts: ["30", "20", "25", "17"], ans: 1 },
-          { q: "Pecahan yang senilai dengan 1/2 adalah...", opts: ["2/3", "3/6", "1/4", "3/5"], ans: 1 },
-          { q: "Bentuk paling sederhana dari pecahan 12/18 adalah...", opts: ["6/9", "3/4", "2/3", "4/6"], ans: 2 },
-          { q: "Panjang pita Rina adalah 2 meter. Jika diubah ke sentimeter menjadi...", opts: ["20 cm", "200 cm", "2.000 cm", "2 cm"], ans: 1 },
-          { q: "Ibu membeli 3 kg gula pasir. Berat gula pasir tersebut dalam gram adalah...", opts: ["30 gram", "300 gram", "3.000 gram", "30.000 gram"], ans: 2 }
-        ],
-        4: [
-          { q: "Faktor Persekutuan Terbesar (FPB) dari 12 dan 18 adalah...", opts: ["3", "6", "12", "36"], ans: 1 },
-          { q: "Kelipatan Persekutuan Terkecil (KPK) dari 4 dan 6 adalah...", opts: ["8", "12", "18", "24"], ans: 1 },
-          { q: "Sudut yang besarnya kurang dari 90° disebut sudut...", opts: ["Siku-siku", "Tumpul", "Lancip", "Lurus"], ans: 2 },
-          { q: "Sebuah persegi memiliki panjang sisi 5 cm. Luas persegi tersebut adalah...", opts: ["20 cm²", "25 cm²", "10 cm²", "15 cm²"], ans: 1 },
-          { q: "Sebuah persegi panjang berukuran panjang 8 cm dan lebar 4 cm. Kelilingnya adalah...", opts: ["12 cm", "24 cm", "32 cm", "16 cm"], ans: 1 }
-        ],
-        5: [
-          { q: "Hasil dari penjumlahan pecahan 1/2 + 1/4 adalah...", opts: ["2/6", "3/4", "2/4", "1/6"], ans: 1 },
-          { q: "Berapakah 20% dari 200?", opts: ["20", "40", "50", "80"], ans: 1 },
-          { q: "Sebuah peta berskala 1 : 100.000. Jika jarak dua kota pada peta 2 cm, jarak sebenarnya adalah...", opts: ["200 meter", "2 km", "20 km", "200 km"], ans: 1 },
-          { q: "Sebuah mobil menempuh jarak 120 km dalam waktu 2 jam. Kecepatan mobil tersebut adalah...", opts: ["40 km/jam", "50 km/jam", "60 km/jam", "240 km/jam"], ans: 2 },
-          { q: "Sebuah kubus memiliki panjang rusuk 4 cm. Volume kubus tersebut adalah...", opts: ["16 cm³", "48 cm³", "64 cm³", "96 cm³"], ans: 2 }
-        ],
-        6: [
-          { q: "Sebuah lingkaran memiliki jari-jari 7 cm (π = 22/7). Luas lingkaran tersebut adalah...", opts: ["44 cm²", "88 cm²", "154 cm²", "308 cm²"], ans: 2 },
-          { q: "Bangun ruang yang memiliki 1 sisi lengkung, tidak memiliki rusuk, dan tidak memiliki titik sudut adalah...", opts: ["Tabung", "Kerucut", "Bola", "Kubus"], ans: 2 },
-          { q: "Nilai rata-rata (mean) dari data 4, 6, 8, 10 adalah...", opts: ["6", "7", "8", "28"], ans: 1 },
-          { q: "Median (nilai tengah) dari data terurut 2, 4, 6, 8, 10 adalah...", opts: ["4", "5", "6", "8"], ans: 2 },
-          { q: "Modus dari data 2, 3, 3, 4, 5 adalah...", opts: ["2", "3", "4", "5"], ans: 1 }
-        ]
-      },
-      "Bahasa Indonesia": {
-        1: [
-          { q: "Manakah yang termasuk kelompok huruf vokal?", opts: ["B, C, D, F, G", "A, I, U, E, O", "K, L, M, N, P", "A, B, C, D, E"], ans: 1 },
-          { q: "Huruf pertama pada kata 'Sekolah' termasuk huruf...", opts: ["Vokal", "Konsonan", "Kapital saja", "Angka"], ans: 1 },
-          { q: "Pemenggalan suku kata yang tepat untuk kata 'Sepatu' adalah...", opts: ["sep-a-tu", "se-pa-tu", "se-pat-u", "s-e-p-a-t-u"], ans: 1 },
-          { q: "Kata 'Sekolah' terdiri dari berapa suku kata?", opts: ["2 suku kata", "3 suku kata", "4 suku kata", "5 suku kata"], ans: 1 },
-          { q: "Di bawah ini yang merupakan huruf konsonan adalah...", opts: ["A", "E", "M", "O"], ans: 2 }
-        ],
-        2: [
-          { q: "Kata yang menunjukkan tindakan atau kegiatan disebut...", opts: ["Kata benda", "Kata kerja", "Kata sifat", "Kata keterangan"], ans: 1 },
-          { q: "Manakah yang termasuk contoh kata sifat?", opts: ["Membaca", "Kucing", "Pintar", "Kemarin"], ans: 2 },
-          { q: "Tanda baca yang digunakan untuk mengakhiri kalimat tanya adalah...", opts: ["Titik (.)", "Koma (,)", "Tanda tanya (?)", "Tanda seru (!)"], ans: 2 },
-          { q: "'Tolong tutup pintu itu!' Kalimat tersebut diakhiri tanda...", opts: ["Titik", "Tanya", "Seru", "Titik dua"], ans: 2 },
-          { q: "Kata 'Meja, sekolah, kucing, buku' termasuk jenis...", opts: ["Kata benda", "Kata kerja", "Kata sifat", "Kata keterangan"], ans: 0 }
-        ],
-        3: [
-          { q: "Persamaan kata (sinonim) dari 'indah' adalah...", opts: ["Buruk", "Cantik", "Jelek", "Kotor"], ans: 1 },
-          { q: "Lawan kata (antonim) dari 'rajin' adalah...", opts: ["Pandai", "Malas", "Tekun", "Cepat"], ans: 1 },
-          { q: "'Siapa nama gurumu?' Kalimat di samping termasuk jenis kalimat...", opts: ["Berita", "Perintah", "Tanya", "Seru"], ans: 2 },
-          { q: "'Wah, indah sekali pemandangannya!' merupakan contoh kalimat...", opts: ["Berita", "Tanya", "Perintah", "Seru"], ans: 3 },
-          { q: "Sinonim dari kata 'pintar' adalah...", opts: ["Bodoh", "Pandai", "Malas", "Lambat"], ans: 1 }
-        ],
-        4: [
-          { q: "Orang yang menjadi pelaku di dalam sebuah cerita disebut...", opts: ["Tokoh", "Tema", "Latar", "Alur"], ans: 0 },
-          { q: "Keterangan tempat, waktu, dan suasana dalam cerita disebut...", opts: ["Amanat", "Penokohan", "Latar", "Tema"], ans: 2 },
-          { q: "Pesan atau pelajaran yang ingin disampaikan penulis melalui cerita adalah...", opts: ["Alur", "Amanat", "Latar", "Tokoh"], ans: 1 },
-          { q: "Bagian pantun pada baris ketiga dan keempat yang berisi pesan disebut...", opts: ["Sampiran", "Isi", "Judul", "Rima"], ans: 1 },
-          { q: "Sajak atau rima yang digunakan pada pantun umumnya adalah...", opts: ["a-a-a-a", "a-b-a-b", "a-a-b-b", "a-b-b-a"], ans: 1 }
-        ],
-        5: [
-          { q: "Teks yang berisi langkah-langkah membuat atau melakukan sesuatu disebut...", opts: ["Narasi", "Prosedur", "Deskripsi", "Persuasi"], ans: 1 },
-          { q: "Teks yang menjelaskan proses terjadinya suatu peristiwa alam seperti hujan disebut teks...", opts: ["Eksplanasi", "Narasi", "Prosedur", "Deskripsi"], ans: 0 },
-          { q: "'Marilah kita menjaga kebersihan lingkungan!' merupakan contoh kalimat dalam teks...", opts: ["Prosedur", "Persuasi", "Narasi", "Eksplanasi"], ans: 1 },
-          { q: "Gagasan utama yang menjadi dasar pembahasan dalam sebuah paragraf disebut...", opts: ["Ide pokok", "Latar", "Amanat", "Sampiran"], ans: 0 },
-          { q: "Langkah pertama dalam membuat ringkasan bacaan adalah...", opts: ["Menghapus semua kalimat", "Membaca teks dengan saksama", "Mengubah judul cerita", "Menulis kesimpulan dulu"], ans: 1 }
-        ],
-        6: [
-          { q: "Ungkapan 'buah tangan' memiliki arti...", opts: ["Buah yang dibawa", "Oleh-oleh", "Suka mencuri", "Gemar membaca"], ans: 1 },
-          { q: "Orang yang tidak sombong disebut dengan ungkapan...", opts: ["Panjang tangan", "Kutu buku", "Rendah hati", "Buah tangan"], ans: 2 },
-          { q: "Makna peribahasa 'Rajin pangkal pandai' adalah...", opts: ["Hidup hemat membuat kaya", "Rajin belajar membuat pintar", "Persatuan membuat kuat", "Suka membaca buku"], ans: 1 },
-          { q: "Manakah penulisan kata baku yang benar sesuai KBBI?", opts: ["Apotik", "Aktifitas", "Nasihat", "Ijin"], ans: 2 },
-          { q: "Bentuk kata baku dari 'resiko' dan 'praktek' adalah...", opts: ["Risiko dan praktik", "Resiko dan praktik", "Risiko dan praktek", "Reseko dan praktek"], ans: 0 }
-        ]
-      },
-      "Bahasa Inggris": {
-        1: [
-          { q: "Kamu menyapa guru pada pukul 08.00 pagi dengan mengucapkan...", opts: ["Good night", "Good morning", "Goodbye", "Good evening"], ans: 1 },
-          { q: "'My name ___ Budi.' Kata yang tepat untuk melengkapi kalimat tersebut adalah...", opts: ["am", "is", "are", "do"], ans: 1 },
-          { q: "Bahasa Inggris dari kata 'Buku' adalah...", opts: ["Pencil", "Bag", "Book", "Ruler"], ans: 2 },
-          { q: "What color is a banana when it is ripe?", opts: ["Red", "Blue", "Yellow", "Black"], ans: 2 },
-          { q: "'This is ___ eraser.' Artikel yang tepat adalah...", opts: ["a", "an", "are", "two"], ans: 1 }
-        ],
-        2: [
-          { q: "'___ is a big elephant.' (Menunjuk 1 ekor gajah di jarak dekat)", opts: ["This", "These", "Those", "They"], ans: 0 },
-          { q: "Look at ___ birds over there in the sky! (Jauh dan jamak)", opts: ["this", "that", "these", "those"], ans: 3 },
-          { q: "Mother is cooking soup in the...", opts: ["Bedroom", "Bathroom", "Kitchen", "Living room"], ans: 2 },
-          { q: "Siti wants to drink a glass of water because she is...", opts: ["Hungry", "Thirsty", "Sleepy", "Angry"], ans: 1 },
-          { q: "Terjemahan dari 'Saya merasa bahagia' ke Bahasa Inggris adalah...", opts: ["I is happy", "I am happy", "I are happy", "She am happy"], ans: 1 }
-        ],
-        3: [
-          { q: "It is 09.00. In English we say: 'It is nine ___'", opts: ["past", "to", "o'clock", "half"], ans: 2 },
-          { q: "Today is Monday. Tomorrow is...", opts: ["Sunday", "Tuesday", "Wednesday", "Friday"], ans: 1 },
-          { q: "What day comes before Sunday?", opts: ["Monday", "Friday", "Saturday", "Thursday"], ans: 2 },
-          { q: "The book is ___ the table. (Di atas permukaan meja)", opts: ["in", "on", "under", "between"], ans: 1 },
-          { q: "A fish ___ swim, but it cannot walk.", opts: ["can", "cannot", "is", "does"], ans: 0 }
-        ],
-        4: [
-          { q: "Every morning, Budi ___ to school at 06.30.", opts: ["go", "goes", "went", "going"], ans: 1 },
-          { q: "'___ they like ice cream?' Kata tanya yang tepat adalah...", opts: ["Does", "Do", "Is", "Are"], ans: 1 },
-          { q: "Look! The children ___ playing football in the field right now.", opts: ["is", "am", "are", "was"], ans: 2 },
-          { q: "A person who treats sick people in a hospital is a...", opts: ["Teacher", "Farmer", "Doctor", "Chef"], ans: 2 },
-          { q: "Where does a teacher work?", opts: ["Hospital", "School", "Farm", "Restaurant"], ans: 1 }
-        ],
-        5: [
-          { q: "An elephant is ___ than a goat.", opts: ["big", "bigger", "biggest", "more big"], ans: 1 },
-          { q: "A plane is ___ than a motorcycle.", opts: ["expensiver", "more expensive", "most expensive", "expensive"], ans: 1 },
-          { q: "Mount Everest is the ___ mountain in the world.", opts: ["high", "higher", "highest", "most high"], ans: 2 },
-          { q: "To go to the library, ___ left at the crossroad. (Belok kiri)", opts: ["turn", "go", "walk", "stop"], ans: 0 },
-          { q: "Yesterday, I ___ football with my friends.", opts: ["play", "plays", "played", "playing"], ans: 2 }
-        ],
-        6: [
-          { q: "Last Sunday, my family ___ to the beach.", opts: ["go", "goes", "went", "going"], ans: 2 },
-          { q: "Rani ___ fried rice for breakfast this morning. (Makan - bentuk lampau)", opts: ["eat", "eats", "ate", "eaten"], ans: 2 },
-          { q: "Next week, my family ___ go to Yogyakarta.", opts: ["will", "did", "was", "went"], ans: 0 },
-          { q: "In 'How to Make a Cup of Hot Tea', what do we use to stir the tea?", opts: ["A fork", "A spoon", "A knife", "A plate"], ans: 1 },
-          { q: "'First, pour water. Next, add sugar.' The word 'Next' means...", opts: ["Pertama", "Selanjutnya", "Terakhir", "Sebelumnya"], ans: 1 }
-        ]
-      },
-      "IPA": {
-        1: [
-          { q: "Indra yang digunakan untuk membedakan rasa manis dan asin pada makanan adalah...", opts: ["Hidung", "Lidah", "Kulit", "Telinga"], ans: 1 },
-          { q: "Kegiatan berikut yang membantu mencegah kuman masuk ke tubuh sebelum makan adalah...", opts: ["Mencuci tangan dengan sabun", "Menonton televisi", "Langsung tidur", "Bermain tanah"], ans: 0 },
-          { q: "Manakah kelompok berikut yang semuanya merupakan makhluk hidup?", opts: ["Batu, ayam, dan rumput", "Kucing, pohon mangga, dan ikan", "Meja, burung, dan air", "Mobil, kelinci, dan bunga"], ans: 1 },
-          { q: "Di antara permukaan berikut, kelereng akan menggelinding paling cepat di atas...", opts: ["Karpet tebal", "Jalan berbatu", "Lantai keramik halus", "Pasir pantai"], ans: 2 },
-          { q: "Benda langit yang menjadi sumber utama cahaya dan panas pada siang hari adalah...", opts: ["Bulan", "Matahari", "Bintang kecil", "Awan"], ans: 1 }
-        ],
-        2: [
-          { q: "Bagian tumbuhan yang berfungsi menyerap air dari dalam tanah adalah...", opts: ["Daun", "Bunga", "Akar", "Buah"], ans: 2 },
-          { q: "Tahapan awal pertumbuhan tumbuhan mangga setelah biji ditanam di tanah lembap adalah menjadi...", opts: ["Buah", "Kecambah", "Bunga", "Pohon tua"], ans: 1 },
-          { q: "Sifat yang hanya dimiliki oleh benda padat adalah...", opts: ["Bentuknya tetap meski wadahnya diganti", "Mengalir ke tempat rendah", "Mengikuti bentuk wadah", "Selalu basah"], ans: 0 },
-          { q: "Sumber energi yang digunakan oleh senter agar dapat menyala tanpa kabel adalah...", opts: ["Angin", "Baterai", "Air", "Minyak goreng"], ans: 1 },
-          { q: "Bayangan tubuh kita di halaman sekolah akan tampak paling pendek pada waktu...", opts: ["Pukul 07.00 pagi", "Pukul 12.00 siang", "Pukul 16.30 sore", "Pukul 17.30 sore"], ans: 1 }
-        ],
-        3: [
-          { q: "Hewan berikut yang termasuk kelompok invertebrata adalah...", opts: ["Ikan mas", "Burung merpati", "Kupu-kupu", "Kelinci"], ans: 2 },
-          { q: "Urutan siklus hidup kupu-kupu yang benar adalah...", opts: ["Telur → nimfa → kupu-kupu", "Telur → ulat → kepompong → kupu-kupu", "Telur → kepompong → ulat → kupu-kupu", "Ulat → telur → kepompong → kupu-kupu"], ans: 1 },
-          { q: "Dalam ekosistem kolam, yang termasuk komponen biotik adalah...", opts: ["Air dan batu kerikil", "Ikan mas dan tanaman teratai", "Cahaya matahari dan udara", "Suhu air dan pasir"], ans: 1 },
-          { q: "Energi yang dihasilkan ketika seseorang memetik senar gitar adalah energi...", opts: ["Panas", "Cahaya", "Bunyi", "Kimia"], ans: 2 },
-          { q: "Bentang alam berupa cekungan luas di daratan yang terisi oleh air tawar disebut...", opts: ["Lembah", "Danau", "Selat", "Tanjung"], ans: 1 }
-        ],
-        4: [
-          { q: "Gas yang dilepaskan tumbuhan ke udara sebagai hasil fotosintesis adalah...", opts: ["Karbon dioksida", "Nitrogen", "Oksigen", "Metana"], ans: 2 },
-          { q: "Munculnya titik-titik air di bagian luar gelas yang berisi es batu merupakan peristiwa...", opts: ["Menguap", "Mencair", "Mengembun", "Menyublim"], ans: 2 },
-          { q: "Buah kelapa yang sudah tua jatuh ke tanah karena pengaruh gaya...", opts: ["Gaya pegas", "Gaya magnet", "Gaya gravitasi", "Gaya listrik"], ans: 2 },
-          { q: "Peralatan rumah tangga yang mengubah energi listrik menjadi energi gerak adalah...", opts: ["Setrika", "Blender", "Lampu LED", "Kompor listrik"], ans: 1 },
-          { q: "Kelompok sumber daya alam yang tidak dapat diperbarui adalah...", opts: ["Air, udara, dan sinar matahari", "Batu bara, minyak bumi, dan emas", "Ikan, kayu jati, dan padi", "Angin, tanah, dan karet"], ans: 1 }
-        ],
-        5: [
-          { q: "Bagian mata yang berfungsi mengatur besar kecilnya pupil sesuai intensitas cahaya adalah...", opts: ["Retina", "Iris", "Kornea", "Saraf optik"], ans: 1 },
-          { q: "Bagian telinga dalam berbentuk seperti rumah siput yang berisi cairan dan ujung saraf pendengaran adalah...", opts: ["Gendang telinga", "Saluran Eustachius", "Koklea", "Daun telinga"], ans: 2 },
-          { q: "Pada rantai makanan 'Padi → Tikus → Ular → Elang', yang berperan sebagai konsumen tingkat II adalah...", opts: ["Padi", "Tikus", "Ular", "Elang"], ans: 2 },
-          { q: "Penyerapan sebagian besar sari-sari makanan ke dalam aliran darah berlangsung di...", opts: ["Lambung", "Usus halus", "Usus besar", "Kerongkongan"], ans: 1 },
-          { q: "Tahapan siklus air ketika air laut dan sungai menguap akibat panas Matahari disebut...", opts: ["Presipitasi", "Infiltrasi", "Evaporasi", "Kondensasi"], ans: 2 }
-        ],
-        6: [
-          { q: "Sendi yang memungkinkan gerakan ke segala arah seperti pada hubungan tulang lengan atas dan gelang bahu adalah...", opts: ["Sendi engsel", "Sendi putar", "Sendi peluru", "Sendi geser"], ans: 2 },
-          { q: "Tanaman stroberi dan pegagan berkembang biak secara vegetatif alami menggunakan...", opts: ["Umbi lapis", "Geragih (stolon)", "Spora", "Tunas adventif"], ans: 1 },
-          { q: "Kemampuan cicak memutuskan ekornya saat terancam predator disebut...", opts: ["Mimikri", "Hibernasi", "Autotomi", "Ekolokasi"], ans: 2 },
-          { q: "Sumber energi terbarukan yang memanfaatkan panas dari dalam perut Bumi disebut energi...", opts: ["Biomassa", "Geotermal (panas bumi)", "Bayu", "Nuklir"], ans: 1 },
-          { q: "Planet yang dikenal memiliki cincin es dan batuan yang paling besar serta jelas terlihat dari Bumi adalah...", opts: ["Mars", "Venus", "Saturnus", "Neptunus"], ans: 2 }
-        ]
-      },
-      "IPS": {
-        1: [
-          { q: "Siapa sajakah yang termasuk anggota keluarga inti di rumah?", opts: ["Paman, bibi, dan sepupu", "Ayah, ibu, dan anak", "Kakek, nenek, dan tetangga", "Teman sekolah dan guru"], ans: 1 },
-          { q: "Sikap yang mencerminkan kerja sama menjaga kebersihan di rumah adalah...", opts: ["Membiarkan mainan berserakan setelah selesai bermain", "Membantu ibu menyapu lantai dan merapikan tempat tidur", "Menonton televisi hingga larut malam tanpa belajar", "Mencoret-coret dinding kamar"], ans: 1 },
-          { q: "Bagian rumah yang digunakan untuk menerima tamu yang datang berkunjung adalah...", opts: ["Dapur", "Kamar mandi", "Ruang tamu", "Gudang"], ans: 2 },
-          { q: "Contoh aturan yang baik dilakukan sebelum keluar rumah adalah...", opts: ["Langsung berlari keluar tanpa pamit", "Meminta izin kepada orang tua terlebih dahulu", "Melempar sepatu di depan pintu", "Membiarkan pintu terbuka lebar"], ans: 1 },
-          { q: "Keterangan pribadi seperti nama lengkap, usia, dan alamat rumah disebut...", opts: ["Jadwal pelajaran", "Identitas diri", "Rute perjalanan", "Denah rumah"], ans: 1 }
-        ],
-        2: [
-          { q: "Jika kita menghadap ke arah terbitnya matahari di pagi hari (Timur), maka arah di belakang punggung kita adalah...", opts: ["Utara", "Selatan", "Barat", "Tenggara"], ans: 2 },
-          { q: "Gambar sederhana yang memudahkan kita menemukan letak ruang kelas atau rumah teman disebut...", opts: ["Denah", "Jadwal piket", "Poster", "Kalender"], ans: 0 },
-          { q: "Contoh dokumen resmi yang mencatat identitas dan tanggal lahir seorang anak sejak bayi adalah...", opts: ["Tiket bus", "Akta kelahiran", "Struk belanja", "Kartu permainan"], ans: 1 },
-          { q: "Kegiatan bekerja bersama-sama secara sukarela dengan warga sekitar membersihkan selokan disebut...", opts: ["Perlombaan", "Gotong royong", "Berdagang", "Bertamasya"], ans: 1 },
-          { q: "Empat arah mata angin utama pada peta dan denah terdiri atas...", opts: ["Utara, Timur, Selatan, Barat", "Atas, Bawah, Kiri, Kanan", "Pagi, Siang, Sore, Malam", "Tengah, Pinggir, Depan, Belakang"], ans: 0 }
-        ],
-        3: [
-          { q: "Perhatikan daftar berikut: (1) Sungai, (2) Waduk, (3) Gunung, (4) Pelabuhan. Manakah yang termasuk kenampakan buatan?", opts: ["(1) dan (3)", "(2) dan (4)", "(1) dan (4)", "(1) dan (2)"], ans: 1 },
-          { q: "Wilayah administrasi setingkat Kecamatan dipimpin oleh seorang...", opts: ["Camat", "Lurah", "Gubernur", "Bupati"], ans: 0 },
-          { q: "Sebagian besar penduduk yang tinggal di daerah dataran tinggi seperti Dieng dan Puncak bermata pencaharian sebagai...", opts: ["Nelayan ikan laut", "Petani sayuran dan perkebunan teh", "Pengrajin perahu layar", "Petambak garam"], ans: 1 },
-          { q: "Kepala pemerintahan yang memimpin wilayah administrasi Kabupaten disebut...", opts: ["Wali Kota", "Bupati", "Camat", "Kepala Desa"], ans: 1 },
-          { q: "Masyarakat di daerah pesisir pantai umumnya bekerja sebagai...", opts: ["Petani teh", "Nelayan dan petambak garam", "Pekerja tambang batu bara", "Petani sayuran dataran tinggi"], ans: 1 }
-        ],
-        4: [
-          { q: "Bukti sejarah utama yang menunjukkan keberadaan Kerajaan Kutai sebagai kerajaan Hindu tertua di Indonesia adalah...", opts: ["Candi Borobudur", "Prasasti Yupa", "Masjid Agung Demak", "Candi Prambanan"], ans: 1 },
-          { q: "Pengrajin kayu yang mengolah papan menjadi meja dan kursi belajar sedang melakukan kegiatan ekonomi berupa...", opts: ["Produksi", "Distribusi", "Konsumsi", "Barter"], ans: 0 },
-          { q: "Kebutuhan utama manusia yang harus dipenuhi terlebih dahulu agar dapat bertahan hidup (sandang, pangan, papan) disebut kebutuhan...", opts: ["Tersier", "Sekunder", "Primer", "Mewah"], ans: 2 },
-          { q: "Sistem pengairan sawah terasering yang merupakan kearifan lokal masyarakat Bali adalah...", opts: ["Sasi", "Subak", "Ngaben", "Sekaten"], ans: 1 },
-          { q: "Sistem perdagangan tukar-menukar barang secara langsung sebelum ditemukannya uang disebut...", opts: ["Konsumsi", "Barter", "Distribusi", "Ekspor"], ans: 1 }
-        ],
-        5: [
-          { q: "Keuntungan utama letak geografis Indonesia yang berada di antara dua benua dan dua samudra bagi bidang ekonomi adalah...", opts: ["Indonesia mengalami empat musim setiap tahun", "Indonesia menjadi jalur persimpangan perdagangan dan pelayaran internasional", "Seluruh wilayah Indonesia memiliki zona waktu yang sama", "Indonesia tidak memiliki wilayah laut"], ans: 1 },
-          { q: "Hewan endemik seperti komodo dan anoa termasuk kelompok fauna Indonesia bagian tengah yang disebut tipe...", opts: ["Asiatis", "Peralihan", "Australis", "Endemik Barat"], ans: 1 },
-          { q: "Manakah pasangan warisan budaya tak benda asal Indonesia yang telah diakui dunia?", opts: ["Candi Prambanan dan Keris", "Tari Saman dan Pencak Silat", "Benteng Rotterdam dan Arca", "Candi Borobudur dan Batik"], ans: 1 },
-          { q: "Organisasi pergerakan nasional modern pertama yang berdiri pada tahun 1908 adalah...", opts: ["Sumpah Pemuda", "Budi Utomo", "ASEAN", "Gerakan Non-Blok"], ans: 1 },
-          { q: "Garis khayal biogeografi yang membagi persebaran fauna Indonesia menjadi tiga zona adalah...", opts: ["Garis Khatulistiwa dan Bujur", "Garis Wallace dan Garis Weber", "Garis Lintang Utara dan Selatan", "Garis Waktu WIB dan WIT"], ans: 1 }
-        ],
-        6: [
-          { q: "Sikap bijak pelajar dalam menghadapi arus globalisasi budaya asing yang masuk melalui internet adalah...", opts: ["Meniru seluruh gaya hidup luar negeri tanpa menyaringnya", "Menolak seluruh perkembangan teknologi komunikasi modern", "Menyaring budaya asing sesuai nilai Pancasila serta tetap melestarikan budaya bangsa", "Melupakan kesenian daerah sendiri"], ans: 2 },
-          { q: "Organisasi kerja sama regional di kawasan Asia Tenggara di mana Indonesia menjadi salah satu negara pendirinya adalah...", opts: ["ASEAN", "Uni Eropa", "OPEC", "NATO"], ans: 0 },
-          { q: "Tindakan nyata yang dapat dilakukan siswa sekolah dasar untuk mengurangi dampak pemanasan global adalah...", opts: ["Membiarkan lampu dan kipas angin kelas menyala saat jam pulang", "Menghemat penggunaan listrik, mengurangi sampah plastik, dan menanam pohon", "Membakar sampah plastik di halaman sekolah setiap hari", "Menggunakan plastik sekali pakai setiap saat"], ans: 1 },
-          { q: "Deklarasi yang menandai berdirinya ASEAN pada tanggal 8 Agustus 1967 adalah...", opts: ["Deklarasi Djuanda", "Deklarasi Bangkok", "Sumpah Pemuda", "Konferensi Asia Afrika"], ans: 1 },
-          { q: "Pembangunan yang memenuhi kebutuhan masa kini tanpa merusak kemampuan lingkungan bagi generasi masa depan disebut...", opts: ["Industrialisasi cepat", "Pembangunan berkelanjutan", "Modernisasi budaya", "Perdagangan bebas"], ans: 1 }
-        ]
-      }
+      "Fisika": [
+        {
+          q: "Seorang peneliti mengamati bahwa es batu mencair di atas suhu 0°C pada tekanan 1 atm, lalu merumuskan dugaan sementara mengenai pengaruh garam terhadap titik beku air sebelum merancang percobaan. Pernyataan es batu mencair dan langkah merumuskan dugaan sementara tersebut secara berurutan merupakan bagian dari...",
+          opts: ["Fakta ilmiah dan hipotesis kerja", "Konsep ilmiah dan kesimpulan", "Hukum fisika dan observasi", "Teori fisika dan variabel kontrol", "Prinsip fisika dan analisis data"],
+          ans: 0,
+          pembahasan: "Kejadian objektif yang diamati adalah fakta ilmiah, sedangkan dugaan sementara yang dapat diuji disebut hipotesis kerja."
+        },
+        {
+          q: "Pada pengukuran diameter sebuah silinder logam menggunakan jangka sorong, garis nol skala nonius berada tepat melewati angka 2,4 cm pada skala utama, dan garis ke-6 pada skala nonius berimpit lurus dengan garis skala utama. Hasil pengukuran diameter silinder tersebut adalah...",
+          opts: ["2,40 cm", "2,46 cm", "2,64 cm", "3,00 cm", "2,06 cm"],
+          ans: 1,
+          pembahasan: "Hasil = Skala Utama + (Skala Nonius × 0,01 cm) = 2,4 cm + (6 × 0,01 cm) = 2,46 cm."
+        },
+        {
+          q: "Besaran tekanan (P) didefinisikan sebagai gaya per satuan luas permukaan (P = F / A). Dimensi dari besaran tekanan adalah...",
+          opts: ["[M][L][T]⁻²", "[M][L]²[T]⁻²", "[M][L]⁻¹[T]⁻²", "[M][L]⁻²[T]⁻¹", "[M][L]⁻³"],
+          ans: 2,
+          pembahasan: "Dimensi Gaya [M][L][T]⁻² dibagi Luas [L]² menghasilkan [M][L]⁻¹[T]⁻²."
+        },
+        {
+          q: "Hasil pengukuran panjang dan lebar sebidang pelat tipis masing-masing adalah 12,5 cm (3 angka penting) dan 4,2 cm (2 angka penting). Menurut aturan angka penting, luas pelat tipis tersebut adalah...",
+          opts: ["52,5 cm²", "52,50 cm²", "53 cm²", "52 cm²", "50 cm²"],
+          ans: 3,
+          pembahasan: "12,5 × 4,2 = 52,5. Mengikuti aturan angka penting paling sedikit (2 AP), angka 5 setelah digit genap 2 dibulatkan ke bawah menjadi 52 cm²."
+        },
+        {
+          q: "Sebuah gaya F = 20 N bekerja membentuk sudut elevasi 60° terhadap sumbu horizontal X positif. Besar komponen gaya pada sumbu X (Fx) dan sumbu Y (Fy) secara berturut-turut adalah...",
+          opts: ["10 N dan 10√3 N", "10√3 N dan 10 N", "10√2 N dan 10√2 N", "20 N dan 10 N", "10 N dan 20 N"],
+          ans: 0,
+          pembahasan: "Fx = F cos 60° = 20 × 0,5 = 10 N; Fy = F sin 60° = 20 × 0,5√3 = 10√3 N."
+        }
+      ],
+      "Kimia": [
+        {
+          q: "Perhatikan beberapa peristiwa berikut: (1) Es mencair, (2) Besi berkarat, (3) Kapur barus menyublim, (4) Fermentasi singkong menjadi tape, (5) Pelarutan gula dalam air. Peristiwa yang tergolong perubahan kimia ditunjukkan oleh nomor...",
+          opts: ["(1) dan (3)", "(2) dan (4)", "(1) dan (5)", "(3) dan (4)", "(2) dan (5)"],
+          ans: 1,
+          pembahasan: "Besi berkarat dan fermentasi menghasilkan zat baru dengan komposisi dan sifat berbeda sehingga tergolong perubahan kimia."
+        },
+        {
+          q: "Sifat materi yang tidak bergantung pada jumlah atau ukuran zat yang diamati disebut sifat intensif. Contoh sifat intensif adalah...",
+          opts: ["Massa dan volume", "Berat dan kapasitas kalor", "Titik didih dan massa jenis", "Panjang dan massa", "Volume dan energi dalam"],
+          ans: 2,
+          pembahasan: "Titik didih dan massa jenis nilainya konstan berapa pun jumlah zat yang diukur (sifat intensif)."
+        },
+        {
+          q: "Alat gelas laboratorium yang berfungsi khusus untuk mengencerkan larutan dan membuat larutan standar dengan konsentrasi molar yang sangat teliti hingga garis batas tera tunggal adalah...",
+          opts: ["Gelas kimia (Beaker glass)", "Gelas ukur", "Tabung reaksi", "Labu ukur / labu takar", "Corong kaca"],
+          ans: 3,
+          pembahasan: "Labu ukur/takar memiliki kalibrasi presisi tinggi dengan batas garis tera tunggal untuk membuat larutan standar."
+        },
+        {
+          q: "Simbol bahaya bahan kimia berupa gambar tengkorak dan tulang bersilang pada botol reagen seperti kalium sianida menandakan bahwa bahan tersebut bersifat...",
+          opts: ["Mudah meledak (Explosive)", "Korosif (Corrosive)", "Beracun (Toxic)", "Mudah terbakar (Flammable)", "Oksidator (Oxidizing)"],
+          ans: 2,
+          pembahasan: "Simbol tengkorak melambangkan bahan beracun (toxic) yang berbahaya secara fatal jika terhirup, tertelan, atau terserap kulit."
+        },
+        {
+          q: "Penggantian penggunaan gas CFC (freon) pada mesin pendingin serta pemanfaatan pati singkong untuk memproduksi bioplastik kemasan yang mudah terurai di alam merupakan wujud penerapan prinsip Kimia Hijau, yaitu...",
+          opts: ["Penggunaan katalis selektif dan peningkatan suhu reaksi", "Pemanfaatan bahan baku terbarukan dan desain produk mudah terdegradasi", "Pengurangan bahan turunan dan peningkatan tekanan tinggi", "Pemanfaatan pelarut organik beracun dan limbah industri", "Peningkatan emisi gas rumah kaca untuk mempercepat reaksi"],
+          ans: 1,
+          pembahasan: "Pati singkong merupakan bahan baku terbarukan dan bioplastik dirancang agar ramah lingkungan serta mudah terurai di alam (biodegradable)."
+        }
+      ],
+      "Biologi": [
+        {
+          q: "Ilmuwan yang merumuskan postulat terkenal 'Omnis cellula e cellula' yang menyatakan bahwa setiap sel hidup berasal dari pembelahan sel yang telah ada sebelumnya adalah...",
+          opts: ["Robert Hooke", "Antonie van Leeuwenhoek", "Matthias Schleiden", "Theodor Schwann", "Rudolf Virchow"],
+          ans: 4,
+          pembahasan: "Rudolf Virchow pada tahun 1855 menyempurnakan teori sel melalui rumusan 'Omnis cellula e cellula'."
+        },
+        {
+          q: "Perbedaan mendasar antara sel prokariotik dan sel eukariotik terletak pada...",
+          opts: ["Keberadaan ribosom sebagai tempat sintesis protein", "Ada tidaknya membran inti (karioteka) yang membungkus materi genetik", "Kemampuan melakukan metabolisme seluler", "Keberadaan membran plasma sebagai pelindung luar sel", "Kandungan asam nukleat berupa DNA"],
+          ans: 1,
+          pembahasan: "Prokariotik tidak memiliki membran inti sejati (materi genetik di area nukleoid), sedangkan eukariotik memiliki karioteka."
+        },
+        {
+          q: "Organel sel yang hanya ditemukan pada sel tumbuhan dan berperan menjaga tekanan turgor hidrostatis dinding sel serta menyimpan cadangan air dan metabolit sekunder adalah...",
+          opts: ["Sentrosom dan sentriol", "Lisosom", "Vakuola sentral berukuran besar", "Ribosom 70S", "Flagela"],
+          ans: 2,
+          pembahasan: "Vakuola sentral permanen dan berukuran besar merupakan organel khas pada sel tumbuhan untuk osmoregulasi dan turgiditas."
+        },
+        {
+          q: "Jika sel darah merah manusia dimasukkan ke dalam larutan garam yang sangat pekat (hipertonik), air di dalam sitoplasma akan berosmosis keluar sel sehingga sel darah merah mengalami pengerutan yang disebut...",
+          opts: ["Plasmolisis", "Turgiditas", "Krenasi", "Lisis", "Endositosis"],
+          ans: 2,
+          pembahasan: "Sel hewan yang tidak memiliki dinding sel akan mengalami pengerutan (krenasi) ketika berada di lingkungan hipertonik."
+        },
+        {
+          q: "Jamur yang berperan penting dalam bioteknologi pangan untuk fermentasi kedelai menjadi tempe dan termasuk dalam divisi Zygomycota berhifa senositik adalah...",
+          opts: ["Saccharomyces cerevisiae", "Neurospora crassa", "Rhizopus oryzae", "Penicillium chrysogenum", "Volvariella volvacea"],
+          ans: 2,
+          pembahasan: "Rhizopus oryzae adalah kapang filamen dari divisio Zygomycota yang umum dimanfaatkan dalam fermentasi tempe."
+        }
+      ],
+      "Ekonomi": [
+        {
+          q: "Dalam sistem ekonomi pasar (liberal/kapitalis), mekanisme penentuan jenis barang yang diproduksi, jumlah produksi, dan penetapan harga sepenuhnya ditentukan oleh...",
+          opts: ["Rencana pembangunan lima tahunan pemerintah pusat", "Interaksi kekuatan permintaan dan penawaran di pasar bebas", "Dewan adat dan tradisi turun-temurun masyarakat", "Keputusan tunggal badan usaha milik negara", "Pembagian jatah konsumsi merata oleh negara"],
+          ans: 1,
+          pembahasan: "Interaksi hukum permintaan dan penawaran (mekanisme pasar / invisible hand) menentukan alokasi sumber daya."
+        },
+        {
+          q: "Berikut ini yang bukan merupakan ciri-ciri utama sistem ekonomi pasar adalah...",
+          opts: ["Pengakuan mutlak atas kepemilikan pribadi terhadap faktor produksi", "Kebebasan individu untuk berinovasi dan bersaing secara terbuka", "Orientasi utama kegiatan ekonomi adalah mencari keuntungan maksimal", "Campur tangan pemerintah sangat dominan dalam menentukan harga pasar", "Terjadinya pembagian kelas antara pemilik modal dan pekerja"],
+          ans: 3,
+          pembahasan: "Dalam sistem pasar murni, pemerintah tidak menetapkan harga; harga terbentuk murni dari mekanisme pasar."
+        },
+        {
+          q: "Salah satu keunggulan utama dari penerapan sistem ekonomi pasar bagi perkembangan industri adalah...",
+          opts: ["Terjaminnya pemerataan pendapatan secara sempurna di masyarakat", "Tidak pernah terjadinya krisis ekonomi atau resesi", "Mendorong kreativitas, efisiensi biaya, dan inovasi teknologi tinggi akibat persaingan", "Hilangnya praktik monopoli dan oligopoli di pasar", "Seluruh kebutuhan pokok masyarakat disubsidi penuh oleh negara"],
+          ans: 2,
+          pembahasan: "Tekanan persaingan usaha memacu setiap produsen berinovasi menghasilkan produk efisien dan bermutu tinggi."
+        },
+        {
+          q: "Dampak negatif atau kelemahan yang sering muncul dalam sistem ekonomi pasar murni tanpa regulasi negara adalah...",
+          opts: ["Lambatnya pertumbuhan ekonomi dan rendahnya mutu barang", "Melebarnya kesenjangan distribusi pendapatan antara pemilik modal dan buruh", "Hilangnya motivasi individu untuk bekerja keras dan berwirausaha", "Terlalu ketatnya birokrasi perizinan usaha oleh pemerintah", "Tidak adanya variasi produk bagi konsumen"],
+          ans: 1,
+          pembahasan: "Tanpa redistribusi dan intervensi pajak, pasar bebas rentan memicu konsentrasi kekayaan pada pemilik modal."
+        },
+        {
+          q: "Dalam sistem ekonomi pasar murni (laissez-faire), peran pemerintah dibatasi hanya sebagai...",
+          opts: ["Produsen tunggal seluruh komoditas strategis", "Penentu upah minimum dan harga eceran tertinggi semua barang", "Penjaga ketertiban hukum, keamanan, dan penyelenggara fungsi ketatanegaraan", "Pemilik seluruh lahan pertanian dan pertambangan", "Pengatur distribusi barang hingga ke rumah tangga konsumen"],
+          ans: 2,
+          pembahasan: "Peran negara terbatas pada fungsi perlindungan hukum, penegakan hak milik, dan pertahanan (night-watchman state)."
+        }
+      ],
+      "Sejarah": [
+        {
+          q: "Secara etimologis, kata sejarah berasal dari bahasa Arab 'syajaratun' yang berarti pohon kayu. Tiga unsur utama yang tidak dapat dipisahkan dalam setiap peristiwa sejarah adalah...",
+          opts: ["Manusia, ruang, dan waktu", "Mitos, legenda, dan dongeng", "Fosil, artefak, dan prasasti", "Raja, istana, dan rakyat", "Masa lalu, masa kini, dan ramalan"],
+          ans: 0,
+          pembahasan: "Tiga pilar utama konstruksi sejarah adalah manusia (pelaku), ruang (tempat berlangsung), dan waktu (periodisasi kejadian)."
+        },
+        {
+          q: "Cara berpikir sejarah yang mengkaji peristiwa secara memanjang dalam dimensi waktu kronologis dari awal hingga akhir, tetapi menyempit dalam dimensi ruang disebut cara berpikir...",
+          opts: ["Sinkronik", "Diakronik", "Kausalitas", "Anakronisme", "Multidimensional"],
+          ans: 1,
+          pembahasan: "Diakronik (kronologis) berfokus melacak kesinambungan dinamika peristiwa secara memanjang menurut urutan waktu."
+        },
+        {
+          q: "Dalam penelitian sejarah, langkah menguji keaslian fisik dokumen (seperti usia kertas dan tinta) disebut kritik eksternal, sedangkan menguji kebenaran dan kredibilitas isi informasi disebut kritik internal. Kedua proses tersebut berada pada tahapan...",
+          opts: ["Heuristik", "Verifikasi", "Interpretasi", "Historiografi", "Pemilihan topik"],
+          ans: 1,
+          pembahasan: "Tahap verifikasi atau kritik sumber bertujuan menguji keabsahan fisik (eksternal) dan reliabilitas data (internal)."
+        },
+        {
+          q: "Teori yang menyatakan bahwa kaum cendekiawan dan pemuda Nusantara berperan aktif berlayar ke India untuk memperdalam agama Hindu-Buddha lalu kembali menyebarkannya di tanah air—yang didukung bukti Prasasti Nalanda—adalah...",
+          opts: ["Teori Waisya", "Teori Ksatria", "Teori Brahmana", "Teori Sudra", "Teori Arus Balik"],
+          ans: 4,
+          pembahasan: "Teori Arus Balik (F.D.K. Bosch dan G. Coedès) menonjolkan peran aktif cendekiawan lokal yang belajar ke pusat agama di India."
+        },
+        {
+          q: "Kerajaan Hindu tertua di Indonesia yang meninggalkan 7 buah prasasti Yupa berbahasa Sanskerta dan beraksara Pallawa serta mencapai puncak kejayaan pada masa Maharaja Mulawarman adalah...",
+          opts: ["Kerajaan Tarumanagara", "Kerajaan Kutai Martadipura", "Kerajaan Sriwijaya", "Kerajaan Mataram Kuno", "Kerajaan Majapahit"],
+          ans: 1,
+          pembahasan: "Kutai Martadipura di tepi Sungai Mahakam (abad ke-5 M) merupakan kerajaan tertua berdasarkan penemuan prasasti tiang batu Yupa."
+        }
+      ],
+      "Sosiologi": [
+        {
+          q: "Menurut Auguste Comte, perkembangan pemikiran manusia melewati tiga tahap berurutan (Hukum Tiga Stadia), yaitu...",
+          opts: ["Mekanik, organik, dan modern", "Teologis, metafisik, dan positivisme", "Tradisional, feodal, dan kapitalis", "Borjuis, proletar, dan sosialis", "Primer, sekunder, dan tersier"],
+          ans: 1,
+          pembahasan: "Hukum Tiga Stadia Comte merinci evolusi pola pikir manusia: Teologis (adikodrati), Metafisik (prinsip abstrak), dan Positivisme (metode ilmiah faktual)."
+        },
+        {
+          q: "Sosiologi tidak menilai baik atau buruknya suatu fenomena sosial, melainkan berusaha menjelaskan fakta yang terjadi secara analitis dan objektif. Karakteristik sosiologi tersebut dikenal sebagai sifat...",
+          opts: ["Empiris", "Teoritis", "Kumulatif", "Non-etis", "Spekulatif"],
+          ans: 3,
+          pembahasan: "Non-etis bermakna bahwa sosiolog bertugas mengungkap pola relasi kausal dari fenomena empiris tanpa memberikan justifikasi moral."
+        },
+        {
+          q: "Lembaga pendidikan sekolah bertujuan mentransfer ilmu pengetahuan dan keterampilan kerja kepada peserta didik, namun secara tidak disadari juga menunda usia pernikahan dini remaja. Penundaan usia pernikahan tersebut merupakan contoh dari...",
+          opts: ["Fungsi manifes", "Fungsi laten", "Disfungsi sosial", "Nilai material", "Norma usage"],
+          ans: 1,
+          pembahasan: "Fungsi laten adalah konsekuensi yang tidak disengaja, terselubung, dan tidak direncanakan dari berjalannya institusi sosial."
+        },
+        {
+          q: "Seorang siswa belajar dengan giat dan menyusun jadwal belajar terencana agar dapat lolos seleksi masuk perguruan tinggi negeri impiannya. Menurut Max Weber, tindakan siswa tersebut termasuk jenis...",
+          opts: ["Tindakan tradisional", "Tindakan afektif", "Tindakan rasional instrumental", "Tindakan berorientasi nilai", "Tindakan irasional"],
+          ans: 2,
+          pembahasan: "Rasionalitas instrumental didasarkan pada pertimbangan rasional atas pilihan sarana guna mencapai target akhir yang pasti."
+        },
+        {
+          q: "Perpaduan dua kebudayaan berbeda yang bertemu dan saling memengaruhi tanpa menghilangkan ciri khas keaslian masing-masing unsur budaya pembentuknya (dirumuskan A + B = AB), seperti arsitektur Candi Borobudur, disebut...",
+          opts: ["Asimilasi", "Akulturasi", "Kooptasi", "Kontravensi", "Ajudikasi"],
+          ans: 1,
+          pembahasan: "Akulturasi memadukan unsur asing ke dalam kebudayaan asli dengan tetap mempertahankan identitas masing-masing unsur pembentuknya."
+        }
+      ],
+      "Geografi": [
+        {
+          q: "Lapisan geosfer yang menjadi kajian objek material geografi dan mencakup seluruh kehidupan flora serta fauna di permukaan bumi disebut...",
+          opts: ["Litosfer", "Atmosfer", "Hidrosfer", "Biosfer", "Antroposfer"],
+          ans: 3,
+          pembahasan: "Biosfer merupakan subsistem geosfer yang mewadahi komunitas organisme hidup (flora, fauna, mikroba) di darat maupun perairan."
+        },
+        {
+          q: "Harga tanah di kawasan pusat bisnis perkotaan jauh lebih mahal dibandingkan di daerah terpencil yang sulit dijangkau sarana transportasi karena perbedaan kemudahan akses menuju lokasi tersebut. Fenomena ini berkaitan erat dengan konsep esensial geografi, yaitu...",
+          opts: ["Morfologi", "Pola", "Keterjangkauan (Aksesibilitas)", "Diferensiasi area", "Nilai kegunaan"],
+          ans: 2,
+          pembahasan: "Keterjangkauan menelaah kemudahan jarak tempuh, sarana transportasi, dan waktu tempuh menuju suatu ruang geografis."
+        },
+        {
+          q: "Bencana banjir bandang dan tanah longsor di wilayah hilir dikaji dengan menelaah alih fungsi hutan lindung oleh aktivitas manusia di daerah hulu serta keterkaitan antarwilayah daerah aliran sungai (DAS). Pendekatan geografi yang paling tepat digunakan adalah...",
+          opts: ["Pendekatan keruangan murni", "Pendekatan kompleks wilayah", "Pendekatan korologi", "Pendekatan distribusi", "Pendekatan deskripsi"],
+          ans: 1,
+          pembahasan: "Pendekatan kompleks wilayah menggabungkan telaah keruangan (hulu–hilir) dan telaah kelingkungan/ekologis (deforestasi oleh manusia)."
+        },
+        {
+          q: "Jarak antara Kota A dan Kota B pada sebuah peta topografi adalah 4 cm. Jika skala peta tersebut adalah 1 : 250.000, maka jarak sebenarnya antara kedua kota tersebut di lapangan adalah...",
+          opts: ["1 km", "10 km", "25 km", "100 km", "1.000 km"],
+          ans: 1,
+          pembahasan: "Jarak Sebenarnya = Jarak Peta × Angka Skala = 4 cm × 250.000 = 1.000.000 cm = 10 km."
+        },
+        {
+          q: "Pada interpretasi citra penginderaan jauh, gedung sekolah dapat dikenali dari bentuknya yang menyerupai huruf I, L, atau U serta adanya lapangan upacara dan tiang bendera di halamannya. Unsur interpretasi yang mengaitkan keberadaan gedung dengan lapangan dan tiang bendera disebut...",
+          opts: ["Rona", "Tekstur", "Bayangan", "Situs", "Asosiasi"],
+          ans: 4,
+          pembahasan: "Asosiasi adalah keterkaitan erat antara satu objek lingkungan dengan objek referensi pendukung di sekitarnya."
+        }
+      ],
+      "Informatika": [
+        {
+          q: "Proses menyaring informasi penting yang relevan dengan penyelesaian masalah sekaligus mengabaikan detail-detail teknis yang tidak diperlukan dalam berpikir komputasional disebut...",
+          opts: ["Dekomposisi", "Pengenalan pola", "Abstraksi", "Perancangan algoritma", "Iterasi"],
+          ans: 2,
+          pembahasan: "Abstraksi berfokus pada generalisasi aspek-aspek inti penyelesaian masalah dengan mengesampingkan detail non-esensial."
+        },
+        {
+          q: "Dalam pembuatan flowchart (diagram alir), simbol bangun datar berbentuk belah ketupat digunakan untuk merepresentasikan...",
+          opts: ["Awal dan akhir program (Terminator)", "Proses perhitungan aritmatika", "Operasi masukan dan keluaran (Input/Output)", "Kondisi percabangan keputusan (Decision)", "Penghubung aliran antarhalaman"],
+          ans: 3,
+          pembahasan: "Belah ketupat (Decision) melambangkan evaluasi kondisi logika berkondisi Benar/Salah (True/False)."
+        },
+        {
+          q: "Algoritma pencarian Binary Search bekerja sangat cepat dengan kompleksitas waktu O(log n) karena membagi ruang pencarian menjadi dua bagian secara berulang, namun memiliki syarat mutlak yaitu...",
+          opts: ["Data harus berjumlah ganjil", "Data harus dalam keadaan sudah terurut (sorted)", "Data hanya boleh berupa bilangan bulat positif", "Data tidak boleh disimpan dalam array", "Data harus dicari secara berurutan dari indeks pertama"],
+          ans: 1,
+          pembahasan: "Algoritma Binary Search mengharuskan koleksi larik berada dalam keadaan terurut agar eliminasi separuh segmen data dapat dilakukan secara valid."
+        },
+        {
+          q: "Metode pengurutan data yang bekerja dengan cara membandingkan dua elemen yang saling berdampingan dan menukarnya jika urutannya salah secara berulang hingga elemen terbesar berpindah ke posisi ujung disebut...",
+          opts: ["Bubble Sort", "Insertion Sort", "Selection Sort", "Binary Search", "Linear Search"],
+          ans: 0,
+          pembahasan: "Bubble Sort mengapungkan elemen terbesar ke ujung array melalui perbandingan dan penukaran berurutan pada elemen yang berdampingan."
+        },
+        {
+          q: "Struktur data antrean (Queue) menerapkan prinsip kerja...",
+          opts: ["LIFO (Last-In-First-Out)", "FIFO (First-In-First-Out)", "FILO (First-In-Last-Out)", "Random Access", "Hierarchical Tree"],
+          ans: 1,
+          pembahasan: "Queue bekerja layaknya antrean fisik: elemen yang pertama dimasukkan akan menjadi yang pertama dilayani/dikeluarkan (First-In-First-Out)."
+        }
+      ],
+      "Matematika": [
+        {
+          q: "Diketahui persamaan kuadrat 2x² - 5x - 3 = 0. Nilai diskriminan (D) dan sifat akar-akar persamaan kuadrat tersebut adalah...",
+          opts: ["D = 1, memiliki dua akar real berbeda", "D = 49, memiliki dua akar real berbeda rasional", "D = 0, memiliki dua akar real kembar", "D = -23, tidak memiliki akar real", "D = 25, memiliki satu akar real"],
+          ans: 1,
+          pembahasan: "D = b² - 4ac = (-5)² - 4(2)(-3) = 25 + 24 = 49. Karena D > 0 dan 49 kuadrat sempurna, akarnya dua bilangan real berbeda rasional."
+        },
+        {
+          q: "Jika x1 dan x2 adalah akar-akar dari persamaan kuadrat x² - 6x + 4 = 0, maka nilai dari x1² + x2² adalah...",
+          opts: ["20", "28", "32", "36", "44"],
+          ans: 1,
+          pembahasan: "x1 + x2 = 6 dan x1·x2 = 4. Maka x1² + x2² = (x1 + x2)² - 2(x1·x2) = 36 - 8 = 28."
+        },
+        {
+          q: "Diketahui fungsi kuadrat f(x) = -x² + 4x - 5. Berdasarkan nilai koefisien a, b, c, dan diskriminannya, sifat grafik fungsi kuadrat tersebut adalah...",
+          opts: [
+            "Terbuka ke atas, memotong sumbu X di dua titik, dan titik balik di kiri sumbu Y",
+            "Terbuka ke bawah, tidak memotong sumbu X (definit negatif), dan titik balik di kanan sumbu Y",
+            "Terbuka ke bawah, menyinggung sumbu X, dan titik balik tepat di sumbu Y",
+            "Terbuka ke atas, tidak memotong sumbu X (definit positif), dan memotong sumbu Y positif",
+            "Terbuka ke bawah, memotong sumbu X di dua titik, dan melalui titik asal (0,0)"
+          ],
+          ans: 1,
+          pembahasan: "a = -1 < 0 (terbuka ke bawah), D = 16 - 20 = -4 < 0 (definit negatif), dan xp = -4 / (2·(-1)) = 2 > 0 (titik balik di kanan sumbu Y)."
+        },
+        {
+          q: "Koordinat titik puncak (xp, yp) dari grafik fungsi kuadrat f(x) = x² - 2x - 3 adalah...",
+          opts: ["(-1, 0)", "(1, -4)", "(-1, -4)", "(1, 4)", "(2, -3)"],
+          ans: 1,
+          pembahasan: "xp = -(-2)/(2·1) = 1. Nilai yp = f(1) = 1² - 2(1) - 3 = -4. Jadi titik puncaknya adalah (1, -4)."
+        },
+        {
+          q: "Sebuah bola dilempar ke atas dengan ketinggian h(t) = 10t - t² (dalam meter) setelah t detik. Tinggi maksimum yang dicapai bola tersebut adalah...",
+          opts: ["5 meter", "10 meter", "20 meter", "25 meter", "50 meter"],
+          ans: 3,
+          pembahasan: "Waktu puncak tp = -10 / (2·(-1)) = 5 detik. Tinggi maksimum h(5) = 10(5) - 5² = 50 - 25 = 25 meter."
+        }
+      ],
+      "Pendidikan Pancasila": [
+        {
+          q: "Pada sidang pertama BPUPK tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato mengenai lima asas dasar negara yang dinamai Pancasila, serta menjelaskan bahwa kelima sila tersebut dapat diperas menjadi Trisila dan diperas lagi menjadi Ekasila, yaitu...",
+          opts: ["Ketuhanan yang Berkebudayaan", "Keadilan Sosial", "Gotong Royong", "Musyawarah Mufakat", "Peri Kebangsaan"],
+          ans: 2,
+          pembahasan: "Trisila (Sosio-nasionalisme, Sosio-demokrasi, dan Ketuhanan) diperas Soekarno menjadi Ekasila, yaitu prinsip Gotong Royong."
+        },
+        {
+          q: "Perubahan rumusan sila pertama dalam Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' pada Sidang Pertama PPKI tanggal 18 Agustus 1945 dilakukan demi...",
+          opts: ["Mengikuti perintah langsung dari pemerintah militer Jepang", "Menjaga persatuan dan integrasi bangsa dari keberatan perwakilan Indonesia bagian timur", "Menghapuskan peran agama dalam kehidupan bernegara", "Menggantikan seluruh isi Pembukaan UUD 1945", "Menyesuaikan dengan sistem hukum kolonial Belanda"],
+          ans: 1,
+          pembahasan: "Mohammad Hatta mengusulkan penggantian 7 kata Piagam Jakarta guna mengakomodasi aspirasi masyarakat Indonesia bagian timur demi keutuhan integrasi NKRI."
+        },
+        {
+          q: "Teori tujuan hukum yang dikemukakan oleh Jeremy Bentham dan menekankan bahwa hukum bertujuan menjamin kemanfaatan serta kebahagiaan terbesar bagi sebanyak mungkin orang (the greatest happiness of the greatest number) disebut...",
+          opts: ["Teori Etis", "Teori Utilitas", "Teori Campuran", "Teori Integralistik", "Teori Kedaulatan"],
+          ans: 1,
+          pembahasan: "Teori Utilitas (Utilitarianisme) dari Jeremy Bentham menakar hukum dari kemampuannya menghasilkan kemanfaatan tertinggi (utility) bagi kesejahteraan bersama."
+        },
+        {
+          q: "Tingkatan kesadaran dan ketaatan hukum tertinggi menurut H.C. Kelman di mana seseorang mematuhi aturan hukum karena nilai-nilai aturan tersebut telah menyatu dan selaras dengan hati nurani moral pribadinya disebut...",
+          opts: ["Kepatuhan (Compliance)", "Identifikasi (Identification)", "Penghayatan (Internalization)", "Koersi (Coercion)", "Konformitas (Conformity)"],
+          ans: 2,
+          pembahasan: "Internalization merupakan derajat kepatuhan paling matang, didorong oleh internalisasi nilai etika ke dalam kesadaran batin tanpa paksaan eksternal."
+        },
+        {
+          q: "Berdasarkan Pasal 7 ayat (1) UU No. 12 Tahun 2011, urutan hierarki peraturan perundang-undangan di Indonesia tepat di bawah Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945) adalah...",
+          opts: ["Undang-Undang (UU) / Perppu", "Peraturan Pemerintah (PP)", "Ketetapan Majelis Permusyawaratan Rakyat (TAP MPR)", "Peraturan Presiden (Perpres)", "Peraturan Daerah Provinsi (Perda Provinsi)"],
+          ans: 2,
+          pembahasan: "Hierarki Pasal 7 ayat (1) UU 12/2011: UUD NRI 1945, TAP MPR, UU/Perppu, PP, Perpres, Perda Provinsi, dan Perda Kabupaten/Kota."
+        }
+      ]
     };
 
+    // FLASHCARD SMA KELAS X (FASE E) - 10 MATA PELAJARAN
     const DATA_FLASHCARD = {
-      "Matematika": {
-        1: [
-          { topik: "Bilangan Ganjil & Genap", q: "Apa perbedaan bilangan genap dan ganjil?", a: "Bilangan genap habis dibagi 2 (2, 4, 6, 8...), sedangkan bilangan ganjil tidak habis dibagi 2 (1, 3, 5, 7...)." },
-          { topik: "Penjumlahan & Pengurangan", q: "Berapa hasil dari 25 + 15 dan 75 − 32?", a: "25 + 15 = 40, sedangkan 75 − 32 = 43." }
-        ],
-        2: [
-          { topik: "Nilai Tempat", q: "Uraikan nilai tempat bilangan 3.542!", a: "3.000 (ribuan) + 500 (ratusan) + 40 (puluhan) + 2 (satuan)." },
-          { topik: "Perkalian & Waktu", q: "Berapa 25 × 4 dan 2 jam dalam menit?", a: "25 × 4 = 100, dan 2 jam = 2 × 60 = 120 menit." }
-        ],
-        3: [
-          { topik: "Urutan Operasi Hitung", q: "Apa urutan pengerjaan operasi hitung campuran?", a: "1) Dalam kurung, 2) Perkalian & pembagian, 3) Penjumlahan & pengurangan. Contoh: 10 + 5 × 2 = 20." },
-          { topik: "Pecahan & Satuan", q: "Berapa bentuk sederhana 12/18 dan 2 meter dalam cm?", a: "12/18 = 2/3 (dibagi 6), dan 2 meter = 200 cm." }
-        ],
-        4: [
-          { topik: "FPB & KPK", q: "Berapa FPB dari 12 & 18, serta KPK dari 4 & 6?", a: "FPB(12, 18) = 6, dan KPK(4, 6) = 12." },
-          { topik: "Bangun Datar", q: "Apa rumus Luas Persegi dan Segitiga?", a: "Luas Persegi = s × s. Luas Segitiga = 1/2 × alas × tinggi." }
-        ],
-        5: [
-          { topik: "Persen & Kecepatan", q: "Bagaimana rumus menghitung Persen dan Kecepatan?", a: "Persen = Persen × jumlah keseluruhan (20% × 200 = 40). Kecepatan = Jarak ÷ Waktu." },
-          { topik: "Volume Kubus & Balok", q: "Apa rumus Volume Kubus dan Volume Balok?", a: "Volume Kubus = s × s × s. Volume Balok = p × l × t." }
-        ],
-        6: [
-          { topik: "Luas & Keliling Lingkaran", q: "Sebutkan rumus Luas dan Keliling Lingkaran!", a: "Luas = π × r × r, Keliling = 2 × π × r (dengan π = 22/7 atau 3,14)." },
-          { topik: "Mean, Median, Modus", q: "Apa perbedaan Mean, Median, dan Modus?", a: "Mean = rata-rata, Median = nilai tengah setelah diurutkan, Modus = nilai yang paling sering muncul." }
-        ]
-      },
-      "Bahasa Indonesia": {
-        1: [
-          { topik: "Huruf Vokal & Konsonan", q: "Sebutkan 5 huruf vokal dalam abjad!", a: "A, I, U, E, dan O. Huruf selain itu disebut huruf konsonan." },
-          { topik: "Suku Kata", q: "Bagaimana pemenggalan suku kata dari 'Sepatu' dan 'Sekolah'?", a: "Sepatu = se-pa-tu (3 suku kata). Sekolah = se-ko-lah (3 suku kata)." }
-        ],
-        2: [
-          { topik: "Jenis-Jenis Kata", q: "Apa bedanya kata benda, kata kerja, dan kata sifat?", a: "Kata benda: nama objek (buku). Kata kerja: tindakan (membaca). Kata sifat: keadaan (rajin)." },
-          { topik: "Tanda Baca", q: "Kapan tanda tanya (?) dan tanda seru (!) digunakan?", a: "Tanda tanya (?) mengakhiri kalimat tanya, sedangkan tanda seru (!) mengakhiri kalimat perintah atau seruan." }
-        ],
-        3: [
-          { topik: "Sinonim & Antonim", q: "Apa arti Sinonim dan Antonim beserta contohnya?", a: "Sinonim = persamaan kata (senang = gembira). Antonim = lawan kata (rajin × malas)." },
-          { topik: "Jenis Kalimat", q: "Sebutkan 4 jenis kalimat berdasarkan fungsinya!", a: "Kalimat berita (.), kalimat tanya (?), kalimat perintah (!), dan kalimat seru (!)." }
-        ],
-        4: [
-          { topik: "Unsur-Unsur Cerita", q: "Apa perbedaan Tokoh, Latar, dan Amanat dalam cerita?", a: "Tokoh = pelaku cerita, Latar = tempat/waktu/suasana, Amanat = pesan moral cerita." },
-          { topik: "Ciri-Ciri Pantun", q: "Bagaimana struktur baris dan rima pada pantun?", a: "Terdiri dari 4 baris bersajak a-b-a-b. Baris 1–2 adalah sampiran, baris 3–4 adalah isi." }
-        ],
-        5: [
-          { topik: "Jenis-Jenis Teks", q: "Apa perbedaan Teks Prosedur dan Teks Eksplanasi?", a: "Teks prosedur berisi langkah melakukan sesuatu, sedangkan teks eksplanasi menjelaskan proses terjadinya fenomena." },
-          { topik: "Ide Pokok", q: "Apa yang dimaksud dengan Ide Pokok paragraf?", a: "Gagasan utama yang menjadi dasar pembahasan dalam suatu paragraf dan termuat di kalimat utama." }
-        ],
-        6: [
-          { topik: "Ungkapan (Idiom)", q: "Apa arti ungkapan 'buah tangan', 'kutu buku', dan 'rendah hati'?", a: "Buah tangan = oleh-oleh, Kutu buku = gemar membaca, Rendah hati = tidak sombong." },
-          { topik: "Kata Baku", q: "Manakah yang baku: Apotik/Apotek, Nasehat/Nasihat, Ijin/Izin?", a: "Bentuk bakunya adalah Apotek, Nasihat, dan Izin." }
-        ]
-      },
-      "Bahasa Inggris": {
-        1: [
-          { topik: "Greetings", q: "Kapan menggunakan 'Good Morning' dan 'Good Night'?", a: "Good Morning (00.00–12.00 pagi), Good Night diucapkan saat berpisah malam hari atau hendak tidur." },
-          { topik: "Artikel a / an", q: "Kapan memakai 'a' dan kapan memakai 'an'?", a: "'a' untuk kata berawalan bunyi konsonan (a book), 'an' untuk kata berawalan bunyi vokal (an eraser)." }
-        ],
-        2: [
-          { topik: "Demonstrative Pronouns", q: "Apa bedanya This, That, These, dan Those?", a: "This (ini, 1), That (itu, 1), These (ini, jamak), Those (itu, jamak)." },
-          { topik: "Rooms & Feelings", q: "Apa bahasa Inggris dari Dapur, Mengantuk, dan Haus?", a: "Dapur = Kitchen, Mengantuk = Sleepy, Haus = Thirsty." }
-        ],
-        3: [
-          { topik: "Telling Time", q: "Bagaimana cara membaca jam 08.00, 07.10, dan 06.50?", a: "08.00 = eight o'clock, 07.10 = ten past seven, 06.50 = ten to seven." },
-          { topik: "Prepositions", q: "Apa arti kata depan 'in', 'on', dan 'under'?", a: "in = di dalam, on = di atas (menempel), under = di bawah." }
-        ],
-        4: [
-          { topik: "Simple Present Tense", q: "Kapan kata kerja (Verb 1) ditambah akhiran -s/-es?", a: "Saat subjeknya orang ketiga tunggal: He, She, It (contoh: Budi goes to school)." },
-          { topik: "Present Continuous", q: "Apa rumus kalimat untuk kegiatan yang sedang berlangsung?", a: "Subject + am/is/are + Verb-ing (contoh: They are playing football)." }
-        ],
-        5: [
-          { topik: "Degrees of Comparison", q: "Apa bedanya Comparative (-er/more) dan Superlative (-est/most)?", a: "Comparative membandingkan 2 hal (bigger than), Superlative menyatakan paling/ter- (the biggest)." },
-          { topik: "Simple Past (Regular)", q: "Bagaimana bentuk Verb 2 dari play, watch, dan visit?", a: "Played, watched, dan visited (ditambah akhiran -ed)." }
-        ],
-        6: [
-          { topik: "Irregular Past Verbs", q: "Apa bentuk Verb 2 dari Go, Eat, Buy, dan See?", a: "Go → Went, Eat → Ate, Buy → Bought, See → Saw." },
-          { topik: "Simple Future Tense", q: "Bagaimana menyatakan rencana masa depan dalam Bahasa Inggris?", a: "Gunakan 'will + Verb 1' atau 'am/is/are going to + Verb 1' (contoh: We will go to Bali)." }
-        ]
-      },
-      "IPA": {
-        1: [
-          { topik: "Pancaindra Manusia", q: "Sebutkan kelima pancaindra manusia beserta fungsinya!", a: "Mata (melihat), telinga (mendengar), hidung (membau), lidah (mengecap), dan kulit (meraba)." },
-          { topik: "Makhluk Hidup & Benda Mati", q: "Apa perbedaan utama antara makhluk hidup dan benda mati?", a: "Makhluk hidup dapat bernapas, tumbuh, bergerak sendiri, makan, dan berkembang biak; benda mati tidak." },
-          { topik: "Gerak Benda & Cuaca", q: "Mengapa bola lebih mudah bergerak dibanding balok kayu saat didorong?", a: "Karena bola berbentuk bulat sehingga dapat menggelinding dengan gesekan yang lebih kecil." }
-        ],
-        2: [
-          { topik: "Bagian Tubuh Hewan", q: "Apa fungsi sirip pada tubuh ikan?", a: "Membantu ikan berenang, bergerak maju, dan menjaga keseimbangan di dalam air." },
-          { topik: "Wujud Benda Cair", q: "Bagaimana sifat bentuk benda cair saat dipindahkan dari botol ke gelas?", a: "Bentuknya berubah menyerupai gelas, tetapi jumlah (volumenya) tetap sama." },
-          { topik: "Matahari & Bayangan", q: "Jika Matahari berada di sebelah timur pada pagi hari, ke arah mana bayangan kita jatuh?", a: "Ke arah barat (berlawanan dengan arah datangnya cahaya Matahari)." }
-        ],
-        3: [
-          { topik: "Vertebrata & Invertebrata", q: "Apa perbedaan hewan vertebrata dan invertebrata?", a: "Vertebrata memiliki tulang belakang, sedangkan invertebrata tidak memiliki tulang belakang." },
-          { topik: "Metamorfosis", q: "Tahap apa yang membedakan metamorfosis sempurna dan tidak sempurna?", a: "Tahap pupa (kepompong), yang hanya ada pada metamorfosis sempurna." },
-          { topik: "Komponen Ekosistem", q: "Berikan 3 contoh komponen abiotik dalam ekosistem sawah!", a: "Air, tanah lumpur, cahaya matahari, dan udara." }
-        ],
-        4: [
-          { topik: "Fotosintesis", q: "Apa saja bahan dan hasil utama proses fotosintesis?", a: "Bahan: air, karbon dioksida, dan cahaya matahari (dibantu klorofil). Hasil: glukosa (makanan) dan oksigen." },
-          { topik: "Perubahan Wujud Zat", q: "Perubahan wujud apa yang terjadi saat kapur barus di lemari lama-kelamaan habis?", a: "Menyublim (perubahan wujud dari padat langsung menjadi gas)." },
-          { topik: "Gaya & Pelestarian Alam", q: "Mengapa ban sepeda dibuat beralur kasar, dan apa itu reboisasi?", a: "Alur ban memperbesar gaya gesek agar tidak tergelincir; reboisasi adalah penanaman kembali hutan gundul." }
-        ],
-        5: [
-          { topik: "Sifat Cahaya & Bunyi", q: "Mengapa pensil dalam gelas berisi air terlihat patah, dan mengapa bunyi tak terdengar di luar angkasa?", a: "Pensil tampak patah karena pembiasan cahaya; bunyi tak terdengar di luar angkasa karena ruang hampa tanpa medium." },
-          { topik: "Rantai Makanan & Magnet", q: "Apa peran dekomposer dalam ekosistem, dan bagaimana sifat dua kutub utara magnet?", a: "Dekomposer menguraikan sisa makhluk hidup menjadi unsur hara; dua kutub senama akan tolak-menolak." },
-          { topik: "Pernapasan & Siklus Air", q: "Di mana pertukaran O₂ dan CO₂ terjadi, serta apa itu kondensasi?", a: "Pertukaran gas di alveolus paru-paru; kondensasi adalah pengembunan uap air menjadi awan." }
-        ],
-        6: [
-          { topik: "Sistem Gerak & Adaptasi", q: "Mengapa otot disebut alat gerak aktif, dan mengapa daun kaktus berbentuk duri?", a: "Otot berkontraksi menggerakkan tulang (pasif); duri kaktus mengurangi penguapan air di gurun." },
-          { topik: "Rangkaian Listrik", q: "Mengapa instalasi lampu di rumah umumnya menggunakan rangkaian paralel?", a: "Agar setiap lampu dapat dinyalakan/dimatikan secara terpisah tanpa memadamkan lampu lain, serta nyalanya sama terang." },
-          { topik: "Gerhana & Tata Surya", q: "Bagaimana posisi saat Gerhana Bulan total, dan apa planet terdekat & terbesar?", a: "Gerhana Bulan: Matahari – Bumi – Bulan. Planet terdekat Matahari adalah Merkurius; terbesar adalah Jupiter." }
-        ]
-      },
-      "IPS": {
-        1: [
-          { topik: "Identitas Diri", q: "Apa yang dimaksud dengan Identitas Diri?", a: "Ciri dan keterangan pribadi yang membedakan seseorang dengan orang lain, meliputi nama, jenis kelamin, tanggal lahir, dan alamat rumah." },
-          { topik: "Keluarga Inti", q: "Siapa saja yang termasuk dalam Keluarga Inti?", a: "Unit sosial terkecil dalam masyarakat yang tinggal bersama dan terdiri atas ayah, ibu, serta anak." },
-          { topik: "Aturan & Rute Perjalanan", q: "Apa perbedaan Aturan Rumah dan Rute Perjalanan?", a: "Aturan rumah adalah tata tertib agar keluarga rukun; rute perjalanan adalah jalur jalan dari satu tempat ke tempat lain." }
-        ],
-        2: [
-          { topik: "Denah & Arah Mata Angin", q: "Apa itu Denah dan sebutkan 4 arah mata angin utama!", a: "Denah adalah gambar sederhana petunjuk letak ruangan/jalan; 4 arah mata angin utama adalah Utara, Timur, Selatan, dan Barat." },
-          { topik: "Gotong Royong", q: "Apa arti kegiatan Gotong Royong di masyarakat?", a: "Bekerja bersama-sama secara sukarela dengan warga sekitar untuk menyelesaikan pekerjaan demi kepentingan bersama." },
-          { topik: "Dokumen Keluarga", q: "Sebutkan contoh Dokumen Keluarga yang penting!", a: "Surat atau catatan penting bukti peristiwa keluarga, seperti Kartu Keluarga (KK), akta kelahiran, dan album foto." }
-        ],
-        3: [
-          { topik: "Kenampakan Alam & Buatan", q: "Apa perbedaan Kenampakan Alam dan Kenampakan Buatan?", a: "Kenampakan alam terbentuk alami (gunung, sungai, selat); kenampakan buatan dibangun manusia (waduk, bendungan, bandara)." },
-          { topik: "Lurah vs Kepala Desa", q: "Apa perbedaan Lurah dan Kepala Desa?", a: "Lurah adalah ASN yang ditunjuk pemerintah memimpin Kelurahan, sedangkan Kepala Desa dipilih langsung oleh warga Desa." },
-          { topik: "Bupati vs Wali Kota", q: "Apa perbedaan wilayah yang dipimpin Bupati dan Wali Kota?", a: "Bupati memimpin wilayah administrasi Kabupaten, sedangkan Wali Kota memimpin wilayah administrasi Kota." }
-        ],
-        4: [
-          { topik: "Kerajaan Kutai & Sriwijaya", q: "Apa keistimewaan Kerajaan Kutai dan Kerajaan Sriwijaya?", a: "Kutai adalah kerajaan Hindu tertua di Indonesia (bukti Prasasti Yupa); Sriwijaya adalah kerajaan maritim Buddha penguasa Selat Malaka." },
-          { topik: "Kearifan Lokal & Barter", q: "Apa yang dimaksud dengan Kearifan Lokal dan Barter?", a: "Kearifan lokal adalah tradisi turun-temurun pelestari alam (Subak, Sasi); barter adalah tukar-menukar barang sebelum ada uang." },
-          { topik: "Produksi, Distribusi, Konsumsi", q: "Jelaskan perbedaan Produksi, Distribusi, dan Konsumsi!", a: "Produksi: menghasilkan barang; Distribusi: menyalurkan barang ke pembeli; Konsumsi: menggunakan atau menghabiskan nilai guna barang." }
-        ],
-        5: [
-          { topik: "Letak Geografis Indonesia", q: "Bagaimana Letak Geografis wilayah Indonesia?", a: "Berada di posisi silang antara dua benua (Asia dan Australia) dan dua samudra (Hindia dan Pasifik)." },
-          { topik: "Garis Wallace dan Weber", q: "Apa fungsi Garis Wallace dan Garis Weber?", a: "Garis khayal biogeografi yang membagi persebaran fauna Indonesia menjadi tiga zona: Asiatis (barat), Peralihan (tengah), dan Australis (timur)." },
-          { topik: "Budaya Benda, Tak Benda & Akulturasi", q: "Apa perbedaan Warisan Budaya Benda, Tak Benda, dan Akulturasi?", a: "Benda berwujud fisik (candi, gamelan); Tak Benda berupa tradisi/seni (tari, pencak silat); Akulturasi adalah percampuran budaya tanpa menghilangkan ciri asli." }
-        ],
-        6: [
-          { topik: "Globalisasi", q: "Apa yang dimaksud dengan Globalisasi?", a: "Proses integrasi internasional yang membuat pertukaran informasi, budaya, teknologi, dan perdagangan antarnegara berlangsung cepat tanpa batas wilayah." },
-          { topik: "ASEAN", q: "Kapan ASEAN didirikan dan apa tujuannya?", a: "Perhimpunan bangsa-bangsa Asia Tenggara yang didirikan di Bangkok pada 8 Agustus 1967 untuk memperkuat kerja sama ekonomi, sosial, dan budaya regional." },
-          { topik: "Pembangunan Berkelanjutan & Pemanasan Global", q: "Apa arti Pembangunan Berkelanjutan dan Pemanasan Global?", a: "Pembangunan berkelanjutan memenuhi kebutuhan masa kini tanpa mengorbankan generasi mendatang; pemanasan global adalah naiknya suhu bumi akibat gas rumah kaca." }
-        ]
-      }
+      "Fisika": [
+        { topik: "Hakikat Fisika & Metode Ilmiah", q: "Apa perbedaan Fakta Ilmiah dan Hipotesis Kerja?", a: "Fakta adalah kenyataan objektif yang dapat diobservasi (misal es mencair di atas 0°C pada 1 atm), sedangkan hipotesis adalah dugaan sementara yang dirumuskan untuk diuji melalui eksperimen." },
+        { topik: "Pengukuran Jangka Sorong", q: "Bagaimana rumus membaca hasil pengukuran Jangka Sorong dengan ketelitian 0,01 cm?", a: "Hasil = Skala Utama (SU) + (Skala Nonius × 0,01 cm). Contoh: SU 2,4 cm dan nonius ke-6 berimpit → 2,46 cm." },
+        { topik: "Dimensi Besaran Turunan", q: "Apa dimensi dari besaran Tekanan (P = F / A) dan Usaha (W = F × s)?", a: "Tekanan berdimensi [M][L]⁻¹[T]⁻², sedangkan Usaha dan Energi berdimensi [M][L]²[T]⁻²." },
+        { topik: "Aturan Angka Penting", q: "Berapa hasil perkalian 12,5 cm (3 AP) × 4,2 cm (2 AP) menurut aturan angka penting?", a: "52 cm² (2 AP). Hasil kalkulator 52,5 dibulatkan ke bilangan genap terdekat karena angka 5 didahului angka genap 2." },
+        { topik: "Penguraian Komponen Vektor", q: "Bagaimana rumus komponen horizontal (Fx) dan vertikal (Fy) vektor F bersudut elevasi θ?", a: "Fx = F cos θ dan Fy = F sin θ. Untuk F = 20 N dan θ = 60°, Fx = 10 N dan Fy = 10√3 N." }
+      ],
+      "Kimia": [
+        { topik: "Perubahan Fisika vs Kimia", q: "Sebutkan ciri dan contoh perubahan kimia dibanding perubahan fisika!", a: "Perubahan kimia menghasilkan zat baru yang berbeda sifat asalnya (contoh: besi berkarat, fermentasi singkong menjadi tape), sedangkan perubahan fisika tidak membentuk zat baru (es mencair, sublimasi)." },
+        { topik: "Sifat Intensif vs Ekstensif", q: "Apa perbedaan sifat intensif dan sifat ekstensif materi?", a: "Sifat intensif tidak bergantung pada jumlah zat (titik didih, massa jenis), sedangkan sifat ekstensif bergantung pada jumlah zat (massa, volume)." },
+        { topik: "Alat Laboratorium Kimia", q: "Apa fungsi utama Labu Ukur / Labu Takar?", a: "Mengencerkan larutan dan membuat larutan standar dengan konsentrasi molar sangat teliti hingga garis batas tera tunggal." },
+        { topik: "Simbol Bahaya Bahan Kimia", q: "Apa arti simbol gambar tengkorak dan tulang bersilang pada botol reagen kimia?", a: "Beracun (Toxic) — berbahaya secara fatal bagi organ tubuh jika terhirup, tertelan, atau terserap kulit." },
+        { topik: "Prinsip Kimia Hijau", q: "Prinsip Kimia Hijau apa yang diterapkan dalam pembuatan bioplastik dari pati singkong?", a: "Pemanfaatan bahan baku terbarukan (renewable feedstocks) dan desain produk yang mudah terurai alami (biodegradable)." }
+      ],
+      "Biologi": [
+        { topik: "Sejarah Penemuan Sel", q: "Apa bunyi postulat Rudolf Virchow (1855) dan siapa penemu istilah 'cellula'?", a: "Rudolf Virchow merumuskan 'Omnis cellula e cellula' (setiap sel hidup berasal dari sel sebelumnya). Robert Hooke (1665) menemukan istilah 'cellula' pada sel gabus." },
+        { topik: "Prokariotik vs Eukariotik", q: "Apa perbedaan utama struktur inti sel prokariotik dan sel eukariotik?", a: "Sel prokariotik tidak memiliki membran inti (karioteka) dan bermateri genetik di nukleoid, sedangkan sel eukariotik memiliki membran inti sejati dan organel bermembran lengkap." },
+        { topik: "Organel Khas Sel Tumbuhan", q: "Organel apa yang menjaga tekanan turgor dinding sel tumbuhan sekaligus menyimpan cadangan air?", a: "Vakuola sentral berukuran besar (dibatasi membran tonoplas)." },
+        { topik: "Osmosis & Krenasi", q: "Apa yang terjadi jika sel darah merah ditempatkan di dalam larutan garam pekat (hipertonik)?", a: "Air berosmosis keluar dari sitoplasma sehingga sel darah merah mengerut (mengalami krenasi)." },
+        { topik: "Klasifikasi & Peran Fungi", q: "Jamur apa yang berperan dalam fermentasi tempe dan termasuk divisi apa?", a: "Rhizopus oryzae, kapang berhifa senositik (tidak bersekat) dari divisi Zygomycota." }
+      ],
+      "Ekonomi": [
+        { topik: "Mekanisme Ekonomi Pasar", q: "Bagaimana penetapan harga dan jenis produksi ditentukan dalam sistem ekonomi pasar?", a: "Sepenuhnya ditentukan oleh interaksi kekuatan permintaan dan penawaran di pasar bebas (invisible hand)." },
+        { topik: "Ciri Sistem Ekonomi Pasar", q: "Sebutkan ciri kepemilikan dan peran pemerintah dalam ekonomi pasar murni!", a: "Kepemilikan mutlak swasta atas faktor produksi, persaingan bebas mencari laba, dan pemerintah tidak ikut campur menentukan harga pasar." },
+        { topik: "Keunggulan Ekonomi Pasar", q: "Apa keunggulan utama sistem ekonomi pasar bagi perkembangan industri?", a: "Mendorong kreativitas, efisiensi biaya produksi, dan inovasi teknologi tinggi akibat tekanan persaingan usaha." },
+        { topik: "Kelemahan Ekonomi Pasar", q: "Apa dampak negatif sistem ekonomi pasar murni tanpa intervensi negara?", a: "Melebarnya kesenjangan distribusi pendapatan antara pemilik modal (borjuis) dan pekerja (proletar), serta munculnya monopoli." },
+        { topik: "Peran Negara (Laissez-Faire)", q: "Apa peran pemerintah dalam konsep ekonomi pasar murni (night-watchman state)?", a: "Dibatasi sebagai penjaga ketertiban hukum, perlindungan hak milik, keamanan, dan fungsi ketatanegaraan." }
+      ],
+      "Sejarah": [
+        { topik: "Etimologi & Unsur Sejarah", q: "Apa asal kata 'sejarah' dan sebutkan 3 unsur utama peristiwa sejarah!", a: "Dari bahasa Arab 'syajaratun' (pohon kayu). Tiga unsur utama sejarah adalah Manusia, Ruang, dan Waktu." },
+        { topik: "Diakronik vs Sinkronik", q: "Apa perbedaan cara berpikir diakronik dan sinkronik dalam sejarah?", a: "Diakronik mengkaji peristiwa memanjang dalam waktu (kronologis) namun menyempit dalam ruang; Sinkronik mengkaji meluas dalam ruang pada satu kurun waktu sempit." },
+        { topik: "Tahap Verifikasi Sejarah", q: "Apa perbedaan Kritik Eksternal dan Kritik Internal pada tahap Verifikasi?", a: "Kritik eksternal menguji keaslian fisik sumber (kertas, tinta), sedangkan kritik internal menguji kredibilitas dan kebenaran isi informasi." },
+        { topik: "Teori Masuknya Hindu-Buddha", q: "Teori apa yang menyatakan pemuda Nusantara belajar langsung ke India dengan bukti Prasasti Nalanda?", a: "Teori Arus Balik yang dikemukakan oleh F.D.K. Bosch dan G. Coedès." },
+        { topik: "Kerajaan Hindu Tertua", q: "Apa nama kerajaan Hindu tertua di Indonesia beserta bukti prasastinya?", a: "Kerajaan Kutai Martadipura di Kalimantan Timur dengan bukti 7 buah Prasasti Yupa pada masa Raja Mulawarman." }
+      ],
+      "Sosiologi": [
+        { topik: "Hukum Tiga Stadia Comte", q: "Sebutkan urutan 3 tahap perkembangan pemikiran manusia menurut Auguste Comte!", a: "1) Tahap Teologis (kekuatan gaib/dewa), 2) Tahap Metafisik (prinsip filosofis abstrak), dan 3) Tahap Positivisme (metode ilmiah empiris)." },
+        { topik: "Ciri Non-Etis Sosiologi", q: "Apa makna bahwa ilmu sosiologi bersifat non-etis?", a: "Sosiologi tidak menilai baik atau buruknya suatu fenomena sosial, melainkan menjelaskan fakta secara objektif dan analitis." },
+        { topik: "Fungsi Manifes vs Laten", q: "Apa contoh fungsi manifes dan fungsi laten dari lembaga pendidikan sekolah?", a: "Fungsi manifes: mentransfer ilmu dan keterampilan kerja. Fungsi laten: menunda usia pernikahan dini remaja." },
+        { topik: "Tindakan Sosial Max Weber", q: "Siswa belajar terencana agar lolos seleksi PTN termasuk tindakan sosial jenis apa?", a: "Tindakan Rasional Instrumental (mempertimbangkan sarana secara logis untuk meraih tujuan tertentu)." },
+        { topik: "Akulturasi vs Asimilasi", q: "Apa perbedaan Akulturasi (A + B = AB) dan Asimilasi (A + B = C)?", a: "Akulturasi memadukan dua budaya tanpa menghilangkan ciri asli unsur pembentuknya (contoh Candi Borobudur), sedangkan asimilasi melebur menjadi budaya baru." }
+      ],
+      "Geografi": [
+        { topik: "Objek Material Geografi", q: "Sebutkan 5 lapisan geosfer yang menjadi objek material geografi!", a: "Atmosfer (udara), Litosfer (batuan), Hidrosfer (air), Biosfer (flora & fauna), dan Antroposfer (manusia)." },
+        { topik: "Konsep Keterjangkauan", q: "Mengapa harga tanah di pusat kota jauh lebih mahal daripada di daerah terpencil tanpa transportasi?", a: "Berkaitan dengan konsep Keterjangkauan (Aksesibilitas), yaitu kemudahan jarak tempuh dan ketersediaan sarana transportasi menuju lokasi." },
+        { topik: "Pendekatan Kompleks Wilayah", q: "Pendekatan apa yang mengkaji banjir di hilir akibat deforestasi hutan di hulu DAS?", a: "Pendekatan Kompleks Wilayah, karena menggabungkan analisis keruangan (hulu–hilir) dan analisis kelingkungan (ulah manusia)." },
+        { topik: "Menghitung Skala Peta", q: "Jika jarak di peta 4 cm dan skala peta 1 : 250.000, berapa jarak sebenarnya?", a: "4 cm × 250.000 = 1.000.000 cm = 10 km." },
+        { topik: "Unsur Interpretasi Citra", q: "Unsur apa yang mengenali gedung sekolah berbentuk I/L/U karena adanya lapangan dan tiang bendera?", a: "Asosiasi (keterkaitan erat antara satu objek dengan objek referensi pendukung di sekitarnya)." }
+      ],
+      "Informatika": [
+        { topik: "Empat Pilar Computational Thinking", q: "Apa pengertian Abstraksi dalam berpikir komputasional?", a: "Proses menyaring informasi penting yang relevan dengan penyelesaian masalah sekaligus mengabaikan detail teknis yang tidak diperlukan." },
+        { topik: "Simbol Flowchart", q: "Apa fungsi simbol belah ketupat (Diamond) dalam diagram alir (Flowchart)?", a: "Merepresentasikan kondisi percabangan keputusan (Decision) yang mengevaluasi logika Benar/Salah (True/False)." },
+        { topik: "Binary Search", q: "Apa syarat mutlak agar algoritma pencarian Binary Search O(log n) dapat dijalankan?", a: "Kumpulan data di dalam array/daftar harus sudah dalam keadaan terurut (sorted)." },
+        { topik: "Bubble Sort", q: "Bagaimana cara kerja algoritma pengurutan Bubble Sort?", a: "Membandingkan dua elemen yang saling berdampingan dan menukarnya jika urutannya salah secara berulang hingga elemen terbesar berpindah ke ujung." },
+        { topik: "Struktur Data Stack vs Queue", q: "Apa perbedaan prinsip kerja Stack (Tumpukan) dan Queue (Antrean)?", a: "Stack menggunakan prinsip LIFO (Last-In-First-Out), sedangkan Queue menggunakan prinsip FIFO (First-In-First-Out)." }
+      ],
+      "Matematika": [
+        { topik: "Diskriminan Persamaan Kuadrat", q: "Hitung nilai diskriminan D dan sifat akar dari 2x² - 5x - 3 = 0!", a: "D = (-5)² - 4(2)(-3) = 49 > 0. Karena D > 0 dan kuadrat sempurna, memiliki dua akar real berbeda yang rasional." },
+        { topik: "Teorema Vieta", q: "Jika x1 dan x2 akar dari x² - 6x + 4 = 0, berapa nilai x1² + x2²?", a: "x1 + x2 = 6, x1·x2 = 4 → x1² + x2² = (6)² - 2(4) = 36 - 8 = 28." },
+        { topik: "Sifat Grafik Fungsi Kuadrat", q: "Bagaimana sifat grafik f(x) = -x² + 4x - 5 berdasarkan koefisien a, D, dan sumbu simetri?", a: "a = -1 < 0 (terbuka ke bawah), D = -4 < 0 (tidak memotong sumbu X / definit negatif), xp = 2 > 0 (titik balik di kanan sumbu Y)." },
+        { topik: "Koordinat Titik Puncak", q: "Tentukan koordinat titik puncak (xp, yp) dari f(x) = x² - 2x - 3!", a: "xp = -(-2)/(2·1) = 1; yp = 1² - 2(1) - 3 = -4. Titik puncaknya adalah (1, -4)." },
+        { topik: "Aplikasi Tinggi Maksimum", q: "Bola dilempar dengan h(t) = 10t - t² meter. Berapa tinggi maksimumnya?", a: "tp = -10 / (2·(-1)) = 5 detik → h(5) = 10(5) - 5² = 25 meter." }
+      ],
+      "Pendidikan Pancasila": [
+        { topik: "Pidato 1 Juni 1945 (Soekarno)", q: "Menjadi apakah Pancasila jika diperas menjadi Trisila dan Ekasila menurut Ir. Soekarno?", a: "Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan) dan Ekasila yaitu Gotong Royong." },
+        { topik: "Sidang PPKI 18 Agustus 1945", q: "Mengapa sila pertama Piagam Jakarta diubah menjadi 'Ketuhanan Yang Maha Esa'?", a: "Demi menjaga persatuan dan integrasi bangsa dari keberatan perwakilan wilayah Indonesia bagian timur." },
+        { topik: "Teori Tujuan Hukum", q: "Apa inti Teori Utilitas yang dikemukakan oleh Jeremy Bentham?", a: "Hukum bertujuan menjamin kemanfaatan dan kebahagiaan terbesar bagi sebanyak mungkin orang (the greatest happiness of the greatest number)." },
+        { topik: "Motif Ketaatan Hukum (Kelman)", q: "Apa tingkatan ketaatan hukum tertinggi menurut H.C. Kelman?", a: "Penghayatan (Internalization), yaitu mematuhi hukum karena nilai aturan tersebut telah menyatu dengan hati nurani moral pribadi." },
+        { topik: "Hierarki Peraturan (UU 12/2011)", q: "Apa peraturan perundang-undangan yang berada tepat di bawah UUD NRI Tahun 1945?", a: "Ketetapan Majelis Permusyawaratan Rakyat (TAP MPR), diikuti oleh Undang-Undang (UU) / Perppu." }
+      ]
     };
+
+    // BANK SOAL PENGETAHUAN UMUM UNTUK MINI GAMES
+    const DATA_PENGETAHUAN_UMUM = [
+      { kategori: "Pengetahuan Umum • Astronomi", q: "Planet terbesar di dalam sistem Tata Surya kita adalah...", opts: ["Saturnus", "Jupiter", "Neptunus", "Uranus"], ans: 1, pembahasan: "Jupiter merupakan planet terbesar di Tata Surya dengan diameter sekitar 11 kali diameter Bumi." },
+      { kategori: "Pengetahuan Umum • Nusantara", q: "Selat yang memisahkan Pulau Jawa dan Pulau Sumatra adalah...", opts: ["Selat Bali", "Selat Sunda", "Selat Makassar", "Selat Malaka"], ans: 1, pembahasan: "Selat Sunda menghubungkan Laut Jawa dengan Samudra Hindia serta memisahkan Pulau Jawa dan Sumatra." },
+      { kategori: "Pengetahuan Umum • Sains", q: "Gas yang paling banyak menyusun atmosfer Bumi (sekitar 78%) adalah...", opts: ["Oksigen", "Karbon dioksida", "Nitrogen", "Argon"], ans: 2, pembahasan: "Atmosfer Bumi tersusun atas sekitar 78% gas Nitrogen (N₂) dan 21% Oksigen (O₂)." },
+      { kategori: "Pengetahuan Umum • Dunia", q: "Benua terluas di permukaan Bumi adalah...", opts: ["Afrika", "Amerika", "Asia", "Eropa"], ans: 2, pembahasan: "Asia adalah benua terbesar dan terpadat penduduknya di dunia." },
+      { kategori: "Pengetahuan Umum • Budaya", q: "Alat musik tradisional asal Jawa Barat yang terbuat dari tabung bambu dan dimainkan dengan cara digoyangkan adalah...", opts: ["Sasando", "Angklung", "Kolintang", "Tifa"], ans: 1, pembahasan: "Angklung berasal dari Jawa Barat dan telah diakui UNESCO sebagai Warisan Budaya Takbenda." },
+      { kategori: "Pengetahuan Umum • Geografi Dunia", q: "Sungai terpanjang di dunia yang mengalir melintasi benua Afrika bagian timur laut adalah...", opts: ["Sungai Amazon", "Sungai Nil", "Sungai Yangtze", "Sungai Mississippi"], ans: 1, pembahasan: "Sungai Nil memiliki panjang sekitar 6.650 km dan bermuara di Laut Mediterania." },
+      { kategori: "Pengetahuan Umum • Bahasa", q: "Lembaga resmi di Indonesia yang bertugas menyusun Kamus Besar Bahasa Indonesia (KBBI) adalah...", opts: ["LIPI / BRIN", "Badan Pengembangan dan Pembinaan Bahasa", "Arsip Nasional", "Perpustakaan Nasional"], ans: 1, pembahasan: "Badan Pengembangan dan Pembinaan Bahasa Kemendikbudristek menerbitkan KBBI." },
+      { kategori: "Pengetahuan Umum • Teknologi", q: "Komponen utama komputer yang sering dijuluki sebagai 'otak' pemroses instruksi adalah...", opts: ["RAM", "Hard Disk", "CPU (Central Processing Unit)", "Monitor"], ans: 2, pembahasan: "CPU mengeksekusi instruksi aritmatika, logika, dan kendali utama pada perangkat komputer." },
+      { kategori: "Pengetahuan Umum • Fauna", q: "Satwa endemik purba kadal raksasa yang hanya hidup secara alami di Nusa Tenggara Timur adalah...", opts: ["Anoa", "Komodo", "Babirusa", "Bekantan"], ans: 1, pembahasan: "Komodo (Varanus komodoensis) merupakan kadal terbesar di dunia yang dilindungi di Taman Nasional Komodo." },
+      { kategori: "Pengetahuan Umum • Sejarah Dunia", q: "Penemu bola lampu pijar praktis yang mematenkan ribuan penemuan teknologi listrik adalah...", opts: ["Nikola Tesla", "Thomas Alva Edison", "Alexander Graham Bell", "Albert Einstein"], ans: 1, pembahasan: "Thomas Alva Edison mengembangkan lampu pijar komersial yang tahan lama pada tahun 1879." }
+    ];
 
     // =========================================================================
     // STATE & STORAGE MANAGEMENT (localStorage)
     // =========================================================================
-    const STORAGE_ACCOUNTS_KEY = "belajoo_web_accounts_v1";
-    const STORAGE_CURRENT_USER_KEY = "belajoo_web_current_user_v1";
+    const STORAGE_ACCOUNTS_KEY = "belajoo_sma_accounts_v1";
+    const STORAGE_CURRENT_USER_KEY = "belajoo_sma_current_user_v1";
 
     let isRegisterMode = true;
     let currentUser = null;
     let activeStudyMode = "materi";
-    let selectedMapel = "Matematika";
-    let selectedKelas = null;
+    let selectedMapel = "Fisika";
+    let selectedBabIndex = null;
 
     let quizQuestions = [];
     let quizIndex = 0;
@@ -2244,7 +2337,6 @@
     let flashFlipped = false;
 
     let dressupTab = "Mata";
-    let profileKelasFilter = 1;
 
     function loadAccounts() {
       try {
@@ -2265,8 +2357,8 @@
       saveAccounts(all);
     }
 
-    function pKey(mapel, kelas) {
-      return `${mapel} - Kelas ${kelas}`;
+    function totalMateriCount() {
+      return DAFTAR_MAPEL.reduce((sum, m) => sum + (DATA_MATERI[m]?.length || 0), 0);
     }
 
     // =========================================================================
@@ -2294,7 +2386,7 @@
     }
 
     // =========================================================================
-    // AUTH LOGIC (Masuk = Akun Tersimpan, Daftar = Dino Lompat-lompat)
+    // AUTH LOGIC
     // =========================================================================
     function renderAuthLeftPanel() {
       const all = loadAccounts();
@@ -2318,7 +2410,7 @@
                 <div style="width: 44px; height: 44px; flex-shrink: 0;">${renderDinoHTML(acc.outfit)}</div>
                 <div>
                   <div style="font-size: 14px; font-weight: 700;">${acc.displayName}</div>
-                  <div style="font-size: 11px; opacity: 0.75;">@${acc.username} • ${quizCount} Quiz</div>
+                  <div style="font-size: 11px; opacity: 0.75;">@${acc.username} • ${quizCount}/10 Mapel</div>
                 </div>
               </div>
             `;
@@ -2379,7 +2471,8 @@
           password,
           outfit: { mata: "mata1.png", mulut: "mulut1.png", aksesori: [] },
           quizScores: {},
-          completedMateri: []
+          completedMateri: [],
+          miniGames: { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel" }
         };
         saveCurrentUser();
         localStorage.setItem(STORAGE_CURRENT_USER_KEY, username);
@@ -2405,9 +2498,9 @@
     }
 
     // =========================================================================
-    // NAVIGATION & HOME PARKOUR DINO
+    // NAVIGATION & HOME PARKOUR DINO (ANTI RUBBER-BANDING FIX)
     // =========================================================================
-let parkourInterval = null;
+    let parkourInterval = null;
     let parkourTimeout = null;
 
     function navigateTo(screenName) {
@@ -2440,7 +2533,13 @@ let parkourInterval = null;
 
     function startHomeParkourDino() {
       const dinoEl = document.getElementById("home-parkour-dino");
+      dinoEl.style.transition = "none";
+      dinoEl.style.left = "24px";
+      dinoEl.style.top = "-50px";
+      dinoEl.style.transform = "scaleX(1)";
       dinoEl.innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
+
+      void dinoEl.offsetWidth;
 
       const btnTops = [-50, 20, 90, 160];
       let currentRow = 0;
@@ -2463,8 +2562,10 @@ let parkourInterval = null;
           dinoEl.style.top = `${btnTops[currentRow]}px`;
           dinoEl.style.transform = `scaleX(${facingLeft ? -1 : 1})`;
 
-          setTimeout(() => {
+          if (parkourTimeout) clearTimeout(parkourTimeout);
+          parkourTimeout = setTimeout(() => {
             if (document.getElementById("screen-home").classList.contains("active")) {
+              dinoEl.style.transition = "none";
               dinoEl.innerHTML = renderDinoHTML(currentUser.outfit, "anim-walking");
             }
           }, 500);
@@ -2481,14 +2582,14 @@ let parkourInterval = null;
     }
 
     // =========================================================================
-    // STUDY WORKSPACE: JENJANG SELECTION + BOUNCY IRIS WIPE
+    // STUDY WORKSPACE: MATERI (PILIH SUB-MATERI), QUIZ & FLASHCARD SMA KELAS X
     // =========================================================================
     let jenjangHopAnim = null;
     let isJumpingToJenjang = false;
 
     function openStudyMode(mode) {
       activeStudyMode = mode;
-      selectedKelas = null;
+      selectedBabIndex = mode === "materi" ? null : 0;
       navigateTo("study");
       renderSidebarMapel();
       renderStudyView();
@@ -2507,14 +2608,18 @@ let parkourInterval = null;
 
     function selectMapel(mapel) {
       selectedMapel = mapel;
-      selectedKelas = null;
+      selectedBabIndex = activeStudyMode === "materi" ? null : 0;
       renderSidebarMapel();
       renderStudyView();
     }
 
-    function resetSelectedKelas() {
-      selectedKelas = null;
-      renderStudyView();
+    function resetSelectedBab() {
+      if (activeStudyMode === "materi") {
+        selectedBabIndex = null;
+        renderStudyView();
+      } else {
+        toggleSidebar(true);
+      }
     }
 
     function renderStudyView() {
@@ -2533,12 +2638,15 @@ let parkourInterval = null;
         jenjangHopAnim = null;
       }
 
-      if (selectedKelas === null) {
-        vJenjang.style.display = "flex";
-        renderJenjangSelection();
-      } else if (activeStudyMode === "materi") {
-        vMateri.style.display = "flex";
-        renderMateriContent();
+      if (activeStudyMode === "materi") {
+        const listBab = DATA_MATERI[selectedMapel] || [];
+        if (selectedBabIndex === null) {
+          vJenjang.style.display = "flex";
+          renderBabSelection(listBab);
+        } else {
+          vMateri.style.display = "flex";
+          renderMateriContent();
+        }
       } else if (activeStudyMode === "quiz") {
         vQuiz.style.display = "flex";
         startQuizContent(false);
@@ -2548,42 +2656,23 @@ let parkourInterval = null;
       }
     }
 
-    function renderJenjangSelection() {
+    function renderBabSelection(listBab) {
       isJumpingToJenjang = false;
-      const modeNames = { materi: "Materi Belajar", quiz: "Latihan Quiz", flashcard: "Kartu Flashcard" };
-      document.getElementById("jenjang-subtitle").textContent = `${modeNames[activeStudyMode]} • Mata Pelajaran ${selectedMapel}`;
-      document.getElementById("jenjang-bubble").textContent = "Mau belajar kelas berapa?";
+      document.getElementById("jenjang-title").textContent = `Materi ${selectedMapel} • Kelas X (Fase E)`;
+      document.getElementById("jenjang-subtitle").textContent = `Pilih sub-materi yang ingin kamu pelajari (${listBab.length} Bab tersedia)`;
+      document.getElementById("jenjang-bubble").textContent = "Pilih bab materinya!";
 
       const gridEl = document.getElementById("jenjang-grid");
-      gridEl.innerHTML = DAFTAR_KELAS.map(k => {
-        const key = pKey(selectedMapel, k);
-        let badgeText = "";
-        let isDone = false;
-
-        if (activeStudyMode === "materi") {
-          isDone = (currentUser.completedMateri || []).includes(key);
-          badgeText = isDone ? "✓ Selesai" : "Baca Materi";
-        } else if (activeStudyMode === "quiz") {
-          const skor = (currentUser.quizScores || {})[key];
-          if (skor !== undefined) {
-            badgeText = `Rekor: ${skor}`;
-            isDone = skor >= 80;
-          } else {
-            badgeText = "5 Soal";
-          }
-        } else {
-          const count = (DATA_FLASHCARD[selectedMapel]?.[k] || []).length;
-          badgeText = `${count} Kartu`;
-        }
-
-        const topik = TOPIK_RINGKAS[selectedMapel]?.[k] || "";
+      gridEl.innerHTML = listBab.map((bab, idx) => {
+        const isDone = (currentUser.completedMateri || []).includes(bab.id);
         return `
-          <div id="jenjang-card-${k}" class="jenjang-card ${isDone ? 'completed' : ''}" onclick="handleSelectJenjang(${k})">
+          <div id="jenjang-card-${idx}" class="jenjang-card ${isDone ? 'completed' : ''}" onclick="handleSelectBab(${idx})">
             <div class="jenjang-card-top">
-              <span class="kelas-chip">Kelas ${k} SD</span>
-              <span class="status-chip ${isDone ? 'done' : ''}">${badgeText}</span>
+              <span class="kelas-chip">${bab.kode}</span>
+              <span class="status-chip ${isDone ? 'done' : ''}">${isDone ? '✓ Selesai' : 'Baca Modul'}</span>
             </div>
-            <div class="jenjang-topic">${topik}</div>
+            <div class="jenjang-topic">${bab.judul}</div>
+            <div style="font-size: 12px; color: #5A4E61; line-height: 1.4;">${bab.ringkas}</div>
           </div>
         `;
       }).join("");
@@ -2599,7 +2688,7 @@ let parkourInterval = null;
 
         let t = 0;
         function idleHop() {
-          if (isJumpingToJenjang || selectedKelas !== null) return;
+          if (isJumpingToJenjang || selectedBabIndex !== null) return;
           t += 0.08;
           const hopOffset = -Math.abs(Math.sin(t)) * 8;
           dinoEl.style.left = `${startX}px`;
@@ -2611,13 +2700,13 @@ let parkourInterval = null;
       });
     }
 
-    function handleSelectJenjang(kelas) {
+    function handleSelectBab(idx) {
       if (isJumpingToJenjang) return;
       isJumpingToJenjang = true;
 
-      const cardEl = document.getElementById(`jenjang-card-${kelas}`);
+      const cardEl = document.getElementById(`jenjang-card-${idx}`);
       cardEl.classList.add("targeted");
-      document.getElementById("jenjang-bubble").textContent = `Meluncur ke Kelas ${kelas}!`;
+      document.getElementById("jenjang-bubble").textContent = "Meluncur ke modul!";
 
       const containerRect = document.getElementById("view-jenjang").getBoundingClientRect();
       const anchorRect = document.getElementById("jenjang-dino-anchor").getBoundingClientRect();
@@ -2651,7 +2740,7 @@ let parkourInterval = null;
           const focalX = cardRect.left + cardRect.width / 2;
           const focalY = cardRect.top + cardRect.height / 2;
           triggerIrisWipe(focalX, focalY, () => {
-            selectedKelas = kelas;
+            selectedBabIndex = idx;
             renderStudyView();
           });
         }
@@ -2725,16 +2814,15 @@ let parkourInterval = null;
     // MATERI VIEW LOGIC
     // =========================================================================
     function renderMateriContent() {
-      const mData = DATA_MATERI[selectedMapel]?.[selectedKelas] || { judul: "", isi: "" };
-      document.getElementById("materi-badge-info").textContent = `${selectedMapel} • Kelas ${selectedKelas} SD`;
-      document.getElementById("materi-judul").textContent = mData.judul;
-      document.getElementById("materi-isi").textContent = mData.isi;
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex] || { id: "", kode: "", judul: "", isi: "" };
+      document.getElementById("materi-badge-info").textContent = `${selectedMapel} • ${bab.kode} (Kelas X SMA)`;
+      document.getElementById("materi-judul").textContent = bab.judul;
+      document.getElementById("materi-isi").textContent = bab.isi;
       document.getElementById("materi-scroll-box").scrollTop = 0;
 
-      const key = pKey(selectedMapel, selectedKelas);
-      const isDone = (currentUser.completedMateri || []).includes(key);
+      const isDone = (currentUser.completedMateri || []).includes(bab.id);
       const btn = document.getElementById("materi-done-btn");
-      btn.textContent = isDone ? `✓ Kelas ${selectedKelas} Selesai Dibaca` : "Tandai Selesai Dibaca";
+      btn.textContent = isDone ? `✓ ${bab.kode} Selesai Dibaca` : "Tandai Selesai Dibaca";
       btn.classList.toggle("done", isDone);
 
       const patrolDino = document.getElementById("materi-patrol-dino");
@@ -2742,34 +2830,35 @@ let parkourInterval = null;
     }
 
     function markCurrentMateriDone() {
-      const key = pKey(selectedMapel, selectedKelas);
+      const bab = DATA_MATERI[selectedMapel]?.[selectedBabIndex];
+      if (!bab) return;
       if (!currentUser.completedMateri) currentUser.completedMateri = [];
-      if (!currentUser.completedMateri.includes(key)) {
-        currentUser.completedMateri.push(key);
+      if (!currentUser.completedMateri.includes(bab.id)) {
+        currentUser.completedMateri.push(bab.id);
         saveCurrentUser();
       }
       renderMateriContent();
     }
 
     // =========================================================================
-    // QUIZ VIEW LOGIC
+    // QUIZ VIEW LOGIC (5 OPSI A-E + PEMBAHASAN)
     // =========================================================================
     function startQuizContent(shuffle) {
-      const base = [...(DATA_QUIZ[selectedMapel]?.[selectedKelas] || [])];
+      const base = [...(DATA_QUIZ[selectedMapel] || [])];
       quizQuestions = shuffle ? base.sort(() => Math.random() - 0.5) : base;
       quizIndex = 0;
       quizAnswers = {};
 
       document.getElementById("quiz-active-area").style.display = "flex";
       document.getElementById("quiz-result-area").style.display = "none";
-      document.getElementById("quiz-badge-info").textContent = `${selectedMapel} • Kelas ${selectedKelas} SD`;
+      document.getElementById("quiz-badge-info").textContent = `Latihan Soal ${selectedMapel} • Kelas X (Fase E)`;
       renderQuizQuestion();
     }
 
     function renderQuizQuestion() {
       const qObj = quizQuestions[quizIndex];
       const chosen = quizAnswers[quizIndex];
-      const letters = ["A", "B", "C", "D"];
+      const letters = ["A", "B", "C", "D", "E"];
 
       document.getElementById("quiz-q-num").textContent = `${quizIndex + 1})`;
       document.getElementById("quiz-q-text").textContent = qObj.q;
@@ -2789,10 +2878,18 @@ let parkourInterval = null;
         return `
           <div class="${cls}" onclick="pickQuizAnswer(${idx})">
             <div class="option-letter">${letters[idx]}</div>
-            <div style="font-size: 14.5px; font-weight: 700; color: #3E2D47;">${opt}</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #3E2D47; line-height: 1.35;">${opt}</div>
           </div>
         `;
       }).join("");
+
+      const pembBox = document.getElementById("quiz-pembahasan-box");
+      if (chosen !== undefined && qObj.pembahasan) {
+        pembBox.style.display = "block";
+        pembBox.innerHTML = `<strong>Kunci (${letters[qObj.ans]}):</strong> ${qObj.pembahasan}`;
+      } else {
+        pembBox.style.display = "none";
+      }
 
       const bubbleEl = document.getElementById("quiz-dino-bubble");
       const dinoEl = document.getElementById("quiz-helper-dino");
@@ -2839,11 +2936,10 @@ let parkourInterval = null;
     function finishQuiz() {
       const correctCount = quizQuestions.reduce((acc, q, idx) => acc + (quizAnswers[idx] === q.ans ? 1 : 0), 0);
       const score = Math.round((correctCount * 100) / quizQuestions.length);
-      const key = pKey(selectedMapel, selectedKelas);
 
       if (!currentUser.quizScores) currentUser.quizScores = {};
-      const best = Math.max(currentUser.quizScores[key] || 0, score);
-      currentUser.quizScores[key] = best;
+      const best = Math.max(currentUser.quizScores[selectedMapel] || 0, score);
+      currentUser.quizScores[selectedMapel] = best;
       saveCurrentUser();
 
       document.getElementById("quiz-active-area").style.display = "none";
@@ -2854,7 +2950,7 @@ let parkourInterval = null;
       const resBubble = document.getElementById("quiz-result-bubble");
       const resDino = document.getElementById("quiz-result-dino");
 
-      document.getElementById("quiz-result-title").textContent = `Quiz ${selectedMapel} (Kelas ${selectedKelas}) Selesai!`;
+      document.getElementById("quiz-result-title").textContent = `Quiz ${selectedMapel} (Kelas X SMA) Selesai!`;
       const scoreEl = document.getElementById("quiz-result-score");
       scoreEl.textContent = `Skor Kamu: ${score}`;
       scoreEl.style.color = isHigh ? "var(--bg-purple)" : "#C62828";
@@ -2889,10 +2985,10 @@ let parkourInterval = null;
     // FLASHCARD VIEW LOGIC
     // =========================================================================
     function startFlashcardContent() {
-      flashCards = DATA_FLASHCARD[selectedMapel]?.[selectedKelas] || [];
+      flashCards = DATA_FLASHCARD[selectedMapel] || [];
       flashIndex = 0;
       flashFlipped = false;
-      document.getElementById("flash-badge-info").textContent = `${selectedMapel} • Kelas ${selectedKelas} SD`;
+      document.getElementById("flash-badge-info").textContent = `Flashcard ${selectedMapel} • Kelas X (Fase E)`;
       document.getElementById("flash-helper-dino").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
       document.getElementById("flash-helper-dino").style.transform = "scaleX(-1)";
       renderFlashcard();
@@ -2901,9 +2997,9 @@ let parkourInterval = null;
     function renderFlashcard() {
       const card = flashCards[flashIndex];
       document.getElementById("flashcard-inner").classList.toggle("flipped", flashFlipped);
-      document.getElementById("flash-front-topic").textContent = `Kelas ${selectedKelas} • ${card.topik}`;
+      document.getElementById("flash-front-topic").textContent = `${selectedMapel} • ${card.topik}`;
       document.getElementById("flash-front-text").textContent = card.q;
-      document.getElementById("flash-back-topic").textContent = `Jawaban • ${card.topik}`;
+      document.getElementById("flash-back-topic").textContent = `Pembahasan • ${card.topik}`;
       document.getElementById("flash-back-text").textContent = card.a;
 
       document.getElementById("flash-counter").textContent = `${flashIndex + 1}/${flashCards.length}`;
@@ -3013,39 +3109,33 @@ let parkourInterval = null;
     }
 
     // =========================================================================
-    // PROFILE & PROGRESS LOGIC
+    // PROFILE & PROGRESS LOGIC (10 MAPEL SMA KELAS X)
     // =========================================================================
     function renderProfileScreen() {
       document.getElementById("profile-dino-preview").innerHTML = renderDinoHTML(currentUser.outfit);
       document.getElementById("profile-display-name").textContent = currentUser.displayName;
-      document.getElementById("profile-username").textContent = `@${currentUser.username}`;
+      document.getElementById("profile-username").textContent = `@${currentUser.username} • Kelas X SMA (Fase E)`;
 
       const completedCount = (currentUser.completedMateri || []).length;
       const scores = Object.values(currentUser.quizScores || {});
       const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
 
-      document.getElementById("stat-total-materi").textContent = `${completedCount} / 30 Modul`;
+      document.getElementById("stat-total-materi").textContent = `${completedCount} / ${totalMateriCount()} Modul`;
       document.getElementById("stat-avg-quiz").textContent = `${avgScore} Poin`;
 
-      document.getElementById("profile-kelas-filters").innerHTML =
-        `<span style="font-size: 13px; font-weight: 800; color: var(--text-dark);">Pilih Kelas:</span>` +
-        DAFTAR_KELAS.map(k => `
-          <button class="kelas-filter-pill ${k === profileKelasFilter ? 'active' : ''}" onclick="setProfileKelasFilter(${k})">Kelas ${k}</button>
-        `).join("");
-
       document.getElementById("profile-mapel-cards").innerHTML = DAFTAR_MAPEL.map(m => {
-        const key = pKey(m, profileKelasFilter);
-        const isDone = (currentUser.completedMateri || []).includes(key);
-        const skor = (currentUser.quizScores || {})[key];
+        const babList = DATA_MATERI[m] || [];
+        const doneBab = babList.filter(b => (currentUser.completedMateri || []).includes(b.id)).length;
+        const skor = (currentUser.quizScores || {})[m];
         return `
-          <div style="background: #fff; border: 1px solid #E0D7E6; border-radius: 14px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: #fff; border: 1px solid #E0D7E6; border-radius: 14px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center;">
             <div>
-              <div style="font-size: 16px; font-weight: 700; color: var(--text-dark);">${m}</div>
-              <div style="font-size: 12px; color: #6A5875;">Kelas ${profileKelasFilter} SD</div>
+              <div style="font-size: 15.5px; font-weight: 700; color: var(--text-dark);">${m}</div>
+              <div style="font-size: 11.5px; color: #6A5875;">Kelas X (Fase E) • ${babList.length} Sub-Materi</div>
             </div>
             <div style="display: flex; gap: 8px;">
-              <span class="status-chip ${isDone ? 'done' : ''}" style="font-size: 11px; padding: 4px 10px; ${!isDone ? 'background:#EEEEEE; color:#757575;' : ''}">
-                ${isDone ? 'Materi Selesai' : 'Belum Dibaca'}
+              <span class="status-chip ${doneBab === babList.length ? 'done' : ''}" style="font-size: 11px; padding: 4px 10px; ${doneBab === 0 ? 'background:#EEEEEE; color:#757575;' : ''}">
+                Modul: ${doneBab}/${babList.length}
               </span>
               <span class="status-chip" style="font-size: 11px; padding: 4px 10px; ${skor === undefined ? 'background:#EEEEEE; color:#757575;' : 'background:var(--yellow-fill);'}">
                 ${skor !== undefined ? 'Skor Quiz: ' + skor : 'Belum Quiz'}
@@ -3056,11 +3146,6 @@ let parkourInterval = null;
       }).join("");
     }
 
-    function setProfileKelasFilter(k) {
-      profileKelasFilter = k;
-      renderProfileScreen();
-    }
-
     function resetUserProgress() {
       currentUser.completedMateri = [];
       currentUser.quizScores = {};
@@ -3069,7 +3154,7 @@ let parkourInterval = null;
     }
 
     // =========================================================================
-    // MINI GAMES: WEB AUDIO API SOUND EFFECTS, ACHIEVEMENTS & QUIZ MODAL
+    // MINI GAMES: WEB AUDIO API SOUND EFFECTS, ACHIEVEMENTS & MODE QUIZ
     // =========================================================================
     const MgSound = (() => {
       let ctx = null;
@@ -3129,9 +3214,25 @@ let parkourInterval = null;
 
     function ensureMiniGameStats() {
       if (!currentUser.miniGames) {
-        currentUser.miniGames = { bbHigh: 0, shHigh: 0, achievements: [] };
+        currentUser.miniGames = { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel" };
+      }
+      if (!currentUser.miniGames.quizMode) {
+        currentUser.miniGames.quizMode = "mapel";
       }
       return currentUser.miniGames;
+    }
+
+    function setMiniGameQuizMode(mode) {
+      const mg = ensureMiniGameStats();
+      mg.quizMode = mode;
+      saveCurrentUser();
+      updateMiniGamesHubHud();
+    }
+
+    function getMiniGameQuizModeLabel(mode) {
+      if (mode === "umum") return "Pengetahuan Umum";
+      if (mode === "campur") return "Campuran (SMA + Umum)";
+      return "Materi Mapel SMA";
     }
 
     function updateMiniGamesHubHud() {
@@ -3140,6 +3241,11 @@ let parkourInterval = null;
       document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
       document.getElementById("mg-bb-best").textContent = mg.bbHigh;
       document.getElementById("mg-sh-best").textContent = mg.shHigh;
+
+      ["mapel", "umum", "campur"].forEach(m => {
+        const btn = document.getElementById(`mg-qmode-${m}`);
+        if (btn) btn.classList.toggle("active", mg.quizMode === m);
+      });
     }
 
     function unlockMgAchievement(id) {
@@ -3183,12 +3289,20 @@ let parkourInterval = null;
       document.getElementById("mg-ach-modal").classList.remove("show");
     }
 
-    function getRandomCurriculumQuestion() {
-      const m = DAFTAR_MAPEL[Math.floor(Math.random() * DAFTAR_MAPEL.length)];
-      const k = DAFTAR_KELAS[Math.floor(Math.random() * DAFTAR_KELAS.length)];
-      const pool = DATA_QUIZ[m][k];
-      const item = pool[Math.floor(Math.random() * pool.length)];
-      return { mapel: m, kelas: k, ...item };
+    function getMiniGameQuestion() {
+      const mg = ensureMiniGameStats();
+      const mode = mg.quizMode || "mapel";
+      const useUmum = mode === "umum" || (mode === "campur" && Math.random() < 0.5);
+
+      if (useUmum) {
+        const item = DATA_PENGETAHUAN_UMUM[Math.floor(Math.random() * DATA_PENGETAHUAN_UMUM.length)];
+        return { label: item.kategori, ...item };
+      } else {
+        const m = DAFTAR_MAPEL[Math.floor(Math.random() * DAFTAR_MAPEL.length)];
+        const pool = DATA_QUIZ[m];
+        const item = pool[Math.floor(Math.random() * pool.length)];
+        return { label: `${m} • Kelas X SMA`, ...item };
+      }
     }
 
     let mgQuizCallback = null;
@@ -3196,16 +3310,19 @@ let parkourInterval = null;
     let mgQuizTimer = null;
 
     function openMgQuizModal(titleText, onDone) {
-      const soal = getRandomCurriculumQuestion();
+      const soal = getMiniGameQuestion();
       mgQuizCallback = onDone;
       mgQuizAnswered = false;
       clearTimeout(mgQuizTimer);
 
-      document.getElementById("mg-quiz-badge").textContent = `${titleText} • ${soal.mapel} Kelas ${soal.kelas}`;
+      document.getElementById("mg-quiz-badge").textContent = `${titleText} • ${soal.label}`;
       document.getElementById("mg-quiz-q").textContent = soal.q;
       document.getElementById("mg-quiz-hint").style.display = "none";
 
-      const letters = ["A", "B", "C", "D"];
+      const pembEl = document.getElementById("mg-quiz-pembahasan");
+      pembEl.style.display = "none";
+
+      const letters = ["A", "B", "C", "D", "E"];
       const box = document.getElementById("mg-quiz-opts");
       box.innerHTML = "";
       soal.opts.forEach((opt, idx) => {
@@ -3221,10 +3338,14 @@ let parkourInterval = null;
             if (bi === soal.ans) b.classList.add("correct");
             else if (bi === idx) b.classList.add("wrong");
           });
+          if (soal.pembahasan) {
+            pembEl.style.display = "block";
+            pembEl.innerHTML = `<strong>Pembahasan (${letters[soal.ans]}):</strong> ${soal.pembahasan}`;
+          }
           document.getElementById("mg-quiz-hint").style.display = "block";
           ok ? MgSound.ok() : MgSound.wrong();
           if (mgQuizCallback) mgQuizCallback(ok);
-          mgQuizTimer = setTimeout(closeMgQuizModal, 2000);
+          mgQuizTimer = setTimeout(closeMgQuizModal, 2600);
         };
         box.appendChild(btn);
       });
@@ -3289,6 +3410,7 @@ let parkourInterval = null;
       navigateTo("blockblast");
       const mg = ensureMiniGameStats();
       document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
+      document.getElementById("bb-mode-tag").textContent = `Mode: ${getMiniGameQuizModeLabel(mg.quizMode)}`;
       document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
 
       bbGrid = Array.from({ length: BB_DIM }, () => Array(BB_DIM).fill(null));
@@ -3561,6 +3683,8 @@ let parkourInterval = null;
     function startShooterGame() {
       activeMiniGameType = "shooter";
       navigateTo("shooter");
+      const mg = ensureMiniGameStats();
+      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = Kuis (${getMiniGameQuizModeLabel(mg.quizMode)})`;
       document.getElementById("shooter-dino-overlay").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
 
       shDinoY = 0.5;
@@ -3674,6 +3798,7 @@ let parkourInterval = null;
                     shScore += 200;
                     shQuizSolved++;
                     shMeteors = [];
+                    if (shQuizSolved >= 3) unlockMgAchievement("quiz_whiz");
                     if (shScore >= 500) unlockMgAchievement("score_500");
                     if (shScore >= 1000) unlockMgAchievement("score_1000");
                     updateShooterHud();
