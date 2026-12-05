@@ -6,6 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Belajoo" />
+  <link rel="icon" type="image/png" href="images/logo_belajoo.png" />
+  <link rel="shortcut icon" type="image/png" href="images/logo_belajoo.png" />
   <link rel="apple-touch-icon" href="images/logo_belajoo.png" />
   <title>Belajoo - Belajar SMA Kelas X (Fase E) & Gaya Dino!</title>
   <style>
@@ -1204,7 +1206,7 @@
     .mg-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1223,6 +1225,7 @@
       overflow-y: auto;
       width: 100%;
       text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
     .mg-quiz-opt {
       width: 100%;
@@ -1552,12 +1555,12 @@
             <div style="font-size: 34px; margin-bottom: 6px;">🧱</div>
             <h3 style="margin: 0 0 6px 0; font-size: 21px; font-weight: 900;">Block Blast Quiz</h3>
             <p style="margin: 0; font-size: 13px; color: #5A4E61; line-height: 1.45;">
-              Susun balok di papan 8×8, hancurkan baris &amp; kolom, dan jawab kuis setiap 5 balok!
+              Susun balok di papan 8×8, hancurkan baris &amp; kolom, dan jawab kuis setiap 5 balok! Progres otomatis tersimpan hingga Game Over.
             </p>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size: 12px; font-weight: 800; color: var(--bg-purple);">Rekor: <span id="mg-bb-best">0</span></span>
-            <span class="btn-green-pill" style="margin:0; padding: 8px 18px;">Main Sekarang ▶</span>
+            <span id="mg-bb-cta" class="btn-green-pill" style="margin:0; padding: 8px 18px;">Main Sekarang ▶</span>
           </div>
         </div>
 
@@ -1647,7 +1650,7 @@
       <div id="mg-quiz-q" style="font-size: 16.5px; font-weight: 800; margin-bottom: 12px; line-height: 1.45;">Pertanyaan...</div>
       <div id="mg-quiz-opts"></div>
       <div id="mg-quiz-pembahasan" style="display:none; background:#E8F5E9; border-radius:12px; padding:8px 12px; font-size:12.5px; color:#1B5E20; text-align:left; margin-top:6px;"></div>
-      <div id="mg-quiz-hint" style="display:none; margin-top:8px; font-size:12px; font-weight:700; color:#6A5875;">Tap di mana saja untuk lanjut...</div>
+      <div id="mg-quiz-hint" style="display:none; margin-top:8px; font-size:12px; font-weight:700; color:#6A5875;">Otomatis lanjut dalam 5 detik (Tap di mana saja untuk langsung lanjut)...</div>
     </div>
   </div>
 
@@ -1664,13 +1667,18 @@
 
   <!-- Mini-Game Game Over Modal -->
   <div id="mg-gameover-modal" class="mg-modal-overlay">
-    <div class="mg-modal-box" style="max-width: 390px;">
-      <h2 id="mg-go-title" style="margin:0; font-size:24px; font-weight:900;">Permainan Selesai!</h2>
-      <div style="font-size:30px; font-weight:900; color:var(--bg-purple); margin:8px 0;">Skor Akhir: <span id="mg-go-score">0</span></div>
-      <div id="mg-go-sub" style="font-size:13px; color:#5A4E61; margin-bottom:18px;"></div>
-      <div style="display:flex; justify-content:center; gap:10px;">
-        <button class="btn-green-nav" style="width:135px;" onclick="replayMiniGame()">Main Lagi</button>
-        <button class="btn-pink" style="width:135px;" onclick="backToMiniGamesHub()">Menu Game</button>
+    <div class="mg-modal-box" style="max-width: 430px;">
+      <div id="mg-go-dino" style="width: 92px; height: 92px; margin: 0 auto 4px auto;"></div>
+      <h2 id="mg-go-title" style="margin:0; font-size:24px; font-weight:900; color:var(--text-dark);">Permainan Selesai!</h2>
+      <div id="mg-go-reason" style="font-size:12.5px; font-weight:700; color:#C62828; margin-top:4px;"></div>
+      <div style="background:#FFF89A; border:2px solid var(--yellow-border); border-radius:18px; padding:10px 14px; margin:12px 0 8px 0;">
+        <div style="font-size:11.5px; font-weight:800; color:var(--text-dark); letter-spacing:0.6px;">SKOR AKHIR KAMU</div>
+        <div id="mg-go-score" style="font-size:36px; font-weight:900; color:var(--bg-purple); line-height:1.15;">0</div>
+      </div>
+      <div id="mg-go-sub" style="font-size:13px; font-weight:600; color:#5A4E61; margin-bottom:18px;"></div>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <button class="btn-green-nav" style="flex:1; height:44px; font-size:15px; font-weight:800;" onclick="replayMiniGame()">Main Lagi</button>
+        <button class="btn-pink" style="flex:1; height:44px; font-size:15px; font-weight:800;" onclick="backToHomeFromMiniGame()">Ke Homescreen</button>
       </div>
     </div>
   </div>
@@ -1727,43 +1735,43 @@
       { id: "acc_bintang1", label: "Kilau", file: "acc_bintang1.png" }
     ];
 
-    // RANGKUMAN MATERI KELAS X (FASE E) - 10 MAPEL (23 SUB-MATERI)
+    // RANGKUMAN MATERI LENGKAP KELAS X (FASE E) - 10 MAPEL
     const DATA_MATERI = {
       "Fisika": [
         {
           id: "fis-1a",
           kode: "Materi 1A",
           judul: "Hakikat Fisika, Metode Ilmiah & Keselamatan Kerja",
-          ringkas: "Tiga pilar hakikat fisika, 9 langkah metode ilmiah, APD, dan simbol bahaya laboratorium.",
-          isi: "1. Pengertian dan Peran Fisika\nMenurut Richard P. Feynman, fisika adalah cabang sains fundamental yang menjelaskan fenomena alam semesta ke dalam hukum-hukum dasar universal melalui pengamatan sistematis dan eksperimen terkontrol.\n• Seni, Desain & Ilustrasi: Optika geometri, pemantulan, pembiasan cahaya, biomekanika.\n• Film, Animasi & Game: Mekanika klasik, kinematika, dinamika partikel (physics engine).\n• Musik & Audio: Gelombang bunyi, frekuensi nada, resonansi, akustik.\n• Olahraga: Dinamika rotasi, torsi, titik berat tubuh.\n• Gadget, AI & Teknologi: Elektronika semikonduktor, gelombang elektromagnetik, sensor kapasitif layar sentuh.\n\n2. Tiga Pilar Hakikat Fisika\n• Fisika sebagai Produk (A Body of Knowledge): Fakta (kenyataan objektif, misal es mencair di atas 0°C pada 1 atm), Konsep (abstraksi ciri umum: massa, gaya, suhu), Prinsip (Asas Black, kontinuitas fluida), Hukum (Hukum I & II Newton F = m × a, Hukum Ohm V = I × R, Hukum Archimedes), Teori (Teori Relativitas Khusus, Teori Kinetik Gas, Atom Bohr), Rumus/Persamaan (v = s/t, EP = m × g × h), dan Model (Heliosentris, Roti Kismis Thomson).\n• Fisika sebagai Sikap (A Way of Thinking): Rasa ingin tahu, teliti, berpikir kreatif, jujur, objektif, terbuka, kritis, kerja sama, tanggung jawab, dan tekun.\n• Fisika sebagai Proses (Metode Ilmiah): (1) Observasi → (2) Merumuskan masalah → (3) Dasar teori → (4) Hipotesis kerja (dugaan sementara) → (5) Menentukan variabel (bebas, terikat, kontrol) → (6) Percobaan → (7) Analisis data → (8) Kesimpulan → (9) Publikasi.\n\n3. Keselamatan Kerja & Simbol Bahaya Laboratorium\n• APD Utama: Jas laboratorium lengan panjang, kacamata goggle, sarung tangan nitril/lateks, masker, sepatu tertutup.\n• Simbol Bahaya: Irritating (kloroform), Toxic/Poison (kalium sianida, merkuri), Corrosive (H2SO4 pekat, NaOH), Radioactive (uranium, kobalt-60), Explosive (TNT, amonium nitrat), Flammable (etanol 96%, aseton), Oxidizing (KMnO4, H2O2), Bahaya Lingkungan (timbal klorida), Karsinogenik (benzena, formaldehida, asbes), Gas Bertekanan (nitrogen cair, asetilena)."
+          ringkas: "Peran fisika, tiga pilar hakikat fisika, 9 langkah metode ilmiah, APD, & simbol bahaya lab.",
+          isi: "1. Pengertian dan Peran Fisika dalam Kehidupan Modern\nMenurut fisikawan teoretis terkemuka Richard P. Feynman, fisika merupakan cabang sains paling fundamental yang berusaha merumuskan serta menjelaskan berbagai fenomena alam semesta ke dalam hukum-hukum dasar yang universal melalui proses pengamatan sistematis dan eksperimen terkontrol.\n• Bidang Seni, Desain & Ilustrasi: Optika geometri, fenomena pemantulan serta pembiasan cahaya, teori warna spektrum gelombang elektromagnetik, hingga biomekanika gerak untuk ilustrasi anatomi.\n• Bidang Film, Animasi & Game: Mekanika klasik, kinematika, dinamika partikel, serta tumbukan untuk merancang physics engine yang membuat pergerakan objek 3D, percikan air, dan efek gravitasi tampak realistis.\n• Bidang Musik & Audio: Gelombang bunyi, frekuensi nada, resonansi ruang, efek Doppler, dan akustik dalam merancang instrumen musik maupun sistem tata suara studio.\n• Bidang Olahraga: Dinamika rotasi, momen gaya (torsi), dan titik berat tubuh untuk memaksimalkan teknik lompatan atlet serta efisiensi ayunan raket.\n• Bidang Gadget, AI & Teknologi Informasi: Elektronika semikonduktor, gelombang elektromagnetik (5G, Wi-Fi), laser serat optik, dan sensor kapasitif layar sentuh.\n\n2. Tiga Pilar Hakikat Fisika\n• Fisika sebagai Produk (A Body of Knowledge): Fakta (kenyataan objektif yang dapat diamati langsung, misal es mencair di atas 0°C pada tekanan 1 atm), Konsep (abstraksi ciri umum suatu objek/gejala seperti massa, gaya, suhu, energi), Prinsip (generalisasi hubungan antarkonsep, seperti Asas Black dan prinsip kontinuitas fluida), Hukum (aturan alam matematis yang terbukti konsisten, seperti Hukum I & II Newton F = m × a, Hukum Ohm V = I × R, Hukum Archimedes), Teori (penjelasan komprehensif berbasis bukti eksperimental seperti Teori Relativitas Khusus, Teori Kinetik Gas, Teori Atom Bohr), Rumus/Persamaan (v = s/t, EP = m × g × h), dan Model (representasi visual seperti model tata surya heliosentris dan model atom roti kismis Thomson).\n• Fisika sebagai Sikap (A Way of Thinking): Rasa ingin tahu tinggi, teliti dan cermat, berpikir kreatif, jujur (tidak memanipulasi data), objektif, terbuka terhadap kritik ilmiah, kritis, mampu bekerja sama, bertanggung jawab, dan tekun.\n• Fisika sebagai Proses (A Way of Investigating / Metode Ilmiah): (1) Melakukan pengamatan (observasi) → (2) Merumuskan masalah → (3) Mengumpulkan informasi / kajian teori → (4) Merumuskan hipotesis kerja (dugaan sementara yang dapat diuji) → (5) Menentukan variabel percobaan (variabel bebas, variabel terikat, variabel kontrol) → (6) Merancang dan melakukan percobaan → (7) Menganalisis data → (8) Menarik kesimpulan → (9) Mengomunikasikan hasil (publikasi ilmiah).\n\n3. Keselamatan Kerja & Simbol Bahaya Laboratorium\n• Perlengkapan APD Utama: Jas laboratorium lengan panjang, kacamata pelindung (goggle), sarung tangan nitril/lateks, masker pelindung pernapasan, dan sepatu tertutup.\n• Simbol Bahaya Bahan Kimia: Irritating / Iritasi (kloroform, natrium hipoklorit), Toxic / Poison / Beracun (kalium sianida, merkuri, arsenik), Corrosive / Korosif (asam sulfat H2SO4 pekat, natrium hidroksida NaOH), Radioactive / Radioaktif (uranium, plutonium, kobalt-60), Explosive / Mudah Meledak (TNT, amonium nitrat, nitrogliserin), Flammable / Mudah Terbakar (etanol 96%, aseton, bensin, gas hidrogen), Oxidizing / Pengoksidasi (kalium permanganat KMnO4, hidrogen peroksida H2O2), Bahaya bagi Lingkungan (timbal klorida, pestisida DDT), Karsinogenik / Bahaya Kesehatan Kronis (benzena, formaldehida, asbes), dan Gas Bertekanan (tabung nitrogen cair, oksigen bertekanan, gas asetilena)."
         },
         {
           id: "fis-1b",
           kode: "Materi 1B",
           judul: "Pengukuran (Alat Ukur, Aspek & Ketidakpastian)",
-          ringkas: "Alat ukur besaran pokok & turunan, presisi vs akurasi, jangka sorong, mikrometer sekrup.",
-          isi: "1. Klasifikasi Alat Ukur\n• Besaran Pokok (JIWASMP): Jumlah zat (konversi massa molar), Intensitas cahaya (Luxmeter), Waktu (Stopwatch), Kuat arus (Amperemeter), Suhu (Termometer), Massa (Neraca analitis, Neraca Ohaus / tiga lengan), Panjang (Mistar, Jangka sorong, Mikrometer sekrup).\n• Besaran Turunan: Speedometer (kelajuan sesaat), Dinamometer (gaya), Higrometer (kelembapan), Ohmmeter (hambatan), Voltmeter (tegangan), Barometer (tekanan atmosfer), Hidrometer (massa jenis zat cair), Manometer (tekanan tertutup), Kalorimeter (pertukaran kalor).\n\n2. Empat Aspek & Tiga Kesalahan Pengukuran\n• Presisi (ketepatan/konsistensi ulang), Akurasi (ketelitian/kedekatan ke nilai sebenarnya), Sensitivitas (kepekaan alat), Kalibrasi.\n• Kesalahan Umum (keteledoran pengamat), Kesalahan Acak (fluktuasi listrik/getaran), Kesalahan Sistematis (kalibrasi nol meleset, pegas aus, kesalahan paralaks).\n\n3. Cara Membaca Alat Ukur\n• Mistar: Skala terkecil 1 mm (0,1 cm), ketelitian 0,5 mm (0,05 cm).\n• Jangka Sorong: Ketelitian 0,01 cm. Hasil = Skala Utama + (Skala Nonius × 0,01 cm). Contoh: SU = 2,4 cm dan SN = 6 → 2,4 + 0,06 = 2,46 cm.\n• Mikrometer Sekrup: Ketelitian 0,01 mm. Hasil = Skala Utama + (Skala Nonius × 0,01 mm)."
+          ringkas: "Alat ukur besaran pokok & turunan, presisi vs akurasi, kesalahan pengukuran, jangka sorong & mikrometer.",
+          isi: "1. Klasifikasi Alat Ukur Besaran Pokok dan Turunan\n• Alat Ukur Besaran Pokok (JIWASMP): Jumlah zat (tidak ada alat ukur langsung, dihitung melalui konversi massa molar), Intensitas cahaya (Luxmeter / Photometer), Waktu (Stopwatch, jam atom), Kuat arus listrik (Amperemeter), Suhu (Termometer raksa, alkohol, digital/inframerah), Massa (Neraca analitis digital, Neraca Ohaus / tiga lengan, neraca sama lengan), dan Panjang (Mistar, Jangka sorong, Mikrometer sekrup).\n• Alat Ukur Besaran Turunan: Speedometer (kelajuan sesaat), Dinamometer / Neraca pegas (gaya), Higrometer (kelembapan udara), Ohmmeter (hambatan listrik), Voltmeter (beda potensial/tegangan listrik), Barometer (tekanan udara atmosfer), Hidrometer (massa jenis zat cair), Manometer (tekanan gas ruang tertutup), dan Kalorimeter (pertukaran kalor suatu zat).\n\n2. Empat Aspek & Tiga Jenis Kesalahan Pengukuran\n• Empat Aspek: Presisi (ketepatan / konsistensi hasil pengulangan), Akurasi (ketelitian / seberapa dekat nilai ukur terhadap nilai sebenarnya), Sensitivitas (kepekaan alat merespons perubahan kecil), dan Kalibrasi.\n• Kesalahan Umum: Keteledoran pengamat akibat keterbatasan keterampilan atau salah membaca skala.\n• Kesalahan Acak: Fluktuasi kondisi lingkungan secara mendadak seperti tegangan listrik tidak stabil, hembusan angin, atau getaran meja.\n• Kesalahan Sistematis: Penyimpangan konsisten akibat kesalahan kalibrasi titik nol (zero error), pegas aus, atau kesalahan paralaks (sudut pandang mata tidak tegak lurus terhadap skala).\n\n3. Cara Membaca Alat Ukur Panjang\n• Mistar: Skala terkecil 1 mm (0,1 cm), ketidakpastian mutlak 0,5 mm (0,05 cm).\n• Jangka Sorong: Ketelitian 0,01 cm (0,1 mm). Hasil = Skala Utama (SU) + (Skala Nonius × 0,01 cm). Contoh: SU = 2,4 cm dan SN = 6 → 2,4 + 0,06 = 2,46 cm.\n• Mikrometer Sekrup: Ketelitian 0,01 mm (0,001 cm). Hasil = Skala Utama (SU) + (Skala Nonius × 0,01 mm). Contoh: SU = 4,5 mm dan SN = 28 → 4,5 + 0,28 = 4,78 mm."
         },
         {
           id: "fis-1c",
           kode: "Materi 1C",
           judul: "Besaran, Satuan, dan Dimensi",
           ringkas: "7 Besaran Pokok SI, penurunan dimensi besaran turunan, skalar vs vektor, dan peran dimensi.",
-          isi: "1. Tujuh Besaran Pokok SI & Dimensinya\n• Panjang: meter (m) → [L]\n• Massa: kilogram (kg) → [M]\n• Waktu: sekon (s) → [T]\n• Suhu Mutlak: kelvin (K) → [θ]\n• Intensitas Cahaya: candela (cd) → [J]\n• Jumlah Zat: mole (mol) → [N]\n• Kuat Arus Listrik: ampere (A) → [I]\n\n2. Contoh Dimensi Besaran Turunan\n• Kecepatan (v = s/t): [L][T]⁻¹\n• Percepatan (a = Δv/Δt): [L][T]⁻²\n• Gaya (F = m × a): [M][L][T]⁻²\n• Tekanan (P = F/A): [M][L]⁻¹[T]⁻²\n• Usaha / Energi (W = F × s): [M][L]²[T]⁻²\n• Daya (P = W/t): [M][L]²[T]⁻³\n• Momentum & Impuls: [M][L][T]⁻¹\n\n3. Tiga Peran Pokok Dimensi Fisika\n• Menganalisis kesetaraan fisis dua besaran (misal Usaha dan Energi Potensial sama-sama berdimensi [M][L]²[T]⁻²).\n• Menguji validitas rumus fisika (seperti s = v0·t + 1/2·a·t² → [L] = [L] + [L]).\n• Menurunkan dimensi konstanta (seperti konstanta gravitasi G berdimensi [M]⁻¹[L]³[T]⁻²)."
+          isi: "1. Tujuh Besaran Pokok Standar Internasional (SI)\n• Panjang: meter (m) → Dimensi [L]\n• Massa: kilogram (kg) → Dimensi [M]\n• Waktu: sekon (s) → Dimensi [T]\n• Suhu Mutlak: kelvin (K) → Dimensi [θ]\n• Intensitas Cahaya: candela (cd) → Dimensi [J]\n• Jumlah Zat: mole (mol) → Dimensi [N]\n• Kuat Arus Listrik: ampere (A) → Dimensi [I]\n\n2. Contoh Penurunan Dimensi Besaran Turunan\n• Luas (A = p × l): m² → [L]²\n• Volume (V = p × l × t): m³ → [L]³\n• Massa Jenis (ρ = m / V): kg/m³ → [M][L]⁻³\n• Kecepatan (v = s / t): m/s → [L][T]⁻¹\n• Percepatan (a = Δv / Δt): m/s² → [L][T]⁻²\n• Gaya (F = m × a): kg·m/s² (N) → [M][L][T]⁻²\n• Tekanan (P = F / A): N/m² (Pa) → [M][L]⁻¹[T]⁻²\n• Usaha / Energi (W = F × s): N·m (J) → [M][L]²[T]⁻²\n• Daya (P = W / t): J/s (W) → [M][L]²[T]⁻³\n• Momentum & Impuls (p = m × v): kg·m/s → [M][L][T]⁻¹\n\n3. Skalar vs Vektor & Tiga Peran Pokok Dimensi\n• Besaran Skalar: Hanya memiliki nilai/besar (massa, waktu, suhu, kelajuan, jarak, energi, usaha).\n• Besaran Vektor: Memiliki nilai dan arah (perpindahan, kecepatan, percepatan, gaya, momentum, medan listrik).\n• Peran Dimensi: (1) Menganalisis kesetaraan fisis dua besaran (Usaha dan Energi Potensial sama-sama [M][L]²[T]⁻²), (2) Menguji validitas rumus fisika (s = v0·t + 1/2·a·t² → [L] = [L] + [L]), dan (3) Menurunkan dimensi suatu konstanta (seperti konstanta gravitasi G berdimensi [M]⁻¹[L]³[T]⁻²)."
         },
         {
           id: "fis-1d",
           kode: "Materi 1D",
           judul: "Angka Penting dan Notasi Ilmiah",
-          ringkas: "Penulisan baku ilmiah a × 10ⁿ, 6 aturan angka penting, serta kaidah pembulatan & operasi hitung.",
-          isi: "1. Notasi Ilmiah (a × 10ⁿ)\n• Syarat mantisa: 1 ≤ a < 10, dan n adalah eksponen bilangan bulat.\n• Contoh: Jarak Bumi–Bulan 384.000.000 m = 3,84 × 10⁸ m; Muatan elektron 1,6 × 10⁻¹⁹ C.\n\n2. Enam Aturan Angka Penting (AP)\n• Semua angka bukan nol adalah AP (147,38 → 5 AP).\n• Angka nol di antara angka bukan nol adalah AP (300,05 → 5 AP).\n• Angka nol di kanan angka bukan nol setelah desimal adalah AP (45,700 → 5 AP).\n• Angka nol di kiri angka bukan nol pertama pada desimal BUKAN AP (0,00042 → 2 AP).\n• Angka nol di akhir bilangan bulat tanpa desimal BUKAN AP (5.600 → 2 AP), kecuali diberi garis bawah khusus.\n\n3. Pembulatan & Operasi Angka Penting\n• Angka tepat 5 dibulatkan ke atas jika digit sebelumnya ganjil (23,75 → 23,8), dan dibulatkan ke bawah jika digit sebelumnya genap (23,25 → 23,2).\n• Perkalian/Pembagian: Hasil dibulatkan mengikuti jumlah AP paling sedikit (12,5 [3 AP] × 4,2 [2 AP] = 52,5 → 52 cm² [2 AP])."
+          ringkas: "Notasi baku ilmiah a × 10ⁿ, 6 aturan angka penting, aturan pembulatan, serta operasi hitung AP.",
+          isi: "1. Notasi Ilmiah (a × 10ⁿ)\n• Bentuk baku: a × 10ⁿ, dengan 1 ≤ a < 10 (mantisa) dan n adalah bilangan bulat (eksponen).\n• Contoh: Jarak Bumi ke Bulan 384.000.000 m = 3,84 × 10⁸ m; Muatan listrik elektron 0,00000000000000000016 C = 1,6 × 10⁻¹⁹ C.\n\n2. Enam Aturan Penentuan Angka Penting (AP)\n• Semua angka bukan nol adalah angka penting (147,38 → 5 AP).\n• Angka nol yang terletak di antara dua angka bukan nol adalah angka penting (300,05 → 5 AP).\n• Angka nol di sebelah kanan angka bukan nol yang terletak setelah tanda desimal adalah angka penting (45,700 → 5 AP).\n• Angka nol di sebelah kiri angka bukan nol pertama pada bilangan desimal BUKAN angka penting (0,00042 → 2 AP).\n• Angka nol di akhir bilangan bulat tanpa tanda desimal BUKAN angka penting (5.600 → 2 AP), kecuali diberi tanda garis bawah khusus.\n• Pada penulisan notasi ilmiah, seluruh angka pada bagian mantisa (a) merupakan angka penting (3,50 × 10⁴ → 3 AP).\n\n3. Aturan Pembulatan & Operasi Hitung AP\n• Jika angka tepat 5: dibulatkan ke atas jika digit sebelumnya ganjil (23,75 → 23,8), dan dibulatkan ke bawah jika digit sebelumnya genap (23,25 → 23,2).\n• Penjumlahan & Pengurangan: Hasil hanya boleh mengandung satu angka taksiran (jumlah angka di belakang koma paling sedikit).\n• Perkalian & Pembagian: Hasil dibulatkan mengikuti jumlah angka penting paling sedikit dari bilangan yang dioperasikan (12,5 [3 AP] × 4,2 [2 AP] = 52,5 → 52 cm² [2 AP])."
         },
         {
           id: "fis-1e",
           kode: "Materi 1E",
           judul: "Vektor & Penguraian Komponen Kartesius",
-          ringkas: "Proyeksi komponen Fx & Fy, sudut istimewa, resultan analitis & grafis, serta vektor satuan.",
-          isi: "1. Penguraian Vektor pada Koordinat Kartesius\nVektor gaya F yang membentuk sudut elevasi θ terhadap sumbu horizontal X positif diuraikan menjadi:\n• Komponen Horizontal: Fx = F cos θ\n• Komponen Vertikal: Fy = F sin θ\nContoh: F = 20 N, θ = 60° → Fx = 20 × 0,5 = 10 N; Fy = 20 × 0,5√3 = 10√3 N.\n\n2. Resultan Vektor\n• Aturan Kosinus (dua vektor bertitik tangkap sama): R = √(F1² + F2² + 2·F1·F2·cos α).\n• Metode Penguraian Komponen: |R| = √((ΣFx)² + (ΣFy)²) dengan arah tan θ = ΣFy / ΣFx.\n• Metode Grafis: Segitiga, Jajaran Genjang, dan Poligon (untuk lebih dari dua vektor).\n\n3. Vektor Satuan\nVektor tak berdimensi bernilai 1 satuan searah sumbu koordinat (i, j, k). Rumus vektor satuan searah A: Â = A / |A|."
+          ringkas: "Penguraian vektor Fx & Fy, sudut istimewa, resultan analitis & grafis, serta vektor satuan.",
+          isi: "1. Penguraian Vektor pada Koordinat Kartesius\nSebuah vektor gaya F yang membentuk sudut elevasi θ terhadap sumbu horizontal X positif dapat diproyeksikan menjadi dua komponen yang saling tegak lurus:\n• Komponen Horizontal: Fx = F cos θ\n• Komponen Vertikal: Fy = F sin θ\n• Contoh Soal: Sebuah gaya F = 20 N bekerja membentuk sudut elevasi 60° terhadap sumbu X positif. Maka Fx = 20 × cos 60° = 20 × 0,5 = 10 N, dan Fy = 20 × sin 60° = 20 × 0,5√3 = 10√3 N.\n\n2. Resultan Vektor Secara Analitis & Grafis\n• Aturan Kosinus (dua vektor bertitik tangkap sama): R = √(F1² + F2² + 2·F1·F2·cos α).\n• Metode Penguraian Komponen (banyak vektor): |R| = √((ΣFx)² + (ΣFy)²) dengan arah sudut tan θ = ΣFy / ΣFx.\n• Metode Grafis: Metode Segitiga (pangkal vektor kedua di ujung pertama), Metode Jajaran Genjang (kedua pangkal berimpit), dan Metode Poligon (untuk lebih dari dua vektor).\n\n3. Vektor Satuan\nVektor tak berdimensi yang memiliki besar tepat 1 satuan dan berfungsi sebagai penunjuk arah pada sumbu koordinat ruang (i pada sumbu X, j pada sumbu Y, k pada sumbu Z). Rumus vektor satuan searah vektor A: Â = A / |A|."
         }
       ],
       "Kimia": [
@@ -1771,8 +1779,8 @@
           id: "kim-1",
           kode: "Bab 1",
           judul: "Kimia di Sekitar Kita & Kimia Hijau (Green Chemistry)",
-          ringkas: "Sifat intensif vs ekstensif, perubahan fisika vs kimia, alat lab, dan 12 prinsip Kimia Hijau.",
-          isi: "1. Sifat dan Perubahan Materi\n• Sifat Ekstensif: Bergantung pada jumlah zat (massa, volume, kapasitas kalor).\n• Sifat Intensif: Tidak bergantung pada jumlah zat (titik didih, titik leleh, massa jenis, kalor jenis).\n• Perubahan Fisika: Tidak menghasilkan zat baru dan bersifat reversibel (es mencair, kapur barus menyublim, gula larut dalam air).\n• Perubahan Kimia: Menghasilkan zat baru dengan sifat berbeda (besi berkarat, fermentasi singkong menjadi tape, pembakaran kayu).\n\n2. Alat Laboratorium Kimia\n• Gelas Kimia (Beaker glass): Wadah melarutkan dan memanaskan cairan.\n• Labu Erlenmeyer: Wadah titrasi asam-basa.\n• Labu Ukur / Labu Takar: Mengencerkan dan membuat larutan standar molar secara presisi hingga garis batas tera tunggal.\n• Pipet Gondok: Memindahkan volume cairan secara sangat presisi pada satu ukuran.\n\n3. Kimia Hijau (Green Chemistry - Paul Anastas & John Warner, 1998)\n• 12 Prinsip Kimia Hijau mencakup: Pencegahan limbah, ekonomi atom, sintesis bahan kimia yang tidak berbahaya, desain bahan kimia aman, efisiensi energi, pengurangan turunan, katalis selektif, desain produk mudah terurai (biodegradable), dan pemanfaatan bahan baku terbarukan.\n• Contoh Implementasi: Mengganti gas freon (CFC) perusak ozon dan memproduksi bioplastik dari pati singkong yang mudah terurai alami."
+          ringkas: "Sifat ekstensif vs intensif, perubahan fisika vs kimia, alat gelas lab, & 12 prinsip Kimia Hijau.",
+          isi: "1. Sifat Materi dan Perubahan Materi\n• Sifat Ekstensif: Bergantung pada jumlah atau ukuran zat (massa, volume, panjang, kapasitas kalor).\n• Sifat Intensif: Tidak bergantung pada jumlah zat yang diamati (titik didih, titik leleh, massa jenis, warna, bau, kalor jenis).\n• Perubahan Fisika: Tidak menghasilkan zat baru dan bersifat reversibel/dapat kembali (es mencair, air mendidih, kapur barus menyublim, gula larut dalam air).\n• Perubahan Kimia (Reaksi Kimia): Menghasilkan zat baru dengan komposisi dan sifat berbeda, ditandai perubahan warna, terbentuk endapan, timbul gas, atau perubahan suhu (besi berkarat, fermentasi singkong menjadi tape, pembakaran kayu, pelapukan daun).\n\n2. Pengenalan Alat Laboratorium Kimia\n• Gelas Kimia (Beaker glass): Wadah menampung, melarutkan, dan memanaskan larutan.\n• Labu Erlenmeyer: Wadah proses titrasi asam-basa karena lehernya yang menyempit mencegah cipratan.\n• Gelas Ukur: Mengukur volume larutan secara cepat (ketelitian sedang).\n• Labu Ukur / Labu Takar: Mengencerkan dan membuat larutan standar dengan konsentrasi molar sangat teliti hingga garis batas tera tunggal.\n• Pipet Gondok (Pipet Volume): Memindahkan volume larutan secara sangat presisi untuk satu ukuran tertentu.\n• Buret: Mengeluarkan larutan titran secara tetes demi tetes pada proses titrasi.\n\n3. Kimia Hijau (Green Chemistry - Paul Anastas & John Warner, 1998)\n• 12 Prinsip Kimia Hijau: (1) Pencegahan limbah (prevention), (2) Ekonomi atom maksimal, (3) Sintesis bahan kimia yang tidak berbahaya, (4) Desain bahan kimia yang lebih aman, (5) Penggunaan pelarut dan zat bantu yang aman, (6) Desain efisiensi energi, (7) Pemanfaatan bahan baku terbarukan (renewable feedstocks), (8) Pengurangan bahan turunan kimia, (9) Penggunaan katalis selektif, (10) Desain produk yang mudah terurai alami (biodegradable), (11) Analisis waktu nyata untuk pencegahan polusi, dan (12) Pencegahan kecelakaan kimia.\n• Implementasi Nyata: Penggantian penggunaan gas freon (CFC) perusak lapisan ozon dengan hidrofluoroolefin ramah lingkungan, serta pemanfaatan pati singkong untuk memproduksi bioplastik kemasan yang mudah terdegradasi di alam."
         }
       ],
       "Biologi": [
@@ -1780,15 +1788,15 @@
           id: "bio-3a",
           kode: "Materi 3A",
           judul: "Biologi Sel: Struktur Organel & Transpor Membran",
-          ringkas: "Tokoh penemu sel, prokariotik vs eukariotik, sel hewan vs tumbuhan, dan osmosis/difusi.",
-          isi: "1. Sejarah Penemuan Sel\n• Robert Hooke (1665): Mengamati sel gabus mati (cellula).\n• Antonie van Leeuwenhoek (1674): Mengamati sel mikroskopis hidup pertama kali (animalcules).\n• Schleiden & Schwann (1838–1839): Sel adalah unit struktural dan fungsional terkecil makhluk hidup.\n• Rudolf Virchow (1855): Postulat 'Omnis cellula e cellula' (setiap sel hidup berasal dari sel yang telah ada sebelumnya).\n\n2. Sel Prokariotik vs Eukariotik\n• Prokariotik (Bakteri & Archaea): Tidak memiliki membran inti (karioteka), materi genetik di nukleoid, ribosom 70S, dinding sel peptidoglikan.\n• Eukariotik (Protista, Fungi, Plantae, Animalia): Memiliki membran inti sejati (karioteka), organel bermembran lengkap (mitokondria, RE, Badan Golgi), ribosom 80S.\n\n3. Sel Hewan vs Sel Tumbuhan & Transpor Membran\n• Khusus Sel Hewan: Lisosom (enzim hidrolase) dan sentrosom/sentriol.\n• Khusus Sel Tumbuhan: Dinding sel selulosa, kloroplas, plasmodesmata, dan vakuola sentral berukuran besar (menjaga tekanan turgor).\n• Transpor Pasif (tanpa ATP): Difusi sederhana, difusi terfasilitasi, dan Osmosis (perpindahan pelarut air dari hipotonik ke hipertonik). Sel darah merah di larutan hipertonik mengalami pengerutan (krenasi), sedangkan sel tumbuhan mengalami plasmolisis.\n• Transpor Aktif (memerlukan ATP): Pompa ion Na⁺/K⁺, endositosis (fagositosis/pinositosis), dan eksositosis."
+          ringkas: "Teori sel tokoh penemu, prokariotik vs eukariotik, sel hewan vs tumbuhan, & osmosis/transpor aktif.",
+          isi: "1. Sejarah Penemuan Sel dan Teori Sel Klasik\n• Robert Hooke (1665): Mengamati sayatan gabus mati dan menemukan ruang-ruang kosong yang diberi nama 'cellula'.\n• Antonie van Leeuwenhoek (1674): Mengamati sel mikroskopis hidup pertama kali (bakteri dan protozoa) yang disebut 'animalcules'.\n• Matthias Schleiden & Theodor Schwann (1838–1839): Merumuskan bahwa semua tumbuhan dan hewan tersusun atas sel sebagai unit struktural dan fungsional terkecil.\n• Rudolf Virchow (1855): Mencetuskan postulat terkenal 'Omnis cellula e cellula' (setiap sel hidup berasal dari pembelahan sel yang telah ada sebelumnya).\n\n2. Sel Prokariotik vs Sel Eukariotik\n• Sel Prokariotik (Kerajaan Archaea & Eubacteria): Tidak memiliki membran inti (karioteka), materi genetik sirkuler terkonsentrasi di area nukleoid, tidak memiliki organel bermembran dalam, berukuran 1–10 µm, ribosom tipe 70S, dinding sel tersusun atas peptidoglikan.\n• Sel Eukariotik (Protista, Fungi, Plantae, Animalia): Memiliki membran inti sejati (karioteka), memiliki organel bermembran lengkap (mitokondria, RE, Badan Golgi, lisosom, kloroplas), berukuran 10–100 µm, ribosom tipe 80S.\n\n3. Perbedaan Sel Hewan vs Sel Tumbuhan & Transpor Membran\n• Khusus Sel Hewan: Lisosom (mengandung enzim hidrolase asam untuk pencernaan intraseluler) dan sentrosom/sentriol (pembelahan sel).\n• Khusus Sel Tumbuhan: Dinding sel kaku tersusun atas selulosa, plastida/kloroplas (fotosintesis), plasmodesmata, serta vakuola sentral berukuran besar (menjaga tekanan turgor hidrostatis dan menyimpan cadangan air).\n• Transpor Pasif (mengikuti gradien konsentrasi, tanpa ATP): Difusi sederhana, difusi terfasilitasi (protein kanal/pembawa), dan Osmosis (perpindahan pelarut air dari hipotonik ke hipertonik). Jika sel darah merah dimasukkan ke larutan hipertonik, air berosmosis keluar sehingga sel mengalami pengerutan (krenasi); pada sel tumbuhan terjadi plasmolisis.\n• Transpor Aktif (melawan gradien konsentrasi, membutuhkan energi ATP): Pompa ion Na⁺/K⁺, endositosis (fagositosis/pinositosis), dan eksositosis."
         },
         {
           id: "bio-3b",
           kode: "Materi 3B",
           judul: "Fungi (Jamur): Struktur, Klasifikasi & Peranan",
-          ringkas: "Ciri heterotrof berdinding kitin, struktur hifa/miselium, dan 4 divisi utama Fungi.",
-          isi: "1. Ciri Umum & Struktur Tubuh Fungi\n• Eukariotik, tidak berklorofil (heterotrof: saprofit, parasit, atau simbiosis mutualisme seperti mikoriza dan liken), dinding sel tersusun atas zat kitin.\n• Tubuh tersusun atas benang halus disebut hifa (septat/bersekat atau aseptat/senositik) yang membentuk anyaman miselium.\n\n2. Empat Divisi Utama Fungi\n• Zygomycota: Hifa senositik (tidak bersekat), reproduksi seksual membentuk zigospora. Contoh: Rhizopus oryzae (ragi fermentasi tempe), Rhizopus stolonifer (jamur roti).\n• Ascomycota: Hifa bersekat, menghasilkan askospora dalam kantung askus. Contoh: Saccharomyces cerevisiae (ragi roti/tapai), Neurospora crassa (oncom), Penicillium chrysogenum (antibiotik penisilin).\n• Basidiomycota: Tubuh buah makroskopis basidiokarp, menghasilkan 4 basidiospora pada basidium. Contoh: Volvariella volvacea (jamur merang), Pleurotus ostreatus (jamur tiram), Auricularia polytricha (jamur kuping).\n• Deuteromycota: Fungi imperfecti yang belum diketahui fase reproduksi seksualnya (Aspergillus, Trichophyton penyebab kurap)."
+          ringkas: "Ciri heterotrof berdinding kitin, struktur hifa & miselium, dan 4 divisi utama Fungi beserta contohnya.",
+          isi: "1. Ciri Umum dan Struktur Tubuh Fungi\n• Organisme eukariotik, tidak memiliki klorofil sehingga bersifat heterotrof (saprofit pengurai sisa makhluk hidup, parasit pada inang, atau simbiosis mutualisme membentuk mikoriza dengan akar tumbuhan dan liken/lumut kerak bersama alga).\n• Dinding sel tersusun atas polisakarida kuat berupa zat kitin.\n• Tubuh tersusun atas benang-benang mikroskopis bercabang disebut hifa (hifa bersekat/septat maupun tidak bersekat/senositik) yang saling beranyaman membentuk miselium.\n\n2. Klasifikasi Empat Divisi Utama Fungi\n• Divisi Zygomycota: Hifa senositik (tidak bersekat), reproduksi seksual membentuk spora istirahat berdinding tebal bernama zigospora. Contoh: Rhizopus oryzae (ragi fermentasi tempe kedelai), Rhizopus stolonifer (jamur hitam pada roti).\n• Divisi Ascomycota: Hifa bersekat dengan perforasi, reproduksi seksual menghasilkan 8 spora (askospora) di dalam kantung khusus bernama askus. Contoh: Saccharomyces cerevisiae (ragi roti/tapai), Neurospora crassa (pembuatan oncom merah), Penicillium chrysogenum (penghasil antibiotik penisilin).\n• Divisi Basidiomycota: Hifa bersekat yang membentuk tubuh buah makroskopis (basidiokarp), reproduksi seksual menghasilkan 4 basidiospora pada struktur gada (basidium). Contoh: Volvariella volvacea (jamur merang), Pleurotus ostreatus (jamur tiram), Auricularia polytricha (jamur kuping).\n• Divisi Deuteromycota (Fungi Imperfecti): Kelompok jamur yang belum diketahui mekanisme reproduksi seksualnya. Contoh: Aspergillus wentii (kecap), Trichophyton rubrum (penyebab penyakit kulit kurap)."
         }
       ],
       "Ekonomi": [
@@ -1796,8 +1804,8 @@
           id: "eko-4",
           kode: "Bab 4",
           judul: "Sistem Ekonomi Pasar (Liberal / Kapitalis)",
-          ringkas: "Konsep laissez-faire, mekanisme permintaan-penawaran, ciri, keunggulan, dan kelemahan.",
-          isi: "1. Pengertian dan Konsep Filosofis\nSistem Ekonomi Pasar (liberal / kapitalisme laissez-faire) adalah tatanan ekonomi di mana penentuan jenis produksi, jumlah barang, distribusi, dan penetapan harga sepenuhnya diserahkan kepada interaksi permintaan dan penawaran di pasar bebas serta kebebasan inisiatif swasta.\n\n2. Ciri-Ciri Utama Sistem Ekonomi Pasar\n• Pengakuan mutlak atas hak milik pribadi terhadap faktor produksi (tanah, modal, mesin).\n• Kebebasan individu untuk berinovasi, berusaha, dan bersaing secara terbuka.\n• Orientasi utama kegiatan ekonomi adalah mencari keuntungan maksimal.\n• Pemerintah tidak campur tangan dalam penetapan harga pasar; peran negara dibatasi sebagai penjaga hukum, keamanan, dan ketertiban (night-watchman state).\n• Terbentuk stratifikasi antara pemilik modal (borjuis) dan pekerja (proletar).\n\n3. Keunggulan dan Kelemahan\n• Keunggulan: Mendorong kreativitas, efisiensi biaya produksi, dan inovasi teknologi tinggi akibat persaingan kompetitif serta kualitas produk yang unggul.\n• Kelemahan: Melebarnya kesenjangan distribusi pendapatan, potensi eksploitasi buruh, munculnya monopoli/oligopoli, serta kerentanan terhadap krisis ekonomi (resesi)."
+          ringkas: "Konsep laissez-faire, mekanisme permintaan-penawaran, ciri, keunggulan, kelemahan, dan peran negara.",
+          isi: "1. Pengertian dan Konsep Filosofis\nSistem Ekonomi Pasar (sistem ekonomi liberal atau kapitalisme laissez-faire) adalah tatanan ekonomi di mana penentuan jenis komoditas yang diproduksi, kuantitas produksi, jalur distribusi, serta penetapan harga sepenuhnya diserahkan kepada interaksi hukum permintaan dan penawaran di pasar bebas (invisible hand) serta kebebasan inisiatif sektor swasta.\n\n2. Ciri-Ciri Utama Sistem Ekonomi Pasar\n• Pengakuan mutlak terhadap hak kepemilikan pribadi atas alat dan faktor produksi (tanah, pabrik, modal, mesin).\n• Kebebasan individu untuk berinovasi, memilih pekerjaan, berusaha, dan bersaing secara terbuka di pasar.\n• Motivasi dan orientasi utama seluruh kegiatan ekonomi adalah mengejar keuntungan maksimal (profit-oriented).\n• Pemerintah tidak melakukan intervensi atau campur tangan dalam penetapan harga barang maupun upah; seluruh harga terbentuk melalui mekanisme pasar.\n• Terbentuk stratifikasi sosial-ekonomi antara kelompok pemilik modal (kapitalis/borjuis) dan kelompok pekerja (buruh/proletar).\n\n3. Keunggulan, Kelemahan, dan Peran Pemerintah\n• Keunggulan: Mendorong kreativitas, efisiensi biaya produksi, serta inovasi teknologi tinggi akibat tekanan persaingan usaha yang kompetitif sehingga menghasilkan mutu produk unggul.\n• Kelemahan: Melebarnya kesenjangan distribusi pendapatan antara pemilik modal dan pekerja, potensi eksploitasi tenaga kerja, munculnya praktik monopoli atau oligopoli yang merugikan konsumen, serta tingginya kerentanan terhadap siklus krisis ekonomi (resesi).\n• Peran Pemerintah (Night-Watchman State): Dalam ekonomi pasar murni (laissez-faire), peran negara dibatasi hanya sebagai penjaga ketertiban hukum, penegak perlindungan hak milik pribadi, keamanan nasional, dan penyelenggara fungsi ketatanegaraan dasar."
         }
       ],
       "Sejarah": [
@@ -1805,29 +1813,29 @@
           id: "sej-5a",
           kode: "Materi 5A",
           judul: "Pengantar Ilmu Sejarah (Unsur, Ruang Lingkup & Pola Waktu)",
-          ringkas: "Etimologi syajaratun, 3 unsur sejarah, cara berpikir diakronik vs sinkronik, dan manfaat sejarah.",
-          isi: "1. Pengertian & Tiga Unsur Utama Sejarah\n• Secara etimologis berasal dari bahasa Arab 'syajaratun' (pohon kayu) dan Yunani 'istoria' (penyelidikan).\n• Tiga unsur utama yang tidak dapat dipisahkan: Manusia (pelaku/subjek), Ruang (tempat terjadinya peristiwa), dan Waktu (kronologi).\n\n2. Ruang Lingkup & Manfaat Sejarah\n• Ruang lingkup: Sejarah sebagai Peristiwa (abadi, unik, penting), sebagai Kisah (rekonstruksi narasi), sebagai Ilmu (empiris, metodologis), dan sebagai Seni.\n• Manfaat sejarah: Guna Inspiratif, Guna Instruktif, Guna Edukatif, dan Guna Rekreatif.\n\n3. Cara Berpikir Diakronik vs Sinkronik\n• Diakronik (kronologis): Mengkaji peristiwa secara memanjang dalam dimensi waktu dari awal hingga akhir, tetapi menyempit dalam dimensi ruang.\n• Sinkronik: Mengkaji struktur sosial, ekonomi, dan politik secara meluas dalam ruang pada satu kurun waktu tertentu yang sempit."
+          ringkas: "Etimologi syajaratun, 3 unsur sejarah, 4 ruang lingkup & manfaat sejarah, diakronik vs sinkronik.",
+          isi: "1. Pengertian dan Tiga Unsur Utama Sejarah\n• Secara etimologis, kata sejarah berasal dari bahasa Arab 'syajaratun' (pohon kayu yang bercabang-cabang layaknya silsilah), bahasa Yunani 'istoria' (penyelidikan), serta bahasa Inggris 'history'.\n• Tiga unsur utama yang tidak dapat dipisahkan dalam setiap peristiwa sejarah adalah: Manusia (pelaku dan subjek peristiwa), Ruang (tempat atau lokasi terjadinya peristiwa), dan Waktu (urutan kronologi terjadinya peristiwa).\n\n2. Ruang Lingkup dan Manfaat Ilmu Sejarah\n• Empat Ruang Lingkup Sejarah: Sejarah sebagai Peristiwa (bersifat abadi, unik/einmalig, dan penting), Sejarah sebagai Kisah (rekonstruksi narasi berdasarkan tafsiran sejarawan), Sejarah sebagai Ilmu (empiris, memiliki objek, teori, dan metode sistematis), dan Sejarah sebagai Seni (memerlukan intuisi, imajinasi, gaya bahasa, dan emosi dalam penulisan).\n• Empat Manfaat Sejarah: Guna Inspiratif (menumbuhkan semangat juang dan keteladanan), Guna Instruktif (alat bantu pembelajaran keterampilan/strategi), Guna Edukatif (pelajaran kearifan dan kesadaran berbangsa), dan Guna Rekreatif (pesona wisata edukasi masa lampau).\n\n3. Cara Berpikir Diakronik vs Sinkronik\n• Cara Berpikir Diakronik (Kronologis): Mengkaji peristiwa sejarah secara memanjang dalam dimensi waktu dari awal hingga akhir (mengutamakan urutan kronologi dan kesinambungan), tetapi menyempit dalam dimensi ruang.\n• Cara Berpikir Sinkronik: Mengkaji struktur sosial, ekonomi, budaya, dan politik secara meluas dalam dimensi ruang, tetapi menyempit dalam satu kurun waktu tertentu."
         },
         {
           id: "sej-5b",
           kode: "Materi 5B",
           judul: "Tahapan Metodologi Penelitian Sejarah & Historiografi",
           ringkas: "Pemilihan topik, Heuristik, Verifikasi (kritik eksternal & internal), Interpretasi, Historiografi.",
-          isi: "1. Lima Tahapan Penelitian Sejarah\n• 1) Pemilihan Topik: Menentukan tema penelitian yang layak dan tersedia sumbernya.\n• 2) Heuristik: Tahap melacak dan mengumpulkan sumber sejarah (primer maupun sekunder; lisan, tulisan, dan benda).\n• 3) Verifikasi (Kritik Sumber): Menguji keaslian fisik dokumen seperti kertas dan tinta (Kritik Eksternal) serta menguji kebenaran dan kredibilitas isi informasi (Kritik Internal).\n• 4) Interpretasi: Menafsirkan keterkaitan fakta-fakta terverifikasi melalui analisis dan sintesis.\n• 5) Historiografi: Penulisan rekonstruksi kisah sejarah secara kronologis dan analitis.\n\n2. Perkembangan Historiografi di Indonesia\n• Historiografi Tradisional (istana-sentris, sarat mitologi), Kolonial (eropa-sentris / neerlando-sentris), Nasional (indonesia-sentris), dan Modern (kritis multidimensional)."
+          isi: "1. Lima Tahapan Penelitian Sejarah Secara Berurutan\n• 1) Pemilihan Topik: Menentukan tema penelitian yang layak diteliti berdasarkan kedekatan emosional dan kedekatan intelektual.\n• 2) Heuristik: Tahap melacak, mencari, dan mengumpulkan berbagai sumber sejarah (sumber primer maupun sekunder; berbentuk lisan, tulisan, maupun benda/artefak).\n• 3) Verifikasi (Kritik Sumber): Tahap menguji otentisitas dan kredibilitas sumber yang terdiri atas Kritik Eksternal (menguji keaslian fisik dokumen seperti jenis kertas, tinta, gaya huruf, dan penanggalan) serta Kritik Internal (menguji kebenaran dan kredibilitas isi informasi di dalam sumber).\n• 4) Interpretasi: Tahap menafsirkan makna dan keterkaitan logis antar-fakta sejarah yang telah terverifikasi melalui kegiatan analisis (menguraikan) dan sintesis (menyatukan).\n• 5) Historiografi: Tahap penulisan rekonstruksi kisah sejarah menjadi karya tulis ilmiah yang sistematis, kronologis, dan analitis.\n\n2. Perkembangan Historiografi di Indonesia\n• Historiografi Tradisional (berpusat pada istana / istana-sentris dan raja-sentris, bercampur unsur mitologi serta legitimasi magis-religius).\n• Historiografi Kolonial (berpusat pada kepentingan bangsa Eropa / neerlando-sentris).\n• Historiografi Nasional (berpusat pada sudut pandang bangsa Indonesia / indonesia-sentris pascakemerdekaan).\n• Historiografi Modern (menggunakan pendekatan kritis multidimensional dengan bantuan ilmu-ilmu sosial)."
         },
         {
           id: "sej-5c",
           kode: "Materi 5C",
           judul: "Jalur Maritim & Teori Masuknya Hindu-Buddha ke Nusantara",
           ringkas: "Peran Selat Malaka, Teori Waisya, Ksatria, Brahmana, Sudra, dan Teori Arus Balik.",
-          isi: "1. Jalur Perdagangan Maritim Nusantara\nKepulauan Nusantara berada pada jalur silang pelayaran antara India dan Tiongkok melalui Selat Malaka yang dipengaruhi angin muson, memperdagangkan rempah-rempah seperti cengkih, pala, dan kayu manis.\n\n2. Lima Teori Masuknya Hindu-Buddha\n• Teori Waisya (N.J. Krom): Disebarkan oleh kaum pedagang India yang menikah dengan penduduk lokal.\n• Teori Ksatria (F.D.K. Bosch): Disebarkan oleh prajurit/bangsawan India yang kalah perang dan mendirikan koloni.\n• Teori Brahmana (J.C. van Leur): Kaum pendeta Brahmana diundang penguasa lokal untuk memimpin upacara Vratyastoma; hanya Brahmana yang menguasai kitab Weda dan aksara Pallawa.\n• Teori Sudra (Von van Faber): Dibawa oleh pekerja kasar/budak buangan kasta rendah dari India.\n• Teori Arus Balik (G. Coedès): Cendekiawan dan pemuda Nusantara berlayar langsung belajar ke perguruan tinggi di India lalu pulang menyebarkannya (dibuktikan Prasasti Nalanda)."
+          isi: "1. Jalur Perdagangan Maritim Nusantara\nKepulauan Nusantara terletak pada posisi strategis jalur silang pelayaran dan perdagangan internasional antara India dan Tiongkok melalui Selat Malaka. Pelayaran lintas samudra tersebut sangat dipengaruhi oleh pola angin muson barat dan angin muson timur, dengan komoditas unggulan rempah-rempah seperti cengkih, pala, lada, dan kayu cendana.\n\n2. Lima Teori Masuknya Kebudayaan Hindu-Buddha ke Nusantara\n• Teori Waisya (N.J. Krom): Kebudayaan Hindu-Buddha disebarkan oleh kaum pedagang India yang menetap sementara menunggu perubahan angin muson dan menikah dengan penduduk lokal.\n• Teori Ksatria (F.D.K. Bosch, R.C. Majumdar, C.C. Berg): Disebarkan oleh kaum prajurit dan bangsawan India yang kalah perang lalu melarikan diri serta mendirikan koloni kekuasaan di Nusantara.\n• Teori Brahmana (J.C. van Leur): Kaum pendeta Brahmana diundang langsung oleh para penguasa lokal di Nusantara untuk memimpin upacara inisiasi Vratyastoma; hanya kasta Brahmana yang menguasai kitab suci Weda dan aksara Pallawa.\n• Teori Sudra (Von van Faber): Agama Hindu dibawa oleh golongan pekerja kasar dan budak buangan kasta terendah dari India yang mencari kehidupan baru.\n• Teori Arus Balik (F.D.K. Bosch dan G. Coedès): Kaum cendekiawan dan pemuda Nusantara berperan aktif berlayar ke perguruan tinggi agama di India (seperti Nalanda) untuk belajar langsung, lalu kembali menyebarkannya di tanah air — dibuktikan melalui Prasasti Nalanda."
         },
         {
           id: "sej-5d",
           kode: "Materi 5D",
           judul: "Kerajaan-Kerajaan Hindu-Buddha di Indonesia",
           ringkas: "Kutai, Tarumanagara, Sriwijaya, Mataram Kuno, Medang Kamulan, Kediri, Singasari, dan Majapahit.",
-          isi: "1. Kerajaan Awal Nusantara\n• Kerajaan Kutai Martadipura (Abad V M, Kaltim): Kerajaan Hindu tertua di Indonesia di hulu Sungai Mahakam. Peninggalan 7 Prasasti Yupa beraksara Pallawa & bahasa Sanskerta; mencapai puncak kejayaan pada masa Maharaja Mulawarman.\n• Kerajaan Tarumanagara (Jawa Barat): Raja Purnawarman membangun saluran Sungai Candrabhaga dan Gomati (Prasasti Tugu) serta meninggalkan Prasasti Ciaruteun.\n• Kerajaan Sriwijaya (Sumatra): Kemaharajaan maritim Buddha Mahayana penguasa Selat Malaka (Raja Balaputradewa, Prasasti Kedukan Bukit, catatan pendeta I-Tsing).\n\n2. Kerajaan di Jawa Tengah & Jawa Timur\n• Mataram Kuno: Dinasti Sanjaya (Hindu, Candi Prambanan) dan Dinasti Syailendra (Buddha, Candi Borobudur).\n• Medang Kamulan & Kediri: Didirikan Mpu Sindok (Wangsa Isyana); Airlangga membelah kerajaan menjadi Jenggala dan Panjalu/Kediri (Prabu Jayabhaya).\n• Singasari (1222–1292 M): Didirikan Ken Arok; memuncak pada Prabu Kertanagara (Ekspedisi Pamalayu).\n• Majapahit (1293–Abad XV M): Didirikan Raden Wijaya; mencapai puncak keemasan pada Prabu Hayam Wuruk dan Mahapatih Gajah Mada (Sumpah Palapa), dengan semboyan 'Bhinneka Tunggal Ika' dalam Kakawin Sutasoma karya Mpu Tantular."
+          isi: "1. Kerajaan Awal Nusantara\n• Kerajaan Kutai Martadipura (Abad V M, Kalimantan Timur): Kerajaan Hindu tertua di Indonesia di tepi Sungai Mahakam. Meninggalkan 7 buah Prasasti Yupa beraksara Pallawa dan berbahasa Sanskerta; didirikan oleh Kudungga dan mencapai puncak kejayaan pada masa Maharaja Mulawarman.\n• Kerajaan Tarumanagara (Jawa Barat): Raja Purnawarman memerintahkan penggalian saluran irigasi Sungai Candrabhaga dan Sungai Gomati sepanjang 6.112 tombak (Prasasti Tugu) serta meninggalkan Prasasti Ciaruteun.\n• Kerajaan Sriwijaya (Sumatra): Kemaharajaan maritim bercorak Buddha Mahayana yang menguasai jalur pelayaran Selat Malaka (Raja Balaputradewa, Prasasti Kedukan Bukit, serta catatan pendeta Tiongkok I-Tsing).\n\n2. Kerajaan di Jawa Tengah dan Jawa Timur\n• Kerajaan Mataram Kuno: Diperintah dua wangsa besar, yaitu Dinasti Sanjaya yang bercorak Hindu (membangun Candi Prambanan) dan Dinasti Syailendra yang bercorak Buddha (membangun Candi Borobudur).\n• Medang Kamulan & Kediri: Mpu Sindok memindahkan pusat kerajaan ke Jawa Timur dan mendirikan Wangsa Isyana; Raja Airlangga membagi kerajaan menjadi Jenggala dan Panjalu/Kediri yang terkenal dengan ramalan Prabu Jayabhaya.\n• Kerajaan Singasari (1222–1292 M): Didirikan oleh Ken Arok setelah mengalahkan Kertajaya; mencapai puncak kejayaan pada masa Prabu Kertanagara melalui Ekspedisi Pamalayu.\n• Kerajaan Majapahit (1293–Abad XV M): Didirikan Raden Wijaya; mencapai puncak keemasan pada pemerintahan Prabu Hayam Wuruk dan Mahapatih Gajah Mada (Sumpah Palapa), dengan semboyan persatuan 'Bhinneka Tunggal Ika' dalam Kakawin Sutasoma karya Mpu Tantular."
         }
       ],
       "Sosiologi": [
@@ -1836,7 +1844,7 @@
           kode: "Bab 6",
           judul: "Fungsi Sosiologi, Lembaga, Tindakan & Interaksi Sosial",
           ringkas: "Auguste Comte (Hukum Tiga Stadia), ciri non-etis, fungsi manifes vs laten, Max Weber, & akulturasi.",
-          isi: "1. Hakikat Sosiologi & Tokoh Klasik\n• Berasal dari kata 'socius' (kawan/masyarakat) dan 'logos' (ilmu). Auguste Comte (Bapak Sosiologi) merumuskan Hukum Tiga Stadia perkembangan pemikiran manusia: Teologis → Metafisik → Positivisme.\n• Émile Durkheim meneliti Fakta Sosial serta Solidaritas Mekanik dan Organik; Karl Marx merumuskan Teori Pertentangan Kelas (borjuis vs proletar).\n• Empat Ciri Sosiologi: Empiris, Teoritis, Kumulatif, dan Non-Etis (tidak menilai baik/buruk suatu fenomena, melainkan menjelaskan fakta secara objektif).\n\n2. Lembaga Sosial & Tindakan Sosial (Max Weber)\n• Fungsi Manifes: Fungsi nyata yang disadari/diharapkan (sekolah mentransfer ilmu). Fungsi Laten: Konsekuensi tersembunyi yang tidak direncanakan (sekolah menunda usia pernikahan dini).\n• Empat Tipe Tindakan Sosial Max Weber: Rasional Instrumental (pertimbangan logis sarana-tujuan, misal belajar giat demi lolos PTN), Berorientasi Nilai, Tradisional, dan Afektif.\n\n3. Interaksi Sosial (Asosiatif & Disosiatif)\n• Syarat interaksi: Kontak sosial dan komunikasi. Faktor pendorong: imitasi, identifikasi, sugesti, simpati, empati, dan motivasi.\n• Asosiatif: Kerja sama, akomodasi, asimilasi (A + B = C), dan akulturasi (perpaduan dua budaya tanpa menghilangkan ciri asli unsur pembentuknya, A + B = AB, contoh Candi Borobudur).\n• Disosiatif: Persaingan, kontravensi, dan konflik sosial."
+          isi: "1. Hakikat Sosiologi dan Tokoh Klasik\n• Berasal dari kata Latin 'socius' (kawan/masyarakat) dan Yunani 'logos' (ilmu). Bapak Sosiologi Auguste Comte merumuskan Hukum Tiga Stadia perkembangan pemikiran manusia: Tahap Teologis (kekuatan gaib/adikodrati) → Tahap Metafisik (prinsip filosofis abstrak) → Tahap Positivisme (metode ilmiah berbasis fakta empiris).\n• Émile Durkheim merumuskan konsep Fakta Sosial serta Solidaritas Mekanik (masyarakat tradisional homogen) dan Solidaritas Organik (masyarakat modern dengan pembagian kerja kompleks); Karl Marx mencetuskan Teori Pertentangan Kelas (borjuis vs proletar).\n• Empat Ciri Sosiologi: Empiris (berdasar observasi nyata), Teoritis (menyusun abstraksi sebab-akibat), Kumulatif (teori disusun di atas teori lama yang disempurnakan), dan Non-Etis (tidak menilai baik atau buruknya suatu fenomena sosial, melainkan menjelaskan fakta secara analitis dan objektif).\n\n2. Lembaga Sosial dan Tipe Tindakan Sosial (Max Weber)\n• Fungsi Manifes: Fungsi nyata yang disadari dan diharapkan oleh masyarakat (lembaga sekolah mentransfer ilmu pengetahuan dan keterampilan kerja). Fungsi Laten: Konsekuensi tersembunyi yang tidak direncanakan secara sadar (sekolah menunda usia pernikahan dini remaja).\n• Empat Tipe Tindakan Sosial Max Weber: Tindakan Rasional Instrumental (pertimbangan logis sarana guna mencapai tujuan, misal siswa menyusun jadwal belajar terencana agar lolos PTN), Tindakan Berorientasi Nilai, Tindakan Tradisional, dan Tindakan Afektif.\n\n3. Interaksi Sosial (Asosiatif dan Disosiatif)\n• Syarat terjadinya interaksi: Kontak sosial dan komunikasi. Faktor pendorong: imitasi, identifikasi, sugesti, simpati, empati, dan motivasi.\n• Proses Asosiatif: Kerja sama, akomodasi (penyelesaian konflik), asimilasi (peleburan dua budaya menjadi budaya baru, A + B = C), dan akulturasi (perpaduan dua kebudayaan tanpa menghilangkan ciri asli masing-masing unsur pembentuknya, A + B = AB, contoh arsitektur Candi Borobudur).\n• Proses Disosiatif: Persaingan (kompetisi), kontravensi, dan pertentangan (konflik sosial)."
         }
       ],
       "Geografi": [
@@ -1844,15 +1852,15 @@
           id: "geo-7a",
           kode: "Materi 7A",
           judul: "Pengetahuan Dasar, Konsep Esensial & Pendekatan Geografi",
-          ringkas: "Objek material geosfer (biosfer, litosfer, dll.), 10 konsep esensial, 3 pendekatan, dan 4 prinsip.",
-          isi: "1. Pengertian & Objek Studi Geografi\n• Berasal dari bahasa Yunani 'geo' (bumi) dan 'graphein' (pelukisan). Bapak Geografi Dunia adalah Eratosthenes; Bapak Geografi Indonesia adalah Prof. R. Bintarto.\n• Objek Material (5 Lapisan Geosfer): Atmosfer (udara), Litosfer (batuan), Hidrosfer (perairan), Biosfer (kehidupan flora dan fauna), dan Antroposfer (manusia).\n• Objek Formal: Sudut pandang keruangan dengan analisis 5W + 1H.\n\n2. Sepuluh Konsep Esensial Geografi\nLokasi (absolut & relatif), Jarak, Keterjangkauan / Aksesibilitas (kemudahan akses transportasi/lokasi), Pola, Morfologi, Aglomerasi, Nilai Kegunaan, Interaksi & Interdependensi, Diferensiasi Area, dan Keterkaitan Ruang.\n\n3. Tiga Pendekatan & Empat Prinsip Geografi\n• Pendekatan: Keruangan (spasial), Kelingkungan (ekologis), dan Kompleks Wilayah (gabungan keruangan & kelingkungan, misal kajian banjir hilir akibat deforestasi hulu DAS).\n• Prinsip: Persebaran (distribusi), Interelasi (sebab-akibat), Deskripsi, dan Korologi (perpaduan ketiganya)."
+          ringkas: "Objek material geosfer (biosfer, litosfer, dll.), 10 konsep esensial, 3 pendekatan, & 4 prinsip.",
+          isi: "1. Pengertian dan Objek Studi Geografi\n• Berasal dari bahasa Yunani 'geo' (bumi) dan 'graphein' (pelukisan/tulisan). Bapak Geografi Dunia adalah Eratosthenes; Bapak Geografi Indonesia adalah Prof. R. Bintarto.\n• Objek Material (5 Lapisan Geosfer): Atmosfer (lapisan udara/cuaca-iklim), Litosfer (lapisan batuan/kerak bumi), Hidrosfer (lapisan perairan), Biosfer (lapisan kehidupan flora dan fauna di permukaan bumi), dan Antroposfer (dinamika manusia).\n• Objek Formal: Sudut pandang atau cara pandang keruangan dalam mengkaji fenomena geosfer melalui analisis 5W + 1H.\n\n2. Sepuluh Konsep Esensial Geografi\nLokasi (lokasi absolut astronomis & lokasi relatif), Jarak (absolut & relatif), Keterjangkauan / Aksesibilitas (kemudahan jarak tempuh dan ketersediaan sarana transportasi menuju lokasi sehingga memengaruhi nilai lahan), Pola, Morfologi, Aglomerasi, Nilai Kegunaan, Interaksi & Interdependensi, Diferensiasi Area, dan Keterkaitan Ruang.\n\n3. Tiga Pendekatan dan Empat Prinsip Geografi\n• Tiga Pendekatan: Pendekatan Keruangan (spasial murni), Pendekatan Kelingkungan (ekologis / interaksi makhluk hidup dengan lingkungan), dan Pendekatan Kompleks Wilayah (gabungan analisis keruangan dan kelingkungan, misal kajian banjir bandang di wilayah hilir akibat alih fungsi hutan/deforestasi oleh manusia di daerah hulu DAS).\n• Empat Prinsip: Prinsip Persebaran (distribusi), Prinsip Interelasi (hubungan sebab-akibat), Prinsip Deskripsi (penggambaran data/peta/grafik), dan Prinsip Korologi (perpaduan ketiganya secara menyeluruh)."
         },
         {
           id: "geo-7b",
           kode: "Materi 7B",
           judul: "Peta, Penginderaan Jauh & Sistem Informasi Geografis (SIG)",
-          ringkas: "Skala & proyeksi peta, 9 unsur interpretasi citra (asosiasi, situs, rona), serta komponen SIG.",
-          isi: "1. Kartografi & Perhitungan Skala Peta\n• Komponen peta: Judul, orientasi utara, skala, legenda, simbol, garis astronomis, inset, tata warna, lettering, sumber & tahun.\n• Rumus Skala: Skala = Jarak Peta (Jp) / Jarak Sebenarnya (Js). Contoh: Jp = 4 cm pada skala 1 : 250.000 → Js = 4 × 250.000 = 1.000.000 cm = 10 km.\n• Proyeksi Peta: Azimutal/Zenital (kutub), Kerucut (lintang sedang), Silinder (ekuator). Syarat: Ekuivalen, Ekuidistan, Konform.\n\n2. Penginderaan Jauh (Remote Sensing)\n• Menggunakan tenaga pasif (matahari) atau aktif (radar). Sembilan unsur interpretasi citra: Rona & warna, ukuran, bentuk, tekstur, pola, bayangan, situs, asosiasi (keterkaitan objek dengan objek pendukung di sekitarnya, misal gedung sekolah berbentuk I/L/U berasosiasi dengan lapangan dan tiang bendera), dan konvergensi bukti.\n\n3. Sistem Informasi Geografis (SIG)\n• Tiga subsistem: Input data, penyimpanan & manipulasi (buffering, overlay), serta output data.\n• Lima komponen pokok SIG: Hardware, Software (ArcGIS, QGIS), Data Geografis (spasial vektor/raster & atribut), Brainware, dan Metode Analisis."
+          ringkas: "Perhitungan skala & proyeksi peta, 9 unsur interpretasi citra (asosiasi, situs, rona), & komponen SIG.",
+          isi: "1. Kartografi dan Perhitungan Skala Peta\n• Komponen kelengkapan peta: Judul peta, orientasi arah utara, skala peta, legenda, simbol peta, garis astronomis, inset, tata warna, lettering, serta sumber dan tahun pembuatan.\n• Rumus Skala: Skala = Jarak pada Peta (Jp) / Jarak Sebenarnya (Js). Contoh: Jika jarak Kota A ke Kota B pada peta berskala 1 : 250.000 adalah 4 cm, maka Js = 4 cm × 250.000 = 1.000.000 cm = 10 km.\n• Proyeksi Peta: Azimutal/Zenital (daerah kutub), Kerucut/Konikal (daerah lintang sedang), dan Silinder/Tabung (daerah ekuator/khatulistiwa). Syarat geometris: Ekuivalen (luas sama), Ekuidistan (jarak sama), dan Konform (bentuk sudut sama).\n\n2. Penginderaan Jauh (Remote Sensing)\n• Menggunakan tenaga pasif (pantulan sinar matahari) atau tenaga aktif (gelombang radar/sonar).\n• Sembilan Unsur Interpretasi Citra: Rona dan warna, ukuran, bentuk, tekstur, pola, bayangan, situs (letak objek terhadap bentang alam sekitarnya), asosiasi (keterkaitan erat suatu objek dengan objek pendukung di sekitarnya, misal gedung sekolah berbentuk huruf I, L, atau U berasosiasi dengan lapangan upacara dan tiang bendera), serta konvergensi bukti.\n\n3. Sistem Informasi Geografis (SIG)\n• Tiga Subsistem Kerja SIG: Subsistem masukan (input data), subsistem penyimpanan & manipulasi/analisis (buffering, overlay tumpang susun peta, klasifikasi), dan subsistem keluaran (output peta tematik/tabel).\n• Lima Komponen Pokok SIG: Perangkat keras (Hardware), Perangkat lunak (Software seperti ArcGIS dan QGIS), Data Geografis (data spasial vektor/raster & data atribut), Sumber daya manusia (Brainware), dan Metode Analisis."
         }
       ],
       "Informatika": [
@@ -1860,8 +1868,8 @@
           id: "inf-8",
           kode: "Bab 8",
           judul: "Berpikir Komputasional, Algoritma & Struktur Data",
-          ringkas: "4 pilar computational thinking, flowchart, Linear vs Binary Search, Sorting, Stack & Queue.",
-          isi: "1. Empat Pilar Berpikir Komputasional\n• Dekomposisi: Memecah masalah kompleks menjadi sub-masalah yang lebih kecil.\n• Pengenalan Pola: Menemukan kesamaan atau keteraturan data berulang.\n• Abstraksi: Menyaring informasi penting yang relevan dan mengabaikan detail teknis yang tidak diperlukan.\n• Perancangan Algoritma: Menyusun langkah penyelesaian masalah secara logis dan sistematis.\n\n2. Notasi Algoritma & Flowchart\n• Simbol Flowchart: Terminator oval (mulai/selesai), Persegi panjang (proses), Jajaran genjang (Input/Output), Belah ketupat / Decision (percabangan kondisi True/False).\n\n3. Algoritma Pencarian, Pengurutan & Struktur Data\n• Searching: Linear Search O(n) memeriksa satu per satu; Binary Search O(log n) membagi dua ruang pencarian secara berulang dengan syarat mutlak data sudah terurut (sorted).\n• Sorting: Bubble Sort (membandingkan dan menukar dua elemen berdampingan hingga elemen terbesar mengapung ke ujung), Insertion Sort, dan Selection Sort.\n• Struktur Data Linier: Stack / Tumpukan (prinsip LIFO: Last-In-First-Out, operasi Push & Pop) dan Queue / Antrean (prinsip FIFO: First-In-First-Out, operasi Enqueue & Dequeue)."
+          ringkas: "4 pilar computational thinking, simbol flowchart, Linear vs Binary Search, Sorting, Stack & Queue.",
+          isi: "1. Empat Pilar Berpikir Komputasional (Computational Thinking)\n• Dekomposisi (Decomposition): Memecah persoalan besar dan kompleks menjadi sub-masalah kecil yang lebih mudah dikelola dan diselesaikan.\n• Pengenalan Pola (Pattern Recognition): Mengidentifikasi kesamaan karakteristik atau keteraturan data yang muncul secara berulang.\n• Abstraksi (Abstraction): Menyaring informasi penting yang relevan dengan inti penyelesaian masalah sekaligus mengabaikan detail-detail teknis yang tidak diperlukan.\n• Perancangan Algoritma (Algorithm Design): Menyusun urutan langkah logis, terstruktur, dan sistematis untuk menyelesaikan masalah.\n\n2. Notasi Algoritma dan Diagram Alir (Flowchart)\n• Simbol Flowchart Standar: Terminator berbentuk oval/kapsul (awal dan akhir program), Persegi panjang / Process (proses perhitungan aritmatika atau penugasan nilai), Jajaran genjang / Input-Output (operasi masukan dan keluaran), Belah ketupat / Decision (percabangan keputusan yang mengevaluasi kondisi logika True/False), serta Garis alir (Flowline).\n\n3. Algoritma Pencarian, Pengurutan & Struktur Data Linier\n• Algoritma Pencarian (Searching): Linear Search O(n) memeriksa elemen satu per satu secara berurutan; Binary Search O(log n) membagi ruang pencarian menjadi dua bagian secara berulang dengan syarat mutlak bahwa kumpulan data sudah dalam keadaan terurut (sorted).\n• Algoritma Pengurutan (Sorting): Bubble Sort (membandingkan dua elemen berdampingan dan menukarnya jika urutannya salah secara berulang hingga elemen terbesar mengapung ke posisi ujung), Insertion Sort (menyisipkan elemen ke posisi tepat), dan Selection Sort (memilih nilai terkecil).\n• Struktur Data Linier: Stack / Tumpukan menerapkan prinsip LIFO (Last-In-First-Out dengan operasi Push dan Pop), sedangkan Queue / Antrean menerapkan prinsip FIFO (First-In-First-Out dengan operasi Enqueue dan Dequeue)."
         }
       ],
       "Matematika": [
@@ -1870,14 +1878,14 @@
           kode: "Materi 9A",
           judul: "Persamaan Kuadrat (Akar, Diskriminan & Teorema Vieta)",
           ringkas: "Bentuk baku ax² + bx + c = 0, rumus ABC, sifat akar berdasarkan D = b² - 4ac, dan Teorema Vieta.",
-          isi: "1. Bentuk Umum & Metode Mencari Akar\n• Bentuk baku: ax² + bx + c = 0 dengan a ≠ 0.\n• Metode penyelesaian: Faktorisasi dan Rumus Kuadratik (ABC): x1,2 = (-b ± √(b² - 4ac)) / 2a.\n\n2. Diskriminan (D = b² - 4ac) & Sifat Akar\n• D > 0: Memiliki dua akar real berbeda (rasional jika D bilangan kuadrat sempurna, irasional jika bukan).\n• D = 0: Memiliki dua akar real kembar (x1 = x2 = -b / 2a).\n• D < 0: Tidak memiliki akar real (akar imajiner).\nContoh: 2x² - 5x - 3 = 0 → D = (-5)² - 4(2)(-3) = 25 + 24 = 49 > 0 (dua akar real berbeda rasional).\n\n3. Teorema Vieta (Jumlah & Hasil Kali Akar)\n• x1 + x2 = -b / a\n• x1 · x2 = c / a\n• Identitas kuadrat: x1² + x2² = (x1 + x2)² - 2(x1 · x2)\n• Menyusun persamaan kuadrat baru: x² - (x1 + x2)x + (x1 · x2) = 0."
+          isi: "1. Bentuk Umum dan Metode Mencari Akar\n• Bentuk baku: ax² + bx + c = 0 dengan a ≠ 0 dan a, b, c ∈ ℝ.\n• Metode penyelesaian: Pemfaktoran, Melengkapkan Kuadrat Sempurna, serta Rumus Kuadratik (ABC): x1,2 = (-b ± √(b² - 4ac)) / 2a.\n\n2. Diskriminan (D = b² - 4ac) dan Sifat Akar\n• D > 0: Memiliki dua akar real yang berbeda (akar rasional jika nilai D merupakan bilangan kuadrat sempurna; akar irasional jika bukan).\n• D = 0: Memiliki dua akar real yang kembar/sama (x1 = x2 = -b / 2a).\n• D < 0: Tidak memiliki akar real (akar-akarnya bilangan imajiner/kompleks).\n• Contoh: Pada persamaan 2x² - 5x - 3 = 0, nilai D = (-5)² - 4(2)(-3) = 25 + 24 = 49 > 0. Karena D > 0 dan 49 kuadrat sempurna, akarnya dua bilangan real berbeda rasional.\n\n3. Teorema Vieta (Jumlah dan Hasil Kali Akar)\n• Jumlah akar: x1 + x2 = -b / a\n• Hasil kali akar: x1 · x2 = c / a\n• Identitas simetri kuadrat: x1² + x2² = (x1 + x2)² - 2(x1 · x2)\n• Menyusun persamaan kuadrat baru: x² - (x1 + x2)x + (x1 · x2) = 0."
         },
         {
           id: "mat-9b",
           kode: "Materi 9B",
           judul: "Fungsi Kuadrat (Sifat Parabola, Titik Puncak & Aplikasi)",
-          ringkas: "Pengaruh koefisien a, b, c, D terhadap grafik parabola, titik balik (xp, yp), dan tinggi maksimum.",
-          isi: "1. Sifat Grafik Fungsi Kuadrat f(x) = ax² + bx + c\n• Arah terbuka parabola: Jika a > 0 terbuka ke atas (titik balik minimum); jika a < 0 terbuka ke bawah (titik balik maksimum).\n• Kedudukan terhadap sumbu X: D > 0 memotong sumbu X di dua titik; D = 0 menyinggung sumbu X; D < 0 tidak memotong sumbu X.\n• Definit Positif (a > 0 dan D < 0) dan Definit Negatif (a < 0 dan D < 0).\n• Posisi sumbu simetri terhadap sumbu Y: Jika a·b > 0 titik balik di kiri sumbu Y; jika a·b < 0 titik balik di kanan sumbu Y; jika b = 0 tepat di sumbu Y.\n\n2. Koordinat Titik Puncak (xp, yp)\n• Sumbu simetri: xp = -b / (2a)\n• Nilai optimum: yp = f(xp) = D / (-4a)\n\n3. Menyusun Fungsi Kuadrat & Aplikasi\n• Diketahui titik potong sumbu X (x1, 0) dan (x2, 0): y = a(x - x1)(x - x2).\n• Diketahui titik puncak (xp, yp): y = a(x - xp)² + yp.\n• Aplikasi lintasan benda: h(t) = v0·t - g·t² untuk menentukan tinggi maksimum pada tp = -b / (2a)."
+          ringkas: "Pengaruh koefisien a, b, c, D terhadap grafik parabola, titik puncak (xp, yp), dan tinggi maksimum.",
+          isi: "1. Sifat Grafik Fungsi Kuadrat f(x) = ax² + bx + c\n• Arah terbuka parabola (koefisien a): Jika a > 0 parabola terbuka ke atas (memiliki nilai balik minimum); jika a < 0 parabola terbuka ke bawah (memiliki nilai balik maksimum).\n• Kedudukan terhadap sumbu X (Diskriminan D): D > 0 memotong sumbu X di dua titik berbeda; D = 0 menyinggung sumbu X di satu titik; D < 0 tidak memotong sumbu X.\n• Definit Positif (a > 0 dan D < 0, seluruh grafik di atas sumbu X) dan Definit Negatif (a < 0 dan D < 0, seluruh grafik di bawah sumbu X).\n• Posisi sumbu simetri terhadap sumbu Y: Jika a·b > 0 titik balik di kiri sumbu Y; jika a·b < 0 titik balik di kanan sumbu Y; jika b = 0 titik balik tepat berada pada sumbu Y.\n\n2. Koordinat Titik Puncak / Titik Balik (xp, yp)\n• Persamaan sumbu simetri: xp = -b / (2a)\n• Nilai optimum (maksimum/minimum): yp = f(xp) = D / (-4a)\n\n3. Menyusun Fungsi Kuadrat dan Aplikasi\n• Diketahui dua titik potong sumbu X (x1, 0) dan (x2, 0): y = a(x - x1)(x - x2).\n• Diketahui koordinat titik puncak (xp, yp): y = a(x - xp)² + yp.\n• Aplikasi lintasan benda: Pada fungsi ketinggian h(t) = v0·t - g·t², waktu mencapai puncak adalah tp = -b / (2a) dan tinggi maksimumnya adalah h(tp)."
         }
       ],
       "Pendidikan Pancasila": [
@@ -1886,26 +1894,44 @@
           kode: "Materi 10A",
           judul: "Latar Belakang, Gagasan Tokoh & Perumusan Pancasila",
           ringkas: "Sidang BPUPK, usulan Yamin, Soepomo, Soekarno (Trisila/Ekasila), Piagam Jakarta & Sidang PPKI.",
-          isi: "1. Pembentukan BPUPK & Sidang Pertama\n• BPUPK (Dokuritsu Zyunbi Tyoosakai) dibentuk 29 April 1945 dan diketuai Dr. K.R.T. Radjiman Wedyodiningrat.\n• Sidang Pertama BPUPK (29 Mei – 1 Juni 1945) merumuskan dasar negara:\n  - Mr. Mohammad Yamin (29 Mei 1945): Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat.\n  - Prof. Dr. Soepomo (31 Mei 1945): Konsep Negara Integralistik (Persatuan, Kekeluargaan, Keseimbangan Lahir Batin, Musyawarah, Keadilan Rakyat).\n  - Ir. Soekarno (1 Juni 1945): Menyampaikan pidato Pancasila yang dapat diperas menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan) dan diperas lagi menjadi Ekasila, yaitu Gotong Royong.\n\n2. Piagam Jakarta & Sidang Pertama PPKI (18 Agustus 1945)\n• Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945.\n• Pada Sidang PPKI 18 Agustus 1945, atas usul Mohammad Hatta demi menjaga persatuan dan integrasi bangsa dari keberatan perwakilan Indonesia bagian timur, sila pertama diubah menjadi 'Ketuhanan Yang Maha Esa'."
+          isi: "1. Pembentukan BPUPK dan Sidang Pertama\n• Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan (BPUPK / Dokuritsu Zyunbi Tyoosakai) dibentuk pada 29 April 1945 dan diketuai oleh Dr. K.R.T. Radjiman Wedyodiningrat.\n• Sidang Pertama BPUPK (29 Mei – 1 Juni 1945) membahas perumusan dasar negara Indonesia merdeka:\n  - Mr. Mohammad Yamin (29 Mei 1945): Menyampaikan lima asas dasar negara (Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat).\n  - Prof. Dr. Soepomo (31 Mei 1945): Menyampaikan gagasan Negara Integralistik yang berlandaskan Persatuan, Kekeluargaan, Keseimbangan Lahir dan Batin, Musyawarah, serta Keadilan Rakyat.\n  - Ir. Soekarno (1 Juni 1945): Menyampaikan pidato mengenai lima dasar negara yang diberi nama Pancasila, dan menjelaskan bahwa kelima sila tersebut dapat diperas menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, dan Ketuhanan) serta diperas lagi menjadi Ekasila, yaitu prinsip Gotong Royong.\n\n2. Piagam Jakarta dan Sidang Pertama PPKI (18 Agustus 1945)\n• Panitia Sembilan berhasil merumuskan naskah rancangan pembukaan hukum dasar bernama Piagam Jakarta (Jakarta Charter) pada 22 Juni 1945.\n• Pada Sidang Pertama PPKI tanggal 18 Agustus 1945, atas usulan Mohammad Hatta demi menjaga persatuan dan integrasi bangsa dari keberatan perwakilan wilayah Indonesia bagian timur, rumusan sila pertama diubah menjadi 'Ketuhanan Yang Maha Esa'."
         },
         {
           id: "pp-10b",
           kode: "Materi 10B",
           judul: "Membangun Perilaku Taat Hukum & Hierarki Peraturan",
           ringkas: "Teori tujuan hukum (Etis, Utilitas, Campuran), motif ketaatan Kelman, dan UU No. 12 Tahun 2011.",
-          isi: "1. Tujuan Hukum & Motif Ketaatan Hukum\n• Teori Etis (Aristoteles): Mewujudkan keadilan.\n• Teori Utilitas / Utilitarianisme (Jeremy Bentham): Menjamin kemanfaatan dan kebahagiaan terbesar bagi sebanyak mungkin orang.\n• Teori Campuran (Mochtar Kusumaatmadja): Ketertiban, kepastian, keadilan, dan kemanfaatan.\n• Tiga Motif Ketaatan Hukum (H.C. Kelman): Compliance (kepatuhan karena takut sanksi), Identification (menjaga hubungan kelompok), dan Internalization (penghayatan tertinggi karena nilai hukum selaras dengan hati nurani).\n\n2. Hierarki Peraturan Perundang-Undangan (Pasal 7 ayat 1 UU No. 12 Tahun 2011)\n1) Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945)\n2) Ketetapan Majelis Permusyawaratan Rakyat (TAP MPR)\n3) Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)\n4) Peraturan Pemerintah (PP)\n5) Peraturan Presiden (Perpres)\n6) Peraturan Daerah Provinsi (Perda Provinsi)\n7) Peraturan Daerah Kabupaten/Kota (Perda Kabupaten/Kota)"
+          isi: "1. Teori Tujuan Hukum dan Motif Ketaatan Hukum\n• Teori Etis (Aristoteles): Hukum semata-mata bertujuan mewujudkan keadilan dengan memberikan kepada setiap orang apa yang menjadi haknya.\n• Teori Utilitas / Utilitarianisme (Jeremy Bentham): Hukum bertujuan menjamin kemanfaatan dan kebahagiaan terbesar bagi sebanyak mungkin orang (the greatest happiness of the greatest number).\n• Teori Campuran (Mochtar Kusumaatmadja): Tujuan pokok hukum adalah ketertiban, kepastian hukum, keadilan, dan kemanfaatan bagi pembangunan masyarakat.\n• Tiga Motif Ketaatan Hukum (H.C. Kelman): Compliance (kepatuhan tahap awal karena takut sanksi eksternal), Identification (kepatuhan untuk menjaga hubungan baik dengan kelompok), dan Internalization (tingkatan kesadaran tertinggi di mana nilai hukum telah menyatu dan selaras dengan hati nurani moral pribadi).\n\n2. Hierarki Peraturan Perundang-Undangan (Pasal 7 ayat 1 UU No. 12 Tahun 2011)\n1) Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945)\n2) Ketetapan Majelis Permusyawaratan Rakyat (TAP MPR)\n3) Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)\n4) Peraturan Pemerintah (PP)\n5) Peraturan Presiden (Perpres)\n6) Peraturan Daerah Provinsi (Perda Provinsi)\n7) Peraturan Daerah Kabupaten/Kota (Perda Kabupaten/Kota)"
         }
       ]
     };
 
-    // BANK LATIHAN SOAL & PEMBAHASAN KELAS X (50 SOAL LENGKAP DARI PDF)
+    // BANK LATIHAN SOAL & PEMBAHASAN LENGKAP KELAS X (57 SOAL)
     const DATA_QUIZ = {
       "Fisika": [
         {
           q: "Seorang peneliti mengamati bahwa es batu mencair di atas suhu 0°C pada tekanan 1 atm, lalu merumuskan dugaan sementara mengenai pengaruh garam terhadap titik beku air sebelum merancang percobaan. Pernyataan es batu mencair dan langkah merumuskan dugaan sementara tersebut secara berurutan merupakan bagian dari...",
           opts: ["Fakta ilmiah dan hipotesis kerja", "Konsep ilmiah dan kesimpulan", "Hukum fisika dan observasi", "Teori fisika dan variabel kontrol", "Prinsip fisika dan analisis data"],
           ans: 0,
-          pembahasan: "Kejadian objektif yang diamati adalah fakta ilmiah, sedangkan dugaan sementara yang dapat diuji disebut hipotesis kerja."
+          pembahasan: "Kejadian objektif yang diamati secara langsung adalah fakta ilmiah, sedangkan dugaan sementara yang dapat diuji disebut hipotesis kerja."
+        },
+        {
+          q: "Seorang siswa merancang simulasi permainan balap mobil 3D agar tabrakan antarmobil, laju percepatan, dan efek gravitasi tampak realistis seperti di dunia nyata. Cabang ilmu fisika yang paling berperan dalam pengembangan physics engine tersebut adalah...",
+          opts: ["Optika geometri dan spektrum cahaya", "Mekanika klasik, kinematika, dan dinamika partikel", "Termodinamika dan perpindahan kalor", "Fisika kuantum dan radioaktivitas", "Akustik dan resonansi bunyi"],
+          ans: 1,
+          pembahasan: "Simulasi gerak, tumbukan, dan gravitasi pada animasi atau game menggunakan hukum-hukum mekanika klasik, kinematika, dan dinamika partikel."
+        },
+        {
+          q: "Di laboratorium fisika, sebuah botol reagen berisi larutan asam sulfat pekat (H₂SO₄) memiliki label peringatan yang menunjukkan bahaya luka bakar kimia jika mengenai kulit serta merusak jaringan logam. Simbol keselamatan laboratorium yang tertera pada botol tersebut adalah...",
+          opts: ["Flammable (Mudah terbakar)", "Oxidizing (Pengoksidasi)", "Corrosive (Korosif)", "Explosive (Mudah meledak)", "Radioactive (Radioaktif)"],
+          ans: 2,
+          pembahasan: "Asam kuat pekat seperti H₂SO₄ bersifat korosif (corrosive) yang dapat merusak jaringan hidup maupun permukaan logam."
+        },
+        {
+          q: "Perhatikan pasangan besaran fisika dan alat ukurnya berikut: (1) Kuat arus listrik - Amperemeter, (2) Massa jenis zat cair - Hidrometer, (3) Intensitas cahaya - Luxmeter, (4) Tekanan gas ruang tertutup - Barometer. Pasangan besaran pokok dan alat ukurnya yang tepat ditunjukkan oleh nomor...",
+          opts: ["(1) dan (2)", "(1) dan (3)", "(2) dan (4)", "(3) dan (4)", "(1), (2), dan (3)"],
+          ans: 1,
+          pembahasan: "Kuat arus listrik (Amperemeter) dan intensitas cahaya (Luxmeter) merupakan besaran pokok, sedangkan massa jenis adalah besaran turunan dan tekanan gas tertutup diukur dengan manometer."
         },
         {
           q: "Pada pengukuran diameter sebuah silinder logam menggunakan jangka sorong, garis nol skala nonius berada tepat melewati angka 2,4 cm pada skala utama, dan garis ke-6 pada skala nonius berimpit lurus dengan garis skala utama. Hasil pengukuran diameter silinder tersebut adalah...",
@@ -1990,10 +2016,22 @@
           pembahasan: "Sel hewan yang tidak memiliki dinding sel akan mengalami pengerutan (krenasi) ketika berada di lingkungan hipertonik."
         },
         {
+          q: "Dinding sel pada seluruh anggota Kingdom Fungi (jamur) tersusun atas polisakarida kuat yang disebut...",
+          opts: ["Selulosa", "Peptidoglikan", "Kitin", "Lignin", "Kitin dan klorofil"],
+          ans: 2,
+          pembahasan: "Berbeda dengan tumbuhan yang berdinding selulosa, fungi memiliki dinding sel berbahan dasar zat kitin."
+        },
+        {
           q: "Jamur yang berperan penting dalam bioteknologi pangan untuk fermentasi kedelai menjadi tempe dan termasuk dalam divisi Zygomycota berhifa senositik adalah...",
           opts: ["Saccharomyces cerevisiae", "Neurospora crassa", "Rhizopus oryzae", "Penicillium chrysogenum", "Volvariella volvacea"],
           ans: 2,
           pembahasan: "Rhizopus oryzae adalah kapang filamen dari divisio Zygomycota yang umum dimanfaatkan dalam fermentasi tempe."
+        },
+        {
+          q: "Jamur merang (Volvariella volvacea) dan jamur tiram (Pleurotus ostreatus) dikelompokkan ke dalam divisi Basidiomycota karena memiliki ciri utama...",
+          opts: ["Tidak memiliki sekat pada hifanya dan membentuk zigospora", "Menghasilkan spora seksual di dalam kantung askus", "Membentuk tubuh buah makroskopis (basidiokarp) dan menghasilkan basidiospora", "Belum diketahui cara reproduksi seksualnya", "Memiliki klorofil sehingga mampu berfotosintesis"],
+          ans: 2,
+          pembahasan: "Basidiomycota memiliki tubuh buah yang tampak jelas (basidiokarp) serta struktur basidium penghasil spora seksual."
         }
       ],
       "Ekonomi": [
@@ -2048,6 +2086,12 @@
           pembahasan: "Tahap verifikasi atau kritik sumber bertujuan menguji keabsahan fisik (eksternal) dan reliabilitas data (internal)."
         },
         {
+          q: "Teori masuknya kebudayaan Hindu-Buddha ke Nusantara yang dikemukakan oleh J.C. van Leur dengan alasan bahwa hanya kaum pendeta yang menguasai kitab suci Weda dan aksara Pallawa untuk memimpin upacara Vratyastoma adalah...",
+          opts: ["Teori Waisya", "Teori Ksatria", "Teori Brahmana", "Teori Sudra", "Teori Arus Balik"],
+          ans: 2,
+          pembahasan: "J.C. van Leur menegaskan bahwa upacara legitimasi penguasa lokal hanya boleh dan mampu dipimpin oleh kasta Brahmana."
+        },
+        {
           q: "Teori yang menyatakan bahwa kaum cendekiawan dan pemuda Nusantara berperan aktif berlayar ke India untuk memperdalam agama Hindu-Buddha lalu kembali menyebarkannya di tanah air—yang didukung bukti Prasasti Nalanda—adalah...",
           opts: ["Teori Waisya", "Teori Ksatria", "Teori Brahmana", "Teori Sudra", "Teori Arus Balik"],
           ans: 4,
@@ -2058,6 +2102,12 @@
           opts: ["Kerajaan Tarumanagara", "Kerajaan Kutai Martadipura", "Kerajaan Sriwijaya", "Kerajaan Mataram Kuno", "Kerajaan Majapahit"],
           ans: 1,
           pembahasan: "Kutai Martadipura di tepi Sungai Mahakam (abad ke-5 M) merupakan kerajaan tertua berdasarkan penemuan prasasti tiang batu Yupa."
+        },
+        {
+          q: "Kerajaan Majapahit mencapai puncak kejayaan pada masa pemerintahan Prabu Hayam Wuruk dan Mahapatih Gajah Mada dengan Sumpah Palapa. Semboyan negara 'Bhinneka Tunggal Ika' tertulis di dalam kitab...",
+          opts: ["Negarakertagama karya Mpu Prapanca", "Sutasoma karya Mpu Tantular", "Arjunawiwaha karya Mpu Kanwa", "Bharatayuddha karya Mpu Sedah", "Pararaton"],
+          ans: 1,
+          pembahasan: "Mpu Tantular menuliskan semboyan pemersatu 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa' dalam Kakawin Sutasoma."
         }
       ],
       "Sosiologi": [
@@ -2472,7 +2522,7 @@
           outfit: { mata: "mata1.png", mulut: "mulut1.png", aksesori: [] },
           quizScores: {},
           completedMateri: [],
-          miniGames: { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel" }
+          miniGames: { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel", bbState: null }
         };
         saveCurrentUser();
         localStorage.setItem(STORAGE_CURRENT_USER_KEY, username);
@@ -2498,7 +2548,7 @@
     }
 
     // =========================================================================
-    // NAVIGATION & HOME PARKOUR DINO (ANTI RUBBER-BANDING FIX)
+    // NAVIGATION & HOME PARKOUR DINO
     // =========================================================================
     let parkourInterval = null;
     let parkourTimeout = null;
@@ -2851,7 +2901,7 @@
 
       document.getElementById("quiz-active-area").style.display = "flex";
       document.getElementById("quiz-result-area").style.display = "none";
-      document.getElementById("quiz-badge-info").textContent = `Latihan Soal ${selectedMapel} • Kelas X (Fase E)`;
+      document.getElementById("quiz-badge-info").textContent = `Latihan Soal ${selectedMapel} • Kelas X (${quizQuestions.length} Soal)`;
       renderQuizQuestion();
     }
 
@@ -3214,7 +3264,7 @@
 
     function ensureMiniGameStats() {
       if (!currentUser.miniGames) {
-        currentUser.miniGames = { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel" };
+        currentUser.miniGames = { bbHigh: 0, shHigh: 0, achievements: [], quizMode: "mapel", bbState: null };
       }
       if (!currentUser.miniGames.quizMode) {
         currentUser.miniGames.quizMode = "mapel";
@@ -3241,6 +3291,13 @@
       document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
       document.getElementById("mg-bb-best").textContent = mg.bbHigh;
       document.getElementById("mg-sh-best").textContent = mg.shHigh;
+
+      const bbCta = document.getElementById("mg-bb-cta");
+      if (bbCta) {
+        bbCta.textContent = (mg.bbState && mg.bbState.score > 0)
+          ? `Lanjutkan (${mg.bbState.score} Poin) ▶`
+          : "Main Sekarang ▶";
+      }
 
       ["mapel", "umum", "campur"].forEach(m => {
         const btn = document.getElementById(`mg-qmode-${m}`);
@@ -3278,7 +3335,7 @@
               <div style="font-weight:800; font-size:14px;">${a.title}</div>
               <div style="font-size:12px; color:#5A4E61;">${a.desc}</div>
             </div>
-            <div style="font-size:11.5px; font-weight:800; color:${done ? '#2E7D32' : '#757575'};">${done ? 'Selesai' : 'Terkunci'}</div>
+            <div style="font-size:11.5px; font-weight:800; color:${done ? '#2E7D32' : '#8E7B99'};">${done ? '✓ Terbuka' : 'Terkunci'}</div>
           </div>
         `;
       }).join("");
@@ -3289,423 +3346,586 @@
       document.getElementById("mg-ach-modal").classList.remove("show");
     }
 
-    function getMiniGameQuestion() {
-      const mg = ensureMiniGameStats();
-      const mode = mg.quizMode || "mapel";
-      const useUmum = mode === "umum" || (mode === "campur" && Math.random() < 0.5);
-
-      if (useUmum) {
-        const item = DATA_PENGETAHUAN_UMUM[Math.floor(Math.random() * DATA_PENGETAHUAN_UMUM.length)];
-        return { label: item.kategori, ...item };
-      } else {
-        const m = DAFTAR_MAPEL[Math.floor(Math.random() * DAFTAR_MAPEL.length)];
-        const pool = DATA_QUIZ[m];
-        const item = pool[Math.floor(Math.random() * pool.length)];
-        return { label: `${m} • Kelas X SMA`, ...item };
-      }
-    }
-
+    // Quiz Pop-up untuk Block Blast & Dino Shooter (Auto-close 5 detik / Tap layar)
     let mgQuizCallback = null;
     let mgQuizAnswered = false;
-    let mgQuizTimer = null;
+    let mgQuizAutoCloseTimer = null;
 
-    function openMgQuizModal(titleText, onDone) {
-      const soal = getMiniGameQuestion();
-      mgQuizCallback = onDone;
+    function pickRandomMiniGameQuestion() {
+      const mode = ensureMiniGameStats().quizMode || "mapel";
+      let pool = [];
+
+      if (mode === "umum") {
+        pool = DATA_PENGETAHUAN_UMUM.map(item => ({
+          kategori: item.kategori,
+          q: item.q,
+          opts: item.opts,
+          ans: item.ans,
+          pembahasan: item.pembahasan
+        }));
+      } else {
+        const mapelPool = [];
+        DAFTAR_MAPEL.forEach(m => {
+          (DATA_QUIZ[m] || []).forEach(qItem => {
+            mapelPool.push({
+              kategori: `Mapel SMA • ${m}`,
+              q: qItem.q,
+              opts: qItem.opts,
+              ans: qItem.ans,
+              pembahasan: qItem.pembahasan
+            });
+          });
+        });
+
+        if (mode === "campur") {
+          const umumPool = DATA_PENGETAHUAN_UMUM.map(item => ({
+            kategori: item.kategori,
+            q: item.q,
+            opts: item.opts,
+            ans: item.ans,
+            pembahasan: item.pembahasan
+          }));
+          pool = [...mapelPool, ...umumPool];
+        } else {
+          pool = mapelPool;
+        }
+      }
+
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function triggerMiniGameQuiz(onFinish) {
+      mgQuizCallback = onFinish;
       mgQuizAnswered = false;
-      clearTimeout(mgQuizTimer);
+      clearTimeout(mgQuizAutoCloseTimer);
 
-      document.getElementById("mg-quiz-badge").textContent = `${titleText} • ${soal.label}`;
-      document.getElementById("mg-quiz-q").textContent = soal.q;
+      const qObj = pickRandomMiniGameQuestion();
+      const letters = ["A", "B", "C", "D", "E"];
+
+      document.getElementById("mg-quiz-badge").textContent = `${qObj.kategori} (+150 Poin!)`;
+      document.getElementById("mg-quiz-q").textContent = qObj.q;
+      document.getElementById("mg-quiz-pembahasan").style.display = "none";
       document.getElementById("mg-quiz-hint").style.display = "none";
 
-      const pembEl = document.getElementById("mg-quiz-pembahasan");
-      pembEl.style.display = "none";
+      document.getElementById("mg-quiz-opts").innerHTML = qObj.opts.map((opt, idx) => `
+        <button class="mg-quiz-opt" id="mg-qopt-${idx}" onclick="answerMiniGameQuiz(${idx}, ${qObj.ans})">
+          <span style="font-weight:900; color:var(--bg-purple);">${letters[idx]}.</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
 
-      const letters = ["A", "B", "C", "D", "E"];
-      const box = document.getElementById("mg-quiz-opts");
-      box.innerHTML = "";
-      soal.opts.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "mg-quiz-opt";
-        btn.innerHTML = `<strong>${letters[idx]}.</strong> <span>${opt}</span>`;
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          if (mgQuizAnswered) { closeMgQuizModal(); return; }
-          mgQuizAnswered = true;
-          const ok = idx === soal.ans;
-          document.querySelectorAll(".mg-quiz-opt").forEach((b, bi) => {
-            if (bi === soal.ans) b.classList.add("correct");
-            else if (bi === idx) b.classList.add("wrong");
-          });
-          if (soal.pembahasan) {
-            pembEl.style.display = "block";
-            pembEl.innerHTML = `<strong>Pembahasan (${letters[soal.ans]}):</strong> ${soal.pembahasan}`;
-          }
-          document.getElementById("mg-quiz-hint").style.display = "block";
-          ok ? MgSound.ok() : MgSound.wrong();
-          if (mgQuizCallback) mgQuizCallback(ok);
-          mgQuizTimer = setTimeout(closeMgQuizModal, 2600);
-        };
-        box.appendChild(btn);
-      });
+      const pembEl = document.getElementById("mg-quiz-pembahasan");
+      pembEl.innerHTML = `<strong>Pembahasan (${letters[qObj.ans]}):</strong> ${qObj.pembahasan || ""}`;
+
       document.getElementById("mg-quiz-modal").classList.add("show");
     }
 
-    function closeMgQuizModal() {
-      clearTimeout(mgQuizTimer);
-      document.getElementById("mg-quiz-modal").classList.remove("show");
-      mgQuizAnswered = false;
-    }
-    function handleMgQuizOverlayClick() { if (mgQuizAnswered) closeMgQuizModal(); }
-    function handleMgQuizCardClick(e) { e.stopPropagation(); if (mgQuizAnswered) closeMgQuizModal(); }
+    function answerMiniGameQuiz(chosen, correct) {
+      if (mgQuizAnswered) return;
+      mgQuizAnswered = true;
 
-    function showMgGameOver(title, score, sub) {
+      document.querySelectorAll(".mg-quiz-opt").forEach((btn, idx) => {
+        if (idx === correct) btn.classList.add("correct");
+        else if (idx === chosen) btn.classList.add("wrong");
+      });
+
+      const isRight = chosen === correct;
+      if (isRight) {
+        MgSound.ok();
+        document.getElementById("mg-quiz-badge").textContent = "BENAR! +150 Poin Bonus!";
+      } else {
+        MgSound.wrong();
+        document.getElementById("mg-quiz-badge").textContent = "Kurang tepat, simak pembahasannya ya!";
+      }
+
+      document.getElementById("mg-quiz-pembahasan").style.display = "block";
+      document.getElementById("mg-quiz-hint").style.display = "block";
+
+      mgQuizAutoCloseTimer = setTimeout(() => {
+        closeMiniGameQuiz(isRight);
+      }, 5000);
+    }
+
+    function closeMiniGameQuiz(isRight) {
+      clearTimeout(mgQuizAutoCloseTimer);
+      const modal = document.getElementById("mg-quiz-modal");
+      if (!modal.classList.contains("show")) return;
+      modal.classList.remove("show");
+      if (mgQuizCallback) {
+        const cb = mgQuizCallback;
+        mgQuizCallback = null;
+        cb(isRight);
+      }
+    }
+
+    function handleMgQuizOverlayClick() {
+      if (!mgQuizAnswered) return;
+      const isRight = document.querySelector(".mg-quiz-opt.wrong") === null;
+      closeMiniGameQuiz(isRight);
+    }
+
+    function handleMgQuizCardClick(e) {
+      e.stopPropagation();
+      if (!mgQuizAnswered) return;
+      const isRight = document.querySelector(".mg-quiz-opt.wrong") === null;
+      closeMiniGameQuiz(isRight);
+    }
+
+    // Modal Game Over (Skor Akhir + Opsi Main Lagi / Ke Homescreen)
+    function showMiniGameOverModal(gameType, score, reasonText, subText) {
+      activeMiniGameType = gameType;
       MgSound.over();
-      document.getElementById("mg-go-title").textContent = title;
+      document.getElementById("mg-go-dino").innerHTML = renderDinoHTML(currentUser.outfit, "anim-thinking");
+      document.getElementById("mg-go-title").textContent = gameType === "blockblast"
+        ? "Game Over!"
+        : "Permainan Selesai!";
+      document.getElementById("mg-go-reason").textContent = reasonText || "";
       document.getElementById("mg-go-score").textContent = score;
-      document.getElementById("mg-go-sub").textContent = sub;
+      document.getElementById("mg-go-sub").textContent = subText;
       document.getElementById("mg-gameover-modal").classList.add("show");
     }
 
     function replayMiniGame() {
       document.getElementById("mg-gameover-modal").classList.remove("show");
-      if (activeMiniGameType === "blockblast") startBlockBlastGame();
-      else startShooterGame();
+      if (activeMiniGameType === "blockblast") {
+        clearSavedBlockBlastState();
+        startBlockBlastGame();
+      } else {
+        startShooterGame();
+      }
     }
 
-    function backToMiniGamesHub() {
+    function backToHomeFromMiniGame() {
       document.getElementById("mg-gameover-modal").classList.remove("show");
       stopShooterLoop();
-      navigateTo("minigames");
+      navigateTo("home");
     }
 
     // =========================================================================
-    // MINI GAME 1: BLOCK BLAST QUIZ
+    // MINI GAME 1: BLOCK BLAST QUIZ (8x8 GRID, PERSISTENT STATE & AUTO GAME OVER)
     // =========================================================================
-    const BB_DIM = 8;
-    const BB_PALETTE = ["#FFD600", "#FF5E7E", "#4CE0B3", "#4DA8FF", "#FF9F43", "#B980FF"];
     const BB_SHAPES = [
-      [[0,0]], [[0,0],[0,1]], [[0,0],[1,0]], [[0,0],[0,1],[0,2]], [[0,0],[1,0],[2,0]],
-      [[0,0],[0,1],[1,0],[1,1]], [[0,0],[1,0],[1,1]], [[0,0],[0,1],[1,1]],
-      [[0,0],[1,0],[2,0],[2,1]], [[0,0],[0,1],[0,2],[1,1]], [[0,0],[0,1],[1,1],[1,2]]
+      { cells: [[0,0]], color: "#FFD600" },
+      { cells: [[0,0],[0,1]], color: "#FF6B6B" },
+      { cells: [[0,0],[1,0]], color: "#4ECDC4" },
+      { cells: [[0,0],[0,1],[0,2]], color: "#FF9F1C" },
+      { cells: [[0,0],[1,0],[2,0]], color: "#A78BFA" },
+      { cells: [[0,0],[0,1],[1,0],[1,1]], color: "#6EE7B7" },
+      { cells: [[0,0],[1,0],[1,1]], color: "#F472B6" },
+      { cells: [[0,0],[0,1],[0,2],[1,1]], color: "#38BDF8" },
+      { cells: [[0,0],[0,1],[0,2],[0,3]], color: "#FBBF24" },
+      { cells: [[0,0],[1,0],[2,0],[3,0]], color: "#FB7185" },
+      { cells: [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]], color: "#C084FC" }
     ];
 
     let bbGrid = [];
-    let bbPieces = [null, null, null];
+    let bbTray = [null, null, null];
     let bbScore = 0;
-    let bbBlocksPlaced = 0;
-    let bbQuizCorrectCount = 0;
-    let bbGhostSet = new Set();
+    let bbQuizCorrect = 0;
+    let bbPlacedCounter = 0;
+    let bbDragState = null;
+    let bbIsGameOver = false;
 
-    function makeBbPiece() {
+    function cloneBbPiece(piece) {
+      if (!piece) return null;
       return {
-        cells: BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)],
-        color: BB_PALETTE[Math.floor(Math.random() * BB_PALETTE.length)]
+        cells: piece.cells.map(c => [c[0], c[1]]),
+        color: piece.color
       };
+    }
+
+    function saveBlockBlastState() {
+      const mg = ensureMiniGameStats();
+      if (bbIsGameOver) {
+        mg.bbState = null;
+      } else {
+        mg.bbState = {
+          grid: bbGrid.map(row => [...row]),
+          tray: bbTray.map(p => cloneBbPiece(p)),
+          score: bbScore,
+          quizCorrect: bbQuizCorrect,
+          placedCounter: bbPlacedCounter
+        };
+      }
+      saveCurrentUser();
+    }
+
+    function clearSavedBlockBlastState() {
+      const mg = ensureMiniGameStats();
+      mg.bbState = null;
+      saveCurrentUser();
     }
 
     function startBlockBlastGame() {
       activeMiniGameType = "blockblast";
       navigateTo("blockblast");
       const mg = ensureMiniGameStats();
+
+      bbDragState = null;
+      bbIsGameOver = false;
+      document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
       document.getElementById("bb-ach-badge").textContent = mg.achievements.length;
       document.getElementById("bb-mode-tag").textContent = `Mode: ${getMiniGameQuizModeLabel(mg.quizMode)}`;
-      document.getElementById("bb-dino-avatar").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
 
-      bbGrid = Array.from({ length: BB_DIM }, () => Array(BB_DIM).fill(null));
-      bbPieces = [makeBbPiece(), makeBbPiece(), makeBbPiece()];
-      bbScore = 0;
-      bbBlocksPlaced = 0;
-      bbQuizCorrectCount = 0;
-      bbGhostSet.clear();
+      if (mg.bbState && Array.isArray(mg.bbState.grid) && mg.bbState.grid.length === 8) {
+        bbGrid = mg.bbState.grid.map(row => [...row]);
+        bbTray = (mg.bbState.tray || [null, null, null]).map(p => cloneBbPiece(p));
+        bbScore = mg.bbState.score || 0;
+        bbQuizCorrect = mg.bbState.quizCorrect || 0;
+        bbPlacedCounter = mg.bbState.placedCounter || 0;
 
-      refreshBbHud("Tarik blok ke papan!");
-      drawBbBoard();
-      drawBbTray();
+        if (bbTray.every(p => p === null)) {
+          refillBbTray();
+        }
+        document.getElementById("bb-speech").textContent = bbScore > 0
+          ? "Lanjutkan permainanmu!"
+          : "Tarik blok ke papan!";
+      } else {
+        bbGrid = Array.from({ length: 8 }, () => Array(8).fill(null));
+        bbScore = 0;
+        bbQuizCorrect = 0;
+        bbPlacedCounter = 0;
+        refillBbTray();
+        document.getElementById("bb-speech").textContent = "Tarik blok ke papan!";
+      }
+
+      renderBbBoard();
+      renderBbTray();
+      updateBbHud();
+      saveBlockBlastState();
+
+      // Cek langsung jika papan & tray yang tersisa sudah buntu
+      checkBlockBlastGameOver();
     }
 
-    function refreshBbHud(msg) {
+    function refillBbTray() {
+      bbTray = [0, 1, 2].map(() => {
+        const s = BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)];
+        return cloneBbPiece(s);
+      });
+    }
+
+    function updateBbHud() {
       const mg = ensureMiniGameStats();
-      if (bbScore > mg.bbHigh) { mg.bbHigh = bbScore; saveCurrentUser(); }
+      if (bbScore > mg.bbHigh) {
+        mg.bbHigh = bbScore;
+        saveCurrentUser();
+      }
       document.getElementById("bb-score-val").textContent = bbScore;
       document.getElementById("bb-high-val").textContent = mg.bbHigh;
-      document.getElementById("bb-quiz-val").textContent = bbQuizCorrectCount;
-      document.getElementById("bb-next-quiz").textContent = `Quiz dalam ${5 - (bbBlocksPlaced % 5)} blok lagi`;
-      if (msg) document.getElementById("bb-speech").textContent = msg;
+      document.getElementById("bb-quiz-val").textContent = bbQuizCorrect;
+      const rem = 5 - (bbPlacedCounter % 5);
+      document.getElementById("bb-next-quiz").textContent = `Quiz dalam ${rem} blok lagi`;
     }
 
-    function drawBbBoard(ghostColor = null, clearMap = null) {
-      const board = document.getElementById("bb-board");
-      board.innerHTML = "";
-      for (let r = 0; r < BB_DIM; r++) {
-        for (let c = 0; c < BB_DIM; c++) {
-          const cell = document.createElement("div");
-          cell.className = "bb-cell";
-          const k = `${r},${c}`;
-          if (bbGrid[r][c]) {
-            cell.classList.add("filled");
-            cell.style.backgroundColor = bbGrid[r][c];
-          } else if (bbGhostSet.has(k) && ghostColor) {
-            cell.classList.add("ghost");
-            cell.style.backgroundColor = ghostColor;
-          }
-          if (clearMap && clearMap.has(k)) {
-            const fx = document.createElement("div");
-            fx.className = "bb-cell-clear-fx";
-            fx.style.backgroundColor = clearMap.get(k);
-            cell.appendChild(fx);
-          }
-          board.appendChild(cell);
-        }
-      }
-    }
-
-    function drawBbTray(hideIdx = -1) {
-      for (let i = 0; i < 3; i++) {
-        const slot = document.getElementById(`bb-slot-${i}`);
-        slot.innerHTML = "";
-        const p = bbPieces[i];
-        if (!p || i === hideIdx) continue;
-        const maxR = Math.max(...p.cells.map(x => x[0]));
-        const maxC = Math.max(...p.cells.map(x => x[1]));
-        const s = new Set(p.cells.map(x => `${x[0]},${x[1]}`));
-        const g = document.createElement("div");
-        g.className = "bb-piece-grid";
-        g.style.gridTemplateColumns = `repeat(${maxC + 1}, 21px)`;
-        for (let r = 0; r <= maxR; r++) {
-          for (let c = 0; c <= maxC; c++) {
-            const b = document.createElement("div");
-            b.style.width = "21px";
-            b.style.height = "21px";
-            if (s.has(`${r},${c}`)) {
-              b.className = "bb-piece-block";
-              b.style.backgroundColor = p.color;
-            }
-            g.appendChild(b);
+    function renderBbBoard(ghostCells = [], ghostColor = "") {
+      const boardEl = document.getElementById("bb-board");
+      const ghostSet = new Set(ghostCells.map(([r, c]) => `${r},${c}`));
+      let html = "";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const val = bbGrid[r][c];
+          const isGhost = ghostSet.has(`${r},${c}`);
+          if (val) {
+            html += `<div class="bb-cell filled" data-r="${r}" data-c="${c}" style="background:${val};"></div>`;
+          } else if (isGhost) {
+            html += `<div class="bb-cell ghost" data-r="${r}" data-c="${c}" style="background:${ghostColor};"></div>`;
+          } else {
+            html += `<div class="bb-cell" data-r="${r}" data-c="${c}"></div>`;
           }
         }
-        slot.appendChild(g);
       }
+      boardEl.innerHTML = html;
     }
 
-    function canFitBb(piece, sr, sc) {
+    function triggerBbClearFx(coords) {
+      const boardEl = document.getElementById("bb-board");
+      coords.forEach(([r, c]) => {
+        const cell = boardEl.querySelector(`.bb-cell[data-r="${r}"][data-c="${c}"]`);
+        if (cell) {
+          const fx = document.createElement("div");
+          fx.className = "bb-cell-clear-fx";
+          cell.appendChild(fx);
+        }
+      });
+    }
+
+    function renderBbTray() {
+      [0, 1, 2].forEach(idx => {
+        const slot = document.getElementById(`bb-slot-${idx}`);
+        const piece = bbTray[idx];
+        if (!piece || (bbDragState && bbDragState.trayIdx === idx)) {
+          slot.innerHTML = "";
+          return;
+        }
+        const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
+        const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
+        const set = new Set(piece.cells.map(c => `${c[0]},${c[1]}`));
+        let cellsHtml = "";
+        for (let r = 0; r < maxR; r++) {
+          for (let c = 0; c < maxC; c++) {
+            cellsHtml += set.has(`${r},${c}`)
+              ? `<div class="bb-piece-block" style="width:24px; height:24px; background:${piece.color};"></div>`
+              : `<div style="width:24px; height:24px;"></div>`;
+          }
+        }
+        slot.innerHTML = `<div class="bb-piece-grid" style="grid-template-columns:repeat(${maxC}, 24px);">${cellsHtml}</div>`;
+      });
+    }
+
+    function canPlaceBbPiece(piece, startR, startC) {
+      if (!piece) return false;
       for (const [dr, dc] of piece.cells) {
-        const r = sr + dr, c = sc + dc;
-        if (r < 0 || r >= BB_DIM || c < 0 || c >= BB_DIM || bbGrid[r][c] !== null) return false;
+        const r = startR + dr;
+        const c = startC + dc;
+        if (r < 0 || r >= 8 || c < 0 || c >= 8 || bbGrid[r][c] !== null) return false;
       }
       return true;
     }
 
-    function anyBbPieceFits() {
-      const rem = bbPieces.filter(Boolean);
-      if (!rem.length) return true;
-      for (const p of rem) {
-        for (let r = 0; r < BB_DIM; r++) {
-          for (let c = 0; c < BB_DIM; c++) if (canFitBb(p, r, c)) return true;
+    function hasAnyValidBbMove() {
+      for (const piece of bbTray) {
+        if (!piece) continue;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if (canPlaceBbPiece(piece, r, c)) {
+              return true;
+            }
+          }
         }
       }
       return false;
     }
 
-    let bbDragIdx = -1;
-    let bbSnapCell = null;
+    function checkBlockBlastGameOver() {
+      const remainingCount = bbTray.filter(p => p !== null).length;
+      if (remainingCount === 0 || bbIsGameOver) return false;
 
-    for (let i = 0; i < 3; i++) {
-      document.getElementById(`bb-slot-${i}`).addEventListener("pointerdown", (e) => {
-        const p = bbPieces[i];
-        if (!p) return;
-        e.preventDefault();
-        bbDragIdx = i;
-        bbSnapCell = null;
-        drawBbTray(i);
-
-        const rect = document.getElementById("bb-board").getBoundingClientRect();
-        const step = (rect.width - 20) / BB_DIM;
-        const bSize = Math.max(16, step - 5);
-        const maxR = Math.max(...p.cells.map(x => x[0]));
-        const maxC = Math.max(...p.cells.map(x => x[1]));
-        const s = new Set(p.cells.map(x => `${x[0]},${x[1]}`));
-
-        const fl = document.getElementById("bb-drag-floating");
-        fl.innerHTML = "";
-        fl.style.display = "grid";
-        fl.style.gridTemplateColumns = `repeat(${maxC + 1}, ${bSize}px)`;
-        for (let r = 0; r <= maxR; r++) {
-          for (let c = 0; c <= maxC; c++) {
-            const b = document.createElement("div");
-            b.style.width = `${bSize}px`;
-            b.style.height = `${bSize}px`;
-            if (s.has(`${r},${c}`)) {
-              b.className = "bb-piece-block";
-              b.style.backgroundColor = p.color;
-            }
-            fl.appendChild(b);
-          }
-        }
-        moveBbDrag(e.clientX, e.clientY);
-      });
+      if (!hasAnyValidBbMove()) {
+        bbIsGameOver = true;
+        clearSavedBlockBlastState();
+        document.getElementById("bb-speech").textContent = "Yah, papan penuh!";
+        const mg = ensureMiniGameStats();
+        setTimeout(() => {
+          showMiniGameOverModal(
+            "blockblast",
+            bbScore,
+            `Tidak ada ruang tersisa di papan untuk ${remainingCount} balok di kanan!`,
+            `Rekor Tertinggi: ${mg.bbHigh} • Quiz Benar: ${bbQuizCorrect} soal`
+          );
+        }, 380);
+        return true;
+      }
+      return false;
     }
 
-    window.addEventListener("pointermove", (e) => { if (bbDragIdx !== -1) moveBbDrag(e.clientX, e.clientY); });
-    window.addEventListener("pointerup", () => {
-      if (bbDragIdx === -1) return;
-      document.getElementById("bb-drag-floating").style.display = "none";
-      const idx = bbDragIdx;
-      const p = bbPieces[idx];
-      bbDragIdx = -1;
-      bbGhostSet.clear();
-      if (p && bbSnapCell) commitBbPiece(idx, p, bbSnapCell[0], bbSnapCell[1]);
-      else { drawBbBoard(); drawBbTray(); }
-      bbSnapCell = null;
+    // Drag & Drop Touch/Mouse Handler untuk Block Blast
+    [0, 1, 2].forEach(idx => {
+      const slot = document.getElementById(`bb-slot-${idx}`);
+      slot.addEventListener("pointerdown", e => {
+        if (bbIsGameOver) return;
+        const piece = bbTray[idx];
+        if (!piece) return;
+        e.preventDefault();
+        bbDragState = { trayIdx: idx, piece, targetR: null, targetC: null };
+        renderBbTray();
+
+        const floater = document.getElementById("bb-drag-floating");
+        const maxR = Math.max(...piece.cells.map(c => c[0])) + 1;
+        const maxC = Math.max(...piece.cells.map(c => c[1])) + 1;
+        const set = new Set(piece.cells.map(c => `${c[0]},${c[1]}`));
+        const cellPx = Math.floor((document.getElementById("bb-board").clientWidth - 55) / 8);
+
+        let html = "";
+        for (let r = 0; r < maxR; r++) {
+          for (let c = 0; c < maxC; c++) {
+            html += set.has(`${r},${c}`)
+              ? `<div class="bb-piece-block" style="width:${cellPx}px; height:${cellPx}px; background:${piece.color};"></div>`
+              : `<div style="width:${cellPx}px; height:${cellPx}px;"></div>`;
+          }
+        }
+        floater.style.display = "grid";
+        floater.style.gridTemplateColumns = `repeat(${maxC}, ${cellPx}px)`;
+        floater.innerHTML = html;
+        updateBbDragPosition(e.clientX, e.clientY);
+      });
     });
 
-    function moveBbDrag(cx, cy) {
-      const p = bbPieces[bbDragIdx];
-      if (!p) return;
-      const rect = document.getElementById("bb-board").getBoundingClientRect();
-      const pad = 10;
-      const step = (rect.width - pad * 2) / BB_DIM;
-      const maxR = Math.max(...p.cells.map(x => x[0]));
-      const maxC = Math.max(...p.cells.map(x => x[1]));
-      const pw = (maxC + 1) * step;
-      const ph = (maxR + 1) * step;
+    function updateBbDragPosition(clientX, clientY) {
+      if (!bbDragState) return;
+      const floater = document.getElementById("bb-drag-floating");
+      const rect = floater.getBoundingClientRect();
+      const offsetY = 58;
+      floater.style.left = `${clientX - rect.width / 2}px`;
+      floater.style.top = `${clientY - rect.height / 2 - offsetY}px`;
 
-      const x = cx - 22, y = cy - 40;
-      const fl = document.getElementById("bb-drag-floating");
-      fl.style.left = `${x - pw / 2}px`;
-      fl.style.top = `${y - ph / 2}px`;
+      const boardRect = document.getElementById("bb-board").getBoundingClientRect();
+      const step = boardRect.width / 8;
+      const dropX = clientX - rect.width / 2 + step * 0.45;
+      const dropY = clientY - rect.height / 2 - offsetY + step * 0.45;
 
-      const c0x = x - pw / 2 + step / 2;
-      const c0y = y - ph / 2 + step / 2;
-      const exactC = (c0x - (rect.left + pad + step / 2)) / step;
-      const exactR = (c0y - (rect.top + pad + step / 2)) / step;
-      const tol = step * 0.75;
+      const c = Math.floor((dropX - boardRect.left) / step);
+      const r = Math.floor((dropY - boardRect.top) / step);
 
-      const inside = c0x >= rect.left + pad - tol && c0y >= rect.top + pad - tol &&
-                     c0x <= rect.right - pad + tol && c0y <= rect.bottom - pad + tol;
+      if (canPlaceBbPiece(bbDragState.piece, r, c)) {
+        bbDragState.targetR = r;
+        bbDragState.targetC = c;
+        const ghost = bbDragState.piece.cells.map(([dr, dc]) => [r + dr, c + dc]);
+        renderBbBoard(ghost, bbDragState.piece.color);
+      } else {
+        bbDragState.targetR = null;
+        bbDragState.targetC = null;
+        renderBbBoard();
+      }
+    }
 
-      bbGhostSet.clear();
-      bbSnapCell = null;
-      if (inside) {
-        let best = null, bestD = Infinity;
-        for (let r = 0; r < BB_DIM; r++) {
-          for (let c = 0; c < BB_DIM; c++) {
-            if (canFitBb(p, r, c)) {
-              const d = Math.hypot(r - exactR, c - exactC);
-              if (d <= 1.45 && d < bestD) { bestD = d; best = [r, c]; }
+    window.addEventListener("pointermove", e => {
+      if (bbDragState) updateBbDragPosition(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!bbDragState) return;
+      const floater = document.getElementById("bb-drag-floating");
+      floater.style.display = "none";
+
+      const { trayIdx, piece, targetR, targetC } = bbDragState;
+      bbDragState = null;
+
+      if (targetR !== null && targetC !== null && canPlaceBbPiece(piece, targetR, targetC)) {
+        MgSound.place();
+        piece.cells.forEach(([dr, dc]) => {
+          bbGrid[targetR + dr][targetC + dc] = piece.color;
+        });
+        bbTray[trayIdx] = null;
+        bbScore += piece.cells.length * 10;
+        bbPlacedCounter++;
+        unlockMgAchievement("first_block");
+
+        // Cek baris & kolom penuh
+        const fullRows = [];
+        const fullCols = [];
+        for (let r = 0; r < 8; r++) if (bbGrid[r].every(v => v !== null)) fullRows.push(r);
+        for (let c = 0; c < 8; c++) {
+          let ok = true;
+          for (let r = 0; r < 8; r++) if (bbGrid[r][c] === null) ok = false;
+          if (ok) fullCols.push(c);
+        }
+
+        const totalLines = fullRows.length + fullCols.length;
+        const clearedCoords = [];
+        if (totalLines > 0) {
+          MgSound.clear(totalLines);
+          fullRows.forEach(r => {
+            for (let c = 0; c < 8; c++) {
+              bbGrid[r][c] = null;
+              clearedCoords.push([r, c]);
             }
-          }
+          });
+          fullCols.forEach(c => {
+            for (let r = 0; r < 8; r++) {
+              bbGrid[r][c] = null;
+              clearedCoords.push([r, c]);
+            }
+          });
+          bbScore += totalLines * 100 + (totalLines > 1 ? (totalLines - 1) * 50 : 0);
+          unlockMgAchievement("first_clear");
+          if (totalLines >= 2) unlockMgAchievement("combo_master");
+          document.getElementById("bb-speech").textContent = totalLines > 1 ? `COMBO ${totalLines}x! Keren!` : "Mantap! Baris hancur!";
+        } else {
+          document.getElementById("bb-speech").textContent = "Bagus! Lanjutkan!";
         }
-        if (best) {
-          bbSnapCell = best;
-          p.cells.forEach(([dr, dc]) => bbGhostSet.add(`${best[0] + dr},${best[1] + dc}`));
+
+        if (bbScore >= 500) unlockMgAchievement("score_500");
+        if (bbScore >= 1000) unlockMgAchievement("score_1000");
+
+        if (bbTray.every(p => p === null)) refillBbTray();
+        renderBbBoard();
+        if (clearedCoords.length > 0) triggerBbClearFx(clearedCoords);
+        renderBbTray();
+        updateBbHud();
+        saveBlockBlastState();
+
+        if (bbPlacedCounter % 5 === 0) {
+          setTimeout(() => {
+            triggerMiniGameQuiz(isRight => {
+              if (isRight) {
+                bbScore += 150;
+                bbQuizCorrect++;
+                document.getElementById("bb-speech").textContent = "Jenius! +150 Poin!";
+                if (bbQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
+                if (bbScore >= 500) unlockMgAchievement("score_500");
+                if (bbScore >= 1000) unlockMgAchievement("score_1000");
+                updateBbHud();
+              } else {
+                document.getElementById("bb-speech").textContent = "Semangat terus!";
+              }
+              saveBlockBlastState();
+              checkBlockBlastGameOver();
+            });
+          }, 260);
+        } else {
+          checkBlockBlastGameOver();
         }
+      } else {
+        renderBbBoard();
+        renderBbTray();
       }
-      drawBbBoard(p.color);
-    }
-
-    function commitBbPiece(idx, p, sr, sc) {
-      p.cells.forEach(([dr, dc]) => { bbGrid[sr + dr][sc + dc] = p.color; });
-      MgSound.place();
-      unlockMgAchievement("first_block");
-
-      const fullR = [], fullC = [];
-      for (let r = 0; r < BB_DIM; r++) if (bbGrid[r].every(v => v !== null)) fullR.push(r);
-      for (let c = 0; c < BB_DIM; c++) if (bbGrid.every(row => row[c] !== null)) fullC.push(c);
-
-      const cleared = fullR.length + fullC.length;
-      const pts = p.cells.length * 10 + cleared * cleared * 100;
-      bbScore += pts;
-      if (bbScore >= 500) unlockMgAchievement("score_500");
-      if (bbScore >= 1000) unlockMgAchievement("score_1000");
-
-      const clearMap = new Map();
-      if (cleared > 0) {
-        unlockMgAchievement("first_clear");
-        if (cleared >= 2) unlockMgAchievement("combo_master");
-        fullR.forEach(r => {
-          for (let c = 0; c < BB_DIM; c++) { clearMap.set(`${r},${c}`, bbGrid[r][c]); bbGrid[r][c] = null; }
-        });
-        fullC.forEach(c => {
-          for (let r = 0; r < BB_DIM; r++) {
-            if (!clearMap.has(`${r},${c}`)) clearMap.set(`${r},${c}`, bbGrid[r][c]);
-            bbGrid[r][c] = null;
-          }
-        });
-        MgSound.clear(cleared);
-      }
-
-      bbPieces[idx] = null;
-      if (bbPieces.every(v => v === null)) bbPieces = [makeBbPiece(), makeBbPiece(), makeBbPiece()];
-      bbBlocksPlaced++;
-
-      refreshBbHud(cleared > 0 ? `Keren! +${pts} poin!` : `Mantap! +${p.cells.length * 10}`);
-      drawBbBoard(null, clearMap);
-      drawBbTray();
-
-      if (bbBlocksPlaced % 5 === 0) {
-        openMgQuizModal("Tantangan Kuis (+150 Poin!)", (ok) => {
-          if (ok) {
-            bbScore += 150;
-            bbQuizCorrectCount++;
-            if (bbQuizCorrectCount >= 3) unlockMgAchievement("quiz_whiz");
-            if (bbScore >= 500) unlockMgAchievement("score_500");
-            if (bbScore >= 1000) unlockMgAchievement("score_1000");
-            refreshBbHud("Benar! Bonus +150!");
-          } else {
-            refreshBbHud("Hampir benar!");
-          }
-        });
-      } else if (!anyBbPieceFits()) {
-        const mg = ensureMiniGameStats();
-        showMgGameOver("Permainan Selesai!", bbScore, `Rekor Terbaik: ${mg.bbHigh} • Quiz Benar: ${bbQuizCorrectCount}`);
-      }
-    }
+    });
 
     // =========================================================================
-    // MINI GAME 2: DINO SPACE SHOOTER
+    // MINI GAME 2: DINO SPACE SHOOTER (METEOR KECIL LEBIH LAMBAT)
     // =========================================================================
-    let shAnimId = null;
-    let shRunning = false;
-    let shDinoY = 0.5;
+    let shLoopId = null;
+    let shPaused = false;
+    let shPlayerY = 0.5;
+    let shKeys = { up: false, down: false };
+    let shBullets = [];
+    let shMeteors = [];
+    let shParticles = [];
+    let shStars = [];
     let shScore = 0;
     let shLives = 3;
-    let shQuizSolved = 0;
-    let shFireballs = [];
-    let shMeteors = [];
+    let shQuizCorrect = 0;
     let shLastFire = 0;
     let shLastSpawn = 0;
-    let shMeteorSeq = 1;
-
-    const shStars = Array.from({ length: 48 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + 1 }));
 
     function startShooterGame() {
       activeMiniGameType = "shooter";
       navigateTo("shooter");
       const mg = ensureMiniGameStats();
-      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = Kuis (${getMiniGameQuizModeLabel(mg.quizMode)})`;
-      document.getElementById("shooter-dino-overlay").innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
 
-      shDinoY = 0.5;
+      shPaused = false;
+      shPlayerY = 0.5;
+      shBullets = [];
+      shMeteors = [];
+      shParticles = [];
       shScore = 0;
       shLives = 3;
-      shQuizSolved = 0;
-      shFireballs = [];
-      shMeteors = [];
-      shMeteorSeq = 1;
-      shLastFire = performance.now();
+      shQuizCorrect = 0;
+      shLastFire = 0;
       shLastSpawn = performance.now();
-      shRunning = true;
 
+      shStars = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1 + Math.random() * 2,
+        v: 0.001 + Math.random() * 0.0025
+      }));
+
+      const dinoEl = document.getElementById("shooter-dino-overlay");
+      dinoEl.innerHTML = renderDinoHTML(currentUser.outfit, "anim-cheering");
+      document.getElementById("sh-mode-banner").textContent = `↑/↓ atau Geser • Meteor Emas (?) = Kuis (${getMiniGameQuizModeLabel(mg.quizMode)})`;
       updateShooterHud();
-      syncShooterDinoPos();
-      shAnimId = requestAnimationFrame(shooterFrame);
+
+      stopShooterLoop();
+      shLoopId = requestAnimationFrame(shooterFrame);
     }
 
     function stopShooterLoop() {
-      shRunning = false;
-      if (shAnimId) cancelAnimationFrame(shAnimId);
+      if (shLoopId) {
+        cancelAnimationFrame(shLoopId);
+        shLoopId = null;
+      }
     }
 
     function exitShooterGame() {
@@ -3715,198 +3935,237 @@
 
     function updateShooterHud() {
       const mg = ensureMiniGameStats();
-      if (shScore > mg.shHigh) { mg.shHigh = shScore; saveCurrentUser(); }
+      if (shScore > mg.shHigh) {
+        mg.shHigh = shScore;
+        saveCurrentUser();
+      }
       document.getElementById("sh-score-val").textContent = shScore;
-      document.getElementById("sh-lives-val").textContent = "♥".repeat(shLives) + "♡".repeat(Math.max(0, 3 - shLives));
+      document.getElementById("sh-lives-val").textContent = "♥".repeat(Math.max(0, shLives));
     }
-
-    function syncShooterDinoPos() {
-      document.getElementById("shooter-dino-overlay").style.top = `${shDinoY * 100}%`;
-    }
-
-    const shCanvas = document.getElementById("shooter-canvas");
-    let shDragging = false;
-    let shLastPy = 0;
-
-    shCanvas.addEventListener("pointerdown", (e) => { shDragging = true; shLastPy = e.clientY; });
-    window.addEventListener("pointermove", (e) => {
-      if (!shDragging || !document.getElementById("screen-shooter").classList.contains("active")) return;
-      const dy = e.clientY - shLastPy;
-      shLastPy = e.clientY;
-      shDinoY = Math.max(0.14, Math.min(0.86, shDinoY + dy / window.innerHeight));
-      syncShooterDinoPos();
-    });
-    window.addEventListener("pointerup", () => { shDragging = false; });
-
-    window.addEventListener("keydown", (e) => {
-      if (!document.getElementById("screen-shooter").classList.contains("active")) return;
-      if (e.key === "ArrowUp" || e.key === "w") { shDinoY = Math.max(0.14, shDinoY - 0.05); syncShooterDinoPos(); }
-      else if (e.key === "ArrowDown" || e.key === "s") { shDinoY = Math.min(0.86, shDinoY + 0.05); syncShooterDinoPos(); }
-    });
 
     function shooterFrame(now) {
-      if (!shRunning) return;
-      const paused = document.getElementById("mg-quiz-modal").classList.contains("show") ||
-                     document.getElementById("mg-gameover-modal").classList.contains("show");
+      if (!document.getElementById("screen-shooter").classList.contains("active")) return;
+      const canvas = document.getElementById("shooter-canvas");
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
 
-      if (!paused) {
-        if (now - shLastFire >= 850) {
-          shLastFire = now;
-          shFireballs.push({ x: 0.14, y: shDinoY });
+      if (!shPaused) {
+        if (shKeys.up) shPlayerY = Math.max(0.14, shPlayerY - 0.014);
+        if (shKeys.down) shPlayerY = Math.min(0.88, shPlayerY + 0.014);
+
+        if (now - shLastFire > 235) {
+          shBullets.push({ x: 0.13, y: shPlayerY });
           MgSound.shoot();
+          shLastFire = now;
         }
-        const gap = Math.max(560, 1150 - shScore / 3);
-        if (now - shLastSpawn >= gap) {
-          shLastSpawn = now;
-          const isSpecial = shMeteorSeq % 4 === 0;
-          shMeteorSeq++;
+
+        const spawnInterval = Math.max(680, 1280 - shScore * 0.3);
+        if (now - shLastSpawn > spawnInterval) {
+          const isQuiz = Math.random() < 0.25;
+          const meteorSpeed = isQuiz
+            ? 0.0036
+            : (0.0028 + Math.random() * 0.0024 + Math.min(shScore / 350000, 0.0012));
+
           shMeteors.push({
             x: 1.05,
-            y: Math.random() * 0.74 + 0.13,
-            r: isSpecial ? 27 : Math.random() * 9 + 19,
-            speed: isSpecial ? 0.0044 : Math.min(0.01, 0.0052 + shScore / 1500),
-            isSpecial,
-            hp: isSpecial ? 3 : 1,
-            angle: Math.random() * Math.PI * 2
+            y: 0.15 + Math.random() * 0.72,
+            r: isQuiz ? 28 : (18 + Math.random() * 14),
+            vx: meteorSpeed,
+            hp: isQuiz ? 2 : 1,
+            isQuiz
           });
+          shLastSpawn = now;
         }
 
-        shFireballs.forEach(f => f.x += 0.013);
-        shFireballs = shFireballs.filter(f => f.x <= 1.05);
+        shStars.forEach(s => {
+          s.x -= s.v;
+          if (s.x < 0) s.x = 1;
+        });
 
-        const nextMeteors = [];
-        for (const m of shMeteors) {
-          m.x -= m.speed;
-          m.angle += 0.04;
+        shBullets.forEach(b => b.x += 0.022);
+        shBullets = shBullets.filter(b => b.x < 1.05);
 
-          let hitIdx = -1;
-          for (let i = 0; i < shFireballs.length; i++) {
-            const f = shFireballs[i];
-            if (Math.hypot((f.x - m.x) * 1.7, f.y - m.y) < 0.072) { hitIdx = i; break; }
-          }
+        shMeteors.forEach(m => m.x -= m.vx);
 
-          if (hitIdx !== -1) {
-            shFireballs.splice(hitIdx, 1);
-            m.hp -= 1;
-            if (m.hp <= 0) {
-              MgSound.hit(true);
-              if (m.isSpecial) {
-                shScore += 100;
-                updateShooterHud();
-                openMgQuizModal("Meteor Kuis Spesial! (+200 Poin & Ledakkan Semua Meteor!)", (ok) => {
-                  if (ok) {
-                    shScore += 200;
-                    shQuizSolved++;
-                    shMeteors = [];
-                    if (shQuizSolved >= 3) unlockMgAchievement("quiz_whiz");
+        // Deteksi tabrakan peluru & meteor
+        for (let bi = shBullets.length - 1; bi >= 0; bi--) {
+          const b = shBullets[bi];
+          const bx = b.x * W;
+          const by = b.y * H;
+          for (let mi = shMeteors.length - 1; mi >= 0; mi--) {
+            const m = shMeteors[mi];
+            const mx = m.x * W;
+            const my = m.y * H;
+            if (Math.hypot(bx - mx, by - my) < m.r + 12) {
+              shBullets.splice(bi, 1);
+              m.hp--;
+              for (let k = 0; k < 7; k++) {
+                shParticles.push({
+                  x: mx, y: my,
+                  vx: (Math.random() - 0.5) * 6,
+                  vy: (Math.random() - 0.5) * 6,
+                  color: m.isQuiz ? "#FFD600" : "#FF9F1C",
+                  life: 18
+                });
+              }
+              if (m.hp <= 0) {
+                MgSound.hit(true);
+                shMeteors.splice(mi, 1);
+                if (m.isQuiz) {
+                  shPaused = true;
+                  triggerMiniGameQuiz(isRight => {
+                    if (isRight) {
+                      shScore += 150;
+                      shQuizCorrect++;
+                      if (shQuizCorrect >= 3) unlockMgAchievement("quiz_whiz");
+                    } else {
+                      shScore += 25;
+                    }
                     if (shScore >= 500) unlockMgAchievement("score_500");
                     if (shScore >= 1000) unlockMgAchievement("score_1000");
                     updateShooterHud();
-                  }
-                });
+                    shPaused = false;
+                  });
+                } else {
+                  shScore += 25;
+                  if (shScore >= 500) unlockMgAchievement("score_500");
+                  if (shScore >= 1000) unlockMgAchievement("score_1000");
+                  updateShooterHud();
+                }
               } else {
-                shScore += 25;
-                if (shScore >= 500) unlockMgAchievement("score_500");
-                if (shScore >= 1000) unlockMgAchievement("score_1000");
-                updateShooterHud();
+                MgSound.hit(false);
               }
-              continue;
-            } else {
-              MgSound.hit(false);
+              break;
             }
           }
+        }
 
-          if (Math.hypot((m.x - 0.1) * 1.7, m.y - shDinoY) < 0.082 || m.x < -0.04) {
-            shLives -= 1;
+        // Deteksi meteor menabrak Dino / lolos ke kiri
+        const px = 0.095 * W;
+        const py = shPlayerY * H;
+        for (let mi = shMeteors.length - 1; mi >= 0; mi--) {
+          const m = shMeteors[mi];
+          const mx = m.x * W;
+          const my = m.y * H;
+          if (Math.hypot(px - mx, py - my) < m.r + 28 || m.x < -0.04) {
+            shMeteors.splice(mi, 1);
+            shLives--;
+            MgSound.damage();
             updateShooterHud();
             if (shLives <= 0) {
-              shRunning = false;
-              showMgGameOver("Misi Selesai!", shScore, `Kuis Meteor Benar: ${shQuizSolved}`);
+              stopShooterLoop();
+              const mg = ensureMiniGameStats();
+              showMiniGameOverModal(
+                "shooter",
+                shScore,
+                "Nyawa Dino luar angkasa telah habis!",
+                `Rekor Tertinggi: ${mg.shHigh} • Quiz Bonus Benar: ${shQuizCorrect}`
+              );
               return;
-            } else {
-              MgSound.damage();
             }
-          } else {
-            nextMeteors.push(m);
           }
         }
-        shMeteors = nextMeteors;
+
+        shParticles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
+        shParticles = shParticles.filter(p => p.life > 0);
       }
 
-      renderShooterCanvas(now);
-      shAnimId = requestAnimationFrame(shooterFrame);
-    }
-
-    function renderShooterCanvas(now) {
-      const w = (shCanvas.width = window.innerWidth);
-      const h = (shCanvas.height = window.innerHeight);
-      const ctx = shCanvas.getContext("2d");
-      ctx.clearRect(0, 0, w, h);
-
-      shStars.forEach((s, i) => {
-        ctx.fillStyle = `rgba(255,255,255,${(i + Math.floor(now / 350)) % 3 === 0 ? 0.9 : 0.35})`;
+      // Render Canvas
+      ctx.clearRect(0, 0, W, H);
+      shStars.forEach(s => {
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
         ctx.beginPath();
-        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      shFireballs.forEach(f => {
-        const cx = f.x * w, cy = f.y * h;
-        ctx.fillStyle = "rgba(255, 109, 0, 0.45)";
-        ctx.beginPath(); ctx.arc(cx - 12, cy, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FF9100";
-        ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
+      // Bola api Dino
+      shBullets.forEach(b => {
+        const bx = b.x * W;
+        const by = b.y * H;
+        ctx.fillStyle = "#FF6B35";
+        ctx.beginPath();
+        ctx.arc(bx, by, 10, 0, Math.PI * 2);
+        ctx.fill();
         ctx.fillStyle = "#FFF58C";
-        ctx.beginPath(); ctx.arc(cx + 2, cy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bx + 3, by, 5, 0, Math.PI * 2);
+        ctx.fill();
       });
 
+      // Meteor
       shMeteors.forEach(m => {
-        const cx = m.x * w, cy = m.y * h;
-        if (m.isSpecial) {
-          ctx.fillStyle = "rgba(255, 214, 0, 0.28)";
-          ctx.beginPath(); ctx.arc(cx, cy, m.r * 1.38, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(m.angle);
+        const mx = m.x * W;
+        const my = m.y * H;
+        ctx.fillStyle = m.isQuiz ? "#FFD600" : "#8E6C88";
         ctx.beginPath();
-        for (let s = 0; s < 8; s++) {
-          const a = (s * Math.PI * 2) / 8;
-          const jag = s % 2 === 0 ? 1 : 0.84;
-          const px = Math.cos(a) * m.r * jag, py = Math.sin(a) * m.r * jag;
-          s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fillStyle = m.isSpecial ? "#FFB300" : "#7E6B8F";
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = m.isSpecial ? "#FFF58C" : "#B39DDB";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = m.isQuiz ? "#FFF58C" : "#4A2C47";
         ctx.stroke();
-        ctx.restore();
 
-        if (m.isSpecial) {
+        if (m.isQuiz) {
           ctx.fillStyle = "#310A49";
-          ctx.font = "900 19px sans-serif";
+          ctx.font = "900 22px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("?", cx, cy + 1);
+          ctx.fillText("?", mx, my + 1);
         }
       });
+
+      // Partikel Ledakan
+      shParticles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const dinoEl = document.getElementById("shooter-dino-overlay");
+      dinoEl.style.top = `${shPlayerY * 100}%`;
+
+      shLoopId = requestAnimationFrame(shooterFrame);
     }
 
+    // Kontrol Keyboard & Touch/Drag untuk Dino Shooter
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = true;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = true;
+    });
+    window.addEventListener("keyup", e => {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") shKeys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") shKeys.down = false;
+    });
+
+    const shCanvas = document.getElementById("shooter-canvas");
+    shCanvas.addEventListener("pointermove", e => {
+      if (e.buttons > 0 || e.pointerType === "touch") {
+        shPlayerY = Math.min(0.88, Math.max(0.14, e.clientY / window.innerHeight));
+      }
+    });
+    shCanvas.addEventListener("pointerdown", e => {
+      shPlayerY = Math.min(0.88, Math.max(0.14, e.clientY / window.innerHeight));
+    });
+
     // =========================================================================
-    // BOOTSTRAP APP
+    // APP BOOTSTRAP
     // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedUname = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
+    (function boot() {
+      const savedUsername = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
       const all = loadAccounts();
-      if (savedUname && all[savedUname]) {
-        currentUser = all[savedUname];
+      if (savedUsername && all[savedUsername]) {
+        currentUser = all[savedUsername];
         navigateTo("home");
       } else {
         navigateTo("auth");
       }
-    });
+    })();
   </script>
 </body>
 </html>
