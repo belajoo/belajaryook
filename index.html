@@ -2407,7 +2407,8 @@
     // =========================================================================
     // NAVIGATION & HOME PARKOUR DINO
     // =========================================================================
-    let parkourInterval = null;
+let parkourInterval = null;
+    let parkourTimeout = null;
 
     function navigateTo(screenName) {
       if (screenName !== "shooter") stopShooterLoop();
@@ -2417,6 +2418,10 @@
       if (parkourInterval) {
         clearInterval(parkourInterval);
         parkourInterval = null;
+      }
+      if (parkourTimeout) {
+        clearTimeout(parkourTimeout);
+        parkourTimeout = null;
       }
 
       if (screenName === "auth") {
