@@ -1144,11 +1144,691 @@
       { id: "acc_bintang1", label: "Kilau", file: "acc_bintang1.png" }
     ];
 
-    // TEMPELKAN KEMBALI ISI LENGKAP DATA_MATERI, DATA_QUIZ, DAN DATA_FLASHCARD DARI KODE SEBELUMNYA DI SINI:
-    const DATA_MATERI = { /* ... SALIN DATA_MATERI LENGKAP KAMU DI SINI ... */ };
-    const DATA_QUIZ = { /* ... SALIN DATA_QUIZ LENGKAP KAMU DI SINI ... */ };
-    const DATA_FLASHCARD = { /* ... SALIN DATA_FLASHCARD LENGKAP KAMU DI SINI ... */ };
+    // =========================================================================
+    // DATA LENGKAP KURIKULUM SMA KELAS X (FASE E) - 10 MATA PELAJARAN
+    // =========================================================================
+    const DATA_MATERI = {
+      "Fisika": [
+        {
+          id: "fis_1",
+          kode: "Bab 1 • Pengukuran",
+          judul: "Besaran, Satuan, Dimensi & Angka Penting",
+          ringkas: "Besaran pokok & turunan, analisis dimensi, alat ukur presisi, dan aturan angka penting.",
+          isi: `1. Besaran Pokok dan Besaran Turunan
+Besaran adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka serta satuan. Dalam Sistem Internasional (SI), terdapat 7 besaran pokok:
+• Panjang: meter (m) — Dimensi [L]
+• Massa: kilogram (kg) — Dimensi [M]
+• Waktu: sekon (s) — Dimensi [T]
+• Suhu: kelvin (K) — Dimensi [θ]
+• Kuat Arus Listrik: ampere (A) — Dimensi [I]
+• Intensitas Cahaya: kandela (cd) — Dimensi [J]
+• Jumlah Zat: mol (mol) — Dimensi [N]
 
+Besaran turunan diturunkan dari besaran pokok, misalnya:
+• Gaya (F = m · a) → satuan kg·m/s² (Newton) → Dimensi [M][L][T]⁻²
+• Usaha / Energi (W = F · s) → satuan Joule → Dimensi [M][L]²[T]⁻²
+• Daya (P = W / t) → satuan Watt → Dimensi [M][L]²[T]⁻³
+
+2. Alat Ukur Panjang Presisi
+• Mistar: ketelitian 1 mm (0,1 cm).
+• Jangka Sorong: ketelitian 0,1 mm (0,01 cm). Hasil = Skala Utama + (Skala Nonius berimpit × 0,01 cm).
+• Mikrometer Sekrup: ketelitian 0,01 mm (0,001 cm). Hasil = Skala Utama + (Skala Putar × 0,01 mm).
+
+3. Aturan Angka Penting (AP)
+• Semua angka bukan nol adalah AP (contoh: 24,5 memiliki 3 AP).
+• Angka nol di antara angka bukan nol adalah AP (contoh: 4007 memiliki 4 AP).
+• Angka nol di sebelah kiri angka bukan nol pertama BUKAN AP (contoh: 0,0052 memiliki 2 AP).
+• Angka nol di sebelah kanan tanda desimal adalah AP (contoh: 2,50 memiliki 3 AP).
+• Perkalian & Pembagian AP: hasilnya dibulatkan mengikuti jumlah AP paling sedikit dari bilangan yang dioperasikan.`
+        },
+        {
+          id: "fis_2",
+          kode: "Bab 2 • Energi Terbarukan",
+          judul: "Usaha, Energi Mekanik & Energi Terbarukan",
+          ringkas: "Hukum kekekalan energi mekanik, transformasi energi, dan sumber energi ramah lingkungan.",
+          isi: `1. Konsep Usaha dan Energi
+• Usaha (W) terjadi jika gaya menyebabkan perpindahan: W = F · s · cos θ.
+• Energi Kinetik (Ek): energi karena gerak benda → Ek = ½ · m · v².
+• Energi Potensial Gravitasi (Ep): energi karena ketinggian → Ep = m · g · h.
+• Hukum Kekekalan Energi Mekanik: Jika tidak ada gaya gesek luar, jumlah energi mekanik selalu tetap:
+  Em₁ = Em₂  →  Ep₁ + Ek₁ = Ep₂ + Ek₂
+
+2. Energi Terbarukan vs Tak Terbarukan
+• Energi Tak Terbarukan berasal dari fosil (batu bara, minyak bumi, gas alam) yang cadangannya terbatas dan menghasilkan emisi karbon (CO₂) pemicu efek rumah kaca.
+• Energi Terbarukan berasal dari proses alam yang berkelanjutan:
+  - Energi Surya (Panel Fotovoltaik): mengubah cahaya matahari menjadi listrik.
+  - Energi Bayu (Turbin Angin): mengubah energi kinetik angin menjadi listrik.
+  - Energi Hidro (PLTA): memanfaatkan energi potensial air bendungan.
+  - Energi Panas Bumi (Geothermal): memanfaatkan uap panas dari perut bumi.
+  - Bioenergi (Biodiesel, Bioetanol, Biogas): berasal dari biomassa organik.`
+        },
+        {
+          id: "fis_3",
+          kode: "Bab 3 • Pemanasan Global",
+          judul: "Efek Rumah Kaca, Pemanasan Global & Mitigasi",
+          ringkas: "Mekanisme gas rumah kaca, dampak perubahan iklim, serta solusi mitigasi dan adaptasi.",
+          isi: `1. Mekanisme Efek Rumah Kaca
+Radiasi matahari gelombang pendek menembus atmosfer dan menghangatkan permukaan Bumi. Bumi kemudian memancarkan kembali energi panas berupa radiasi inframerah gelombang panjang. Gas-gas rumah kaca (CO₂, CH₄, N₂O, uap air, CFC) memerangkap sebagian radiasi inframerah tersebut sehingga suhu Bumi tetap hangat dan layak huni.
+
+2. Penyebab Pemanasan Global (Global Warming)
+Peningkatan konsentrasi gas rumah kaca akibat aktivitas manusia menyebabkan panas terperangkap secara berlebihan:
+• Pembakaran bahan bakar fosil pada transportasi dan pembangkit listrik (menyumbang CO₂).
+• Deforestasi (penggundulan hutan) yang mengurangi penyerapan CO₂ oleh tumbuhan.
+• Peternakan intensif dan limbah organik yang menghasilkan gas metana (CH₄) dengan daya tangkap panas ~25 kali lebih kuat dari CO₂.
+
+3. Dampak & Upaya Penanggulangan
+• Dampak: mencairnya es di kutub, kenaikan permukaan air laut, cuaca ekstrem, dan pemutihan terumbu karang.
+• Mitigasi: transisi ke energi terbarukan, reboisasi, efisiensi energi, dan kesepakatan internasional (Protokol Kyoto & Perjanjian Paris).`
+        }
+      ],
+      "Kimia": [
+        {
+          id: "kim_1",
+          kode: "Bab 1 • Kimia Hijau",
+          judul: "Prinsip Kimia Hijau (Green Chemistry)",
+          ringkas: "12 prinsip kimia hijau untuk mencegah limbah dan menjaga kelestarian lingkungan.",
+          isi: `1. Pengertian Kimia Hijau
+Kimia Hijau (Green Chemistry) adalah pendekatan perancangan produk dan proses kimia yang bertujuan mengurangi atau menghilangkan penggunaan serta pembentukan zat berbahaya bagi manusia dan lingkungan.
+
+2. Prinsip-Prinsip Utama Kimia Hijau (Paul Anastas & John Warner)
+• Mencegah limbah (Prevention): Lebih baik mencegah terbentuknya limbah daripada mengolah limbah setelah terbentuk.
+• Ekonomi Atom (Atom Economy): Merancang metode sintesis agar sebanyak mungkin atom dari reaktan masuk ke dalam produk akhir.
+• Sintesis Kimia yang Tidak Berbahaya: Menggunakan bahan baku dan pelarut yang aman serta tidak beracun.
+• Penggunaan Katalis: Katalis mempercepat reaksi kimia dengan menurunkan energi aktivasi (Ea) dan dapat digunakan berulang kali sehingga lebih hemat energi.
+• Produk Mudah Terurai (Design for Degradation): Produk kimia harus dirancang agar dapat terurai secara alami di lingkungan setelah digunakan.
+
+3. Penerapan dalam Kehidupan Sehari-hari
+• Mengganti plastik sekali pakai dengan bioplastik berbahan pati singkong yang biodegradable.
+• Menggunakan biodiesel (B35) dari minyak nabati untuk mengurangi emisi sulfur dan karbon.`
+        },
+        {
+          id: "kim_2",
+          kode: "Bab 2 • Struktur Atom",
+          judul: "Perkembangan Model Atom & Konfigurasi Elektron",
+          ringkas: "Partikel subatomik, nomor atom, nomor massa, isotop, serta konfigurasi elektron.",
+          isi: `1. Partikel Penyusun Atom
+• Proton (p⁺): bermuatan +1, berada di inti atom.
+• Neutron (n⁰): tidak bermuatan (netral), berada di inti atom.
+• Elektron (e⁻): bermuatan -1, bergerak mengelilingi inti pada kulit atom.
+
+2. Notasi Unsur: ᴬ_Z X
+• Z = Nomor Atom = jumlah proton. Pada atom netral, jumlah elektron = jumlah proton.
+• A = Nomor Massa = jumlah proton + jumlah neutron (sehingga neutron = A - Z).
+• Isotop: atom-atom dengan nomor atom (Z) sama, tetapi nomor massa (A) berbeda (contoh: ¹²C dan ¹⁴C).
+• Isobar: nomor massa (A) sama, nomor atom berbeda.
+• Isoton: jumlah neutron (A - Z) sama.
+
+3. Konfigurasi Elektron Kulit (Model Niels Bohr)
+Jumlah maksimum elektron tiap kulit dirumuskan dengan 2n²:
+• Kulit K (n=1): maks 2 elektron
+• Kulit L (n=2): maks 8 elektron
+• Kulit M (n=3): maks 18 elektron
+• Kulit N (n=4): maks 32 elektron
+Catatan: Elektron valensi (kulit terluar) tidak boleh lebih dari 8. Contoh: ₁₇Cl = 2, 8, 7 (elektron valensi = 7, terletak pada Golongan VIIA, Periode 3).`
+        },
+        {
+          id: "kim_3",
+          kode: "Bab 3 • Hukum Dasar Kimia",
+          judul: "Hukum Dasar Kimia & Stoikiometri Sederhana",
+          ringkas: "Hukum Lavoisier, Proust, Dalton, Gay-Lussac, dan Hipotesis Avogadro.",
+          isi: `1. Hukum Kekekalan Massa (Antoine Lavoisier)
+"Dalam sistem tertutup, massa zat sebelum dan sesudah reaksi adalah sama."
+Contoh: 12 gram karbon bereaksi tepat dengan 32 gram oksigen menghasilkan 44 gram gas karbon dioksida.
+
+2. Hukum Perbandingan Tetap (Joseph Proust)
+"Perbandingan massa unsur-unsur dalam suatu senyawa adalah selalu tetap."
+Contoh: Dalam senyawa air (H₂O), perbandingan massa H : O selalu 1 : 8. Jika 2 gram H direaksikan dengan 20 gram O, maka hanya 16 gram O yang bereaksi menghasilkan 18 gram H₂O, dan tersisa 4 gram O.
+
+3. Hukum Perbandingan Berganda (John Dalton)
+Jika dua unsur dapat membentuk lebih dari satu senyawa, dan massa salah satu unsur dibuat tetap, maka perbandingan massa unsur lainnya merupakan bilangan bulat dan sederhana.
+
+4. Hukum Perbandingan Volume (Gay-Lussac) & Hipotesis Avogadro
+Pada suhu dan tekanan yang sama (P, T tetap), perbandingan volume gas-gas yang bereaksi dan hasil reaksi berbanding sebagai bilangan bulat sederhana yang sama dengan perbandingan koefisien reaksinya.`
+        }
+      ],
+      "Biologi": [
+        {
+          id: "bio_1",
+          kode: "Bab 1 • Keanekaragaman Hayati",
+          judul: "Tingkat Keanekaragaman Hayati & Konservasi",
+          ringkas: "Keanekaragaman tingkat gen, jenis, ekosistem, persebaran flora fauna Indonesia, dan pelestarian.",
+          isi: `1. Tiga Tingkat Keanekaragaman Hayati
+• Tingkat Gen: variasi susunan gen dalam satu spesies yang sama. Contoh: mangga gadung, mangga manalagi, mangga arumanis; atau variasi warna bunga mawar.
+• Tingkat Jenis (Spesies): variasi antarspesies berbeda dalam satu famili/genus. Contoh: harimau, singa, kucing, dan macan tutul (famili Felidae).
+• Tingkat Ekosistem: interaksi komponen biotik dan abiotik yang berbeda. Contoh: ekosistem hutan hujan tropis, sabana, mangrove, dan terumbu karang.
+
+2. Persebaran Fauna Indonesia (Garis Wallace & Weber)
+• Tipe Asiatis (Barat): gajah, badak bercula satu, orangutan, harimau sumatra.
+• Tipe Peralihan (Tengah/Wallacea): komodo, anoa, babirusa, burung maleo.
+• Tipe Australis (Timur): cenderawasih, kasuari, kanguru pohon, walabi.
+
+3. Metode Konservasi
+• Konservasi In-situ: pelestarian di habitat aslinya (contoh: Taman Nasional Ujung Kulon, TN Komodo).
+• Konservasi Ex-situ: pelestarian di luar habitat aslinya (contoh: Kebun Raya Bogor, kebun binatang, bank plasma nutfah).`
+        },
+        {
+          id: "bio_2",
+          kode: "Bab 2 • Virus",
+          judul: "Struktur Virus, Replikasi Litik-Lisogenik & Peranannya",
+          ringkas: "Ciri khas virus sebagai parasit obligat intraseluler, siklus reproduksi, serta pencegahan penyakit.",
+          isi: `1. Ciri-Ciri Umum Virus
+• Berukuran sangat kecil (20–300 nm) dan bersifat aseluler (bukan sel, tidak punya sitoplasma maupun organel).
+• Tubuh hanya tersusun atas asam nukleat (DNA atau RNA saja, tidak keduanya) yang diselubungi selubung protein (kapsid).
+• Bersifat parasit obligat intraseluler: hanya dapat bereproduksi di dalam sel inang yang hidup, dan dapat dikristalkan di luar sel inang.
+
+2. Siklus Reproduksi Virus (Bakteriofag)
+• Siklus Litik (menghancurkan sel inang):
+  1) Adsorpsi (penempelan) → 2) Penetrasi (injeksi materi genetik) → 3) Sintesis/Replikasi → 4) Perakitan → 5) Lisis (sel inang pecah).
+• Siklus Lisogenik (tidak langsung menghancurkan inang):
+  Materi genetik virus menyisip ke dalam kromosom inang membentuk profag dan ikut membelah saat sel inang membelah.
+
+3. Peranan Virus
+• Merugikan: Influenza, COVID-19 (SARS-CoV-2), Demam Berdarah (Dengue), HIV/AIDS, Mozaik pada tembakau (TMV).
+• Menguntungkan: pembuatan vaksin (melemahkan virus), terapi gen, dan pemberantasan hama serangga (Baculovirus).`
+        },
+        {
+          id: "bio_3",
+          kode: "Bab 3 • Ekosistem",
+          judul: "Komponen Ekosistem, Aliran Energi & Daur Biogeokimia",
+          ringkas: "Rantai makanan, piramida ekologi, interaksi antarorganisme, dan siklus materi di alam.",
+          isi: `1. Komponen Ekosistem
+• Biotik: Produsen (autotrof/tumbuhan), Konsumen (heterotrof), Detritivor (pemakan serpihan organik seperti cacing tanah), dan Dekomposer (pengurai seperti bakteri dan jamur).
+• Abiotik: cahaya matahari, suhu, air, pH tanah, kelembapan, dan salinitas.
+
+2. Aliran Energi & Piramida Ekologi
+• Aliran energi bersifat satu arah (Matahari → Produsen → Konsumen I → Konsumen II → dst.).
+• Hukum 10% Lindeman: hanya sekitar 10% energi yang berpindah dari satu tingkat trofik ke tingkat trofik berikutnya; sisanya dilepaskan sebagai panas respirasi.
+
+3. Interaksi Antarspesies
+• Mutualisme (+/+): saling menguntungkan (contoh: lebah dan bunga, Rhizobium pada akar kacang).
+• Komensalisme (+/0): satu untung, satu tidak terpengaruh (contoh: anggrek menempel pada pohon besar).
+• Parasitisme (+/-): satu untung, satu dirugikan (contoh: benalu pada pohon mangga, cacing pita).
+• Kompetisi (-/-): persaingan memperebutkan sumber daya yang terbatas.`
+        }
+      ],
+      "Ekonomi": [
+        {
+          id: "eko_1",
+          kode: "Bab 1 • Konsep Dasar Ilmu Ekonomi",
+          judul: "Kelangkaan, Biaya Peluang & Skala Prioritas",
+          ringkas: "Inti masalah ekonomi, opportunity cost, prinsip ekonomi, dan pembagian ilmu ekonomi.",
+          isi: `1. Masalah Pokok Ekonomi: Kelangkaan (Scarcity)
+Kelangkaan terjadi karena kebutuhan manusia bersifat tidak terbatas, sedangkan alat pemuas kebutuhan (sumber daya alam, modal, tenaga kerja) jumlahnya terbatas.
+
+2. Biaya Peluang (Opportunity Cost)
+Biaya peluang adalah nilai dari pilihan terbaik yang dikorbankan ketika seseorang memilih suatu alternatif tindakan.
+Contoh: Lulusan SMA ditawari bekerja di kafe dengan gaji Rp2.500.000/bulan atau di toko buku dengan gaji Rp3.000.000/bulan, namun ia memilih kuliah. Maka biaya peluangnya adalah Rp3.000.000 (pilihan terbaik yang dikorbankan, bukan jumlah keduanya).
+
+3. Skala Prioritas Kebutuhan
+Menyusun daftar kebutuhan berdasarkan tingkat urgensi:
+• Kuadran I: Penting & Mendesak (harus segera dipenuhi, misal: obat saat sakit, biaya ujian).
+• Kuadran II: Penting & Tidak Mendesak (direncanakan, misal: menabung, belajar).
+• Kuadran III: Tidak Penting & Mendesak.
+• Kuadran IV: Tidak Penting & Tidak Mendesak (dapat ditunda/dihindari).`
+        },
+        {
+          id: "eko_2",
+          kode: "Bab 2 • Pasar & Keseimbangan",
+          judul: "Permintaan, Penawaran & Harga Keseimbangan",
+          ringkas: "Hukum permintaan & penawaran, pergeseran kurva, serta titik ekuilibrium pasar.",
+          isi: `1. Hukum Permintaan (Demand)
+"Apabila harga suatu barang naik, maka jumlah barang yang diminta akan turun; sebaliknya jika harga turun, jumlah yang diminta naik (ceteris paribus)." Kurva permintaan berlereng negatif (kiri atas ke kanan bawah).
+
+2. Hukum Penawaran (Supply)
+"Apabila harga suatu barang naik, maka jumlah barang yang ditawarkan penjual akan naik; sebaliknya jika harga turun, jumlah yang ditawarkan turun (ceteris paribus)." Kurva penawaran berlereng positif (kiri bawah ke kanan atas).
+
+3. Harga Keseimbangan (Equilibrium)
+Terjadi saat jumlah yang diminta sama dengan jumlah yang ditawarkan:
+Qd = Qs  atau  Pd = Ps
+• Pergerakan di sepanjang kurva disebabkan oleh perubahan harga barang itu sendiri.
+• Pergeseran kurva (shifting) disebabkan faktor selain harga: pendapatan konsumen, selera, harga barang substitusi/komplementer, biaya produksi, dan teknologi.`
+        },
+        {
+          id: "eko_3",
+          kode: "Bab 3 • Lembaga Keuangan",
+          judul: "Bank Sentral, Sistem Pembayaran & OJK",
+          ringkas: "Tugas Bank Indonesia, alat pembayaran tunai & nontunai (QRIS), serta peran OJK.",
+          isi: `1. Bank Sentral (Bank Indonesia)
+Tujuan tunggal Bank Indonesia adalah mencapai dan memelihara kestabilan nilai rupiah (terhadap barang/jasa yang tercermin pada inflasi, serta terhadap mata uang asing/kurs).
+Tiga pilar tugas BI:
+• Menetapkan dan melaksanakan kebijakan moneter (suku bunga BI-Rate, Giro Wajib Minimum, operasi pasar terbuka).
+• Mengatur dan menjaga kelancaran sistem pembayaran (BI-RTGS, SKNBI, QRIS).
+• Menjaga stabilitas sistem keuangan (kebijakan makroprudensial).
+
+2. Otoritas Jasa Keuangan (OJK)
+OJK adalah lembaga independen yang mengatur dan mengawasi seluruh kegiatan jasa keuangan di sektor perbankan, pasar modal, serta Industri Keuangan Non-Bank (IKNB: asuransi, dana pensiun, lembaga pembiayaan/leasing, dan fintech legal).
+
+3. Alat Pembayaran Nontunai
+• Berbasis Warkat: Cek, Bilyet Giro (BG), Nota Debet.
+• Berbasis Kartu & Elektronik: Kartu ATM/Debet, Kartu Kredit, Uang Elektronik (e-money), dan QRIS.`
+        }
+      ],
+      "Sejarah": [
+        {
+          id: "sej_1",
+          kode: "Bab 1 • Konsep Dasar Sejarah",
+          judul: "Berpikir Diakronik, Sinkronik & Sumber Sejarah",
+          ringkas: "Unsur manusia, ruang, waktu, kronologi, periodisasi, dan tahap penelitian sejarah.",
+          isi: `1. Tiga Unsur Utama Sejarah
+• Manusia: pelaku dan subjek utama peristiwa sejarah.
+• Ruang (Spasial): tempat terjadinya peristiwa sejarah.
+• Waktu (Temporal): kapan peristiwa berlangsung, meliputi perkembangan, kesinambungan, pengulangan, dan perubahan.
+
+2. Cara Berpikir Sejarah
+• Diakronik (Kronologis): memanjang dalam waktu tetapi menyempit dalam ruang. Menekankan urutan waktu dan proses sebab-akibat dari awal hingga akhir (contoh: kronologi Perang Diponegoro 1825–1830).
+• Sinkronik: melebar dalam ruang tetapi menyempit dalam waktu. Menganalisis struktur sosial, ekonomi, atau politik pada satu titik waktu tertentu secara mendalam (contoh: kondisi ekonomi masyarakat Jakarta tahun 1998).
+
+3. Tahapan Penelitian Sejarah
+1) Heuristik: mencari dan mengumpulkan sumber sejarah (sumber primer, sekunder, tersier).
+2) Verifikasi (Kritik Sumber): menguji keaslian fisik (kritik ekstern) dan kredibilitas isi sumber (kritik intern).
+3) Interpretasi: menafsirkan dan merangkai fakta-fakta sejarah secara objektif.
+4) Historiografi: penulisan kisah sejarah yang sistematis.`
+        },
+        {
+          id: "sej_2",
+          kode: "Bab 2 • Jalur Rempah & Kerajaan",
+          judul: "Jalur Rempah, Kerajaan Hindu-Buddha & Islam Nusantara",
+          ringkas: "Perdagangan maritim Nusantara, Sriwijaya, Majapahit, hingga kesultanan Islam.",
+          isi: `1. Jalur Rempah Nusantara
+Kepulauan Nusantara sejak berabad-abad lalu menjadi pusat perdagangan dunia karena komoditas rempah bernilai tinggi seperti cengkih dan pala dari Maluku, serta lada dari Sumatra dan Jawa. Jalur rempah menghubungkan pelabuhan Nusantara dengan India, Tiongkok, Timur Tengah, hingga Eropa.
+
+2. Kerajaan Maritim dan Agraris Hindu-Buddha
+• Kutai (Abad ke-4 M): kerajaan Hindu tertua di Indonesia (Kalimantan Timur) dengan bukti prasasti Yupa peninggalan Raja Mulawarman.
+• Sriwijaya (Abad ke-7–13 M): kerajaan maritim bercorak Buddha di Sumatra yang menguasai Selat Malaka dan menjadi pusat pembelajaran agama Buddha.
+• Majapahit (1293–awal abad ke-16): mencapai puncak kejayaan pada masa Raja Hayam Wuruk dan Mahapatih Gajah Mada (Sumpah Palapa).
+
+3. Perkembangan Kesultanan Islam
+Islam menyebar secara damai melalui perdagangan, perkawinan, pendidikan pesantren, dan akulturasi seni budaya (wayang, hikayat, arsitektur masjid beratap tumpang). Contoh kesultanan penting: Samudera Pasai, Aceh Darussalam, Demak, Banten, Mataram Islam, Gowa-Tallo, dan Ternate-Tidore.`
+        }
+      ],
+      "Sosiologi": [
+        {
+          id: "sos_1",
+          kode: "Bab 1 • Pengantar Sosiologi",
+          judul: "Sosiologi sebagai Ilmu Masyarakat & Paradigma",
+          ringkas: "Ciri-ciri sosiologi, tokoh perintis (Auguste Comte, Durkheim, Weber), dan fungsi sosiologi.",
+          isi: `1. Pengertian dan Ciri-Ciri Sosiologi
+Sosiologi berasal dari kata socius (kawan/masyarakat) dan logos (ilmu). Sosiologi mempelajari hubungan timbal balik antarindividu, antarkelompok, serta struktur sosial masyarakat.
+Empat ciri utama sosiologi sebagai ilmu:
+• Empiris: didasarkan pada observasi lapangan dan akal sehat, bukan spekulasi.
+• Teoritis: menyusun abstraksi dari hasil pengamatan menjadi teori sebab-akibat.
+• Kumulatif: teori sosiologi dibentuk atas dasar teori yang sudah ada, diperbaiki, dan diperluas.
+• Non-etis: tidak mempersoalkan baik atau buruknya suatu fakta sosial, melainkan menjelaskan fakta tersebut secara analitis.
+
+2. Tokoh Utama Sosiologi
+• Auguste Comte: Bapak Sosiologi, mencetuskan hukum tiga tahap perkembangan pemikiran manusia (teologis, metafisik, positivistik).
+• Émile Durkheim: meneliti fakta sosial dan solidaritas sosial (mekanik & organik).
+• Max Weber: menekankan tindakan sosial (social action) yang bermakna subjektif.
+• Karl Marx: menganalisis konflik kelas sosial dan struktur ekonomi.`
+        },
+        {
+          id: "sos_2",
+          kode: "Bab 2 • Interaksi Sosial",
+          judul: "Interaksi Sosial, Sosialisasi & Lembaga Sosial",
+          ringkas: "Syarat interaksi sosial, bentuk asosiatif & disosiatif, agen sosialisasi, dan norma.",
+          isi: `1. Syarat Terjadinya Interaksi Sosial
+• Kontak Sosial: hubungan antar-pihak (kontak primer/langsung dan kontak sekunder melalui perantara/media).
+• Komunikasi: proses penyampaian dan penafsiran pesan sehingga muncul reaksi.
+
+2. Bentuk-Bentuk Interaksi Sosial
+• Proses Asosiatif (mendekatkan/persatuan):
+  - Kerja sama (gotong royong, koalisi, joint venture).
+  - Akomodasi (upaya meredakan konflik: mediasi, arbitrase, kompromi, ajudikasi).
+  - Asimilasi (peleburan dua budaya menghasilkan budaya baru).
+  - Akulturasi (perpaduan budaya tanpa menghilangkan ciri asli budaya lama).
+• Proses Disosiatif (menjauhkan/perpecahan): Persaingan (kompetisi), Kontravensi (sikap menentang tersembunyi), dan Pertentangan (konflik).
+
+3. Agen Sosialisasi
+Keluarga (agen primer), kelompok teman sebaya (peer group), sekolah, lingkungan kerja, dan media massa.`
+        }
+      ],
+      "Geografi": [
+        {
+          id: "geo_1",
+          kode: "Bab 1 • Konsep & Pendekatan Geografi",
+          judul: "10 Konsep Esensial, Prinsip & Pendekatan Geografi",
+          ringkas: "Konsep lokasi hingga keterkaitan keruangan, prinsip geografi, dan tiga pendekatan analisis.",
+          isi: `1. Tiga Pendekatan Geografi
+• Pendekatan Keruangan (Spasial): menganalisis fenomena berdasarkan lokasi, distribusi, dan pola ruangnya di permukaan Bumi (contoh: pemetaan wilayah rawan banjir).
+• Pendekatan Kelingkungan (Ekologi): menganalisis hubungan timbal balik antara aktivitas manusia dan lingkungan alamnya (contoh: banjir akibat alih fungsi hutan menjadi permukiman).
+• Pendekatan Kompleks Wilayah (Regional): gabungan keruangan dan kelingkungan yang membandingkan interaksi antarwilayah (contoh: perencanaan tata ruang Jabodetabek).
+
+2. Empat Prinsip Geografi
+• Prinsip Persebaran (Distribusi): fenomena geosfer tersebar tidak merata di permukaan Bumi.
+• Prinsip Interelasi: hubungan saling terkait antara fenomena fisik dan sosial dalam satu ruang.
+• Prinsip Deskripsi: penjelasan gejala geografi menggunakan peta, grafik, tabel, dan teks.
+• Prinsip Korologi: memadukan persebaran, interelasi, dan deskripsi dalam suatu wilayah.
+
+3. Konsep Lokasi & Keterjangkauan
+• Lokasi Absolut: letak tetap berdasarkan koordinat lintang dan bujur (Indonesia: 6°LU–11°LS dan 95°BT–141°BT).
+• Lokasi Relatif: letak berubah-ubah sesuai kondisi wilayah sekitarnya (Indonesia di antara dua benua dan dua samudra).`
+        },
+        {
+          id: "geo_2",
+          kode: "Bab 2 • Peta, Penginderaan Jauh & SIG",
+          judul: "Kartografi, Penginderaan Jauh & Sistem Informasi Geografis",
+          ringkas: "Skala peta, komponen penginderaan jauh, serta tahapan kerja SIG.",
+          isi: `1. Peta dan Skala Peta
+Peta adalah gambaran konvensional permukaan Bumi pada bidang datar yang diperkecil menggunakan skala.
+Rumus Skala:
+Skala = Jarak pada Peta (JP) / Jarak Sebenarnya (JS)
+• Peta Kadaster: skala 1 : 100 hingga 1 : 5.000 (peta sertifikat tanah).
+• Peta Skala Besar: 1 : 5.001 hingga 1 : 250.000.
+• Peta Skala Sedang: 1 : 250.001 hingga 1 : 500.000.
+• Peta Skala Kecil: 1 : 500.001 hingga 1 : 1.000.000.
+
+2. Penginderaan Jauh (Inderaja)
+Ilmu memperoleh informasi objek di permukaan Bumi tanpa kontak langsung menggunakan sensor pada satelit atau pesawat udara. Komponen utamanya: sumber tenaga (matahari/aktif), atmosfer, objek, sensor, dan pengguna data.
+
+3. Sistem Informasi Geografis (SIG)
+Sistem berbasis komputer untuk mengelola data keruangan (spasial) dan data atribut melalui tahapan: Input data → Manajemen/Manipulasi data → Analisis spasial (overlay, buffering) → Output (peta digital).`
+        }
+      ],
+      "Informatika": [
+        {
+          id: "inf_1",
+          kode: "Bab 1 • Berpikir Komputasional",
+          judul: "Dekomposisi, Pengenalan Pola, Abstraksi & Algoritma",
+          ringkas: "Empat fondasi computational thinking, struktur data dasar, serta algoritma pencarian dan pengurutan.",
+          isi: `1. Empat Fondasi Berpikir Komputasional (Computational Thinking)
+• Dekomposisi: memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola dan diselesaikan.
+• Pengenalan Pola (Pattern Recognition): menemukan kesamaan atau pola berulang di antara bagian-bagian masalah untuk memprediksi solusi.
+• Abstraksi: menyaring detail yang tidak relevan dan hanya berfokus pada informasi penting yang inti.
+• Algoritma: menyusun langkah-langkah instruksi yang logis, berurutan, dan terbatas untuk menyelesaikan masalah.
+
+2. Struktur Data Dasar
+• Stack (Tumpukan): menerapkan prinsip LIFO (Last In, First Out) — data yang terakhir masuk akan pertama keluar (contoh: tombol Undo).
+• Queue (Antrean): menerapkan prinsip FIFO (First In, First Out) — data yang pertama masuk akan pertama keluar (contoh: antrean cetak dokumen).
+
+3. Algoritma Pencarian & Pengurutan
+• Linear Search: memeriksa elemen satu per satu dari awal hingga akhir.
+• Binary Search: mencari data dengan membagi dua ruang pencarian secara berulang (syarat: data harus sudah terurut).`
+        },
+        {
+          id: "inf_2",
+          kode: "Bab 2 • Sistem Komputer & Jaringan",
+          judul: "Arsitektur Komputer, Jaringan Internet & Keamanan Siber",
+          ringkas: "Hardware-software-brainware, topologi jaringan, alamat IP, dan etika keamanan digital.",
+          isi: `1. Komponen Sistem Komputer
+• Hardware (Perangkat Keras): unit masukan (keyboard, mouse), unit pemroses (CPU: ALU, Control Unit, Register), unit penyimpanan (RAM, SSD), dan unit keluaran (monitor, speaker).
+• Software (Perangkat Lunak): sistem operasi (Windows, Linux, Android) dan perangkat lunak aplikasi.
+• Brainware: pengguna atau pengelola sistem komputer.
+
+2. Jaringan Komputer dan Internet
+• LAN (Local Area Network): jaringan skala lokal dalam satu gedung/sekolah.
+• MAN (Metropolitan Area Network): jaringan antargedung dalam satu kota.
+• WAN (Wide Area Network): jaringan lintas negara/benua (Internet).
+• IP Address & DNS: IP Address adalah identitas numerik perangkat di jaringan, sedangkan DNS menerjemahkan nama domain (misal: belajoo.id) menjadi IP Address.
+
+3. Keamanan Digital
+Gunakan kata sandi kuat dan unik, aktifkan Autentikasi Dua Faktor (2FA), waspadai serangan phishing (tautan palsu pencuri data), serta pahami lisensi perangkat lunak dan hak cipta digital.`
+        }
+      ],
+      "Matematika": [
+        {
+          id: "mat_1",
+          kode: "Bab 1 • Eksponen & Logaritma",
+          judul: "Sifat Bilangan Berpangkat (Eksponen) & Logaritma",
+          ringkas: "Hukum eksponen, pertumbuhan/peluruhan eksponensial, dan sifat-sifat dasar logaritma.",
+          isi: `1. Sifat-Sifat Eksponen (a > 0, b > 0)
+• aᵐ · aⁿ = aᵐ⁺ⁿ
+• aᵐ / aⁿ = aᵐ⁻ⁿ
+• (aᵐ)ⁿ = aᵐ·ⁿ
+• (a · b)ⁿ = aⁿ · bⁿ
+• a⁰ = 1 (untuk a ≠ 0)
+• a⁻ⁿ = 1 / aⁿ
+• a^(m/n) = ⁿ√(aᵐ)
+
+2. Penerapan Fungsi Eksponen
+• Pertumbuhan Eksponensial: P(t) = P₀ · (1 + r)ᵗ (misalnya pertumbuhan bakteri atau bunga majemuk).
+• Peluruhan Eksponensial: M(t) = M₀ · (1 - r)ᵗ (misalnya peluruhan zat radioaktif).
+
+3. Konsep Dasar Logaritma
+Logaritma adalah invers (kebalikan) dari perpangkatan:
+ᵃlog b = c  ⟺  aᶜ = b   (syarat basis: a > 0, a ≠ 1, dan numerus: b > 0)
+Sifat-sifat penting:
+• ᵃlog(x · y) = ᵃlog x + ᵃlog y
+• ᵃlog(x / y) = ᵃlog x - ᵃlog y
+• ᵃlog(xⁿ) = n · ᵃlog x
+• ᵃlog a = 1  dan  ᵃlog 1 = 0`
+        },
+        {
+          id: "mat_2",
+          kode: "Bab 2 • Barisan & Deret",
+          judul: "Barisan & Deret Aritmetika serta Geometri",
+          ringkas: "Rumus suku ke-n, jumlah n suku pertama, dan deret geometri tak hingga.",
+          isi: `1. Barisan dan Deret Aritmetika
+Memiliki selisih/beda (b) yang tetap antar dua suku berurutan: b = U₂ - U₁.
+• Suku ke-n: Uₙ = a + (n - 1)b
+• Jumlah n suku pertama:
+  Sₙ = (n / 2) · (a + Uₙ)  atau  Sₙ = (n / 2) · [2a + (n - 1)b]
+
+2. Barisan dan Deret Geometri
+Memiliki perbandingan/rasio (r) yang tetap antar dua suku berurutan: r = U₂ / U₁.
+• Suku ke-n: Uₙ = a · rⁿ⁻¹
+• Jumlah n suku pertama:
+  - Untuk r > 1: Sₙ = a(rⁿ - 1) / (r - 1)
+  - Untuk r < 1: Sₙ = a(1 - rⁿ) / (1 - r)
+
+3. Deret Geometri Tak Hingga (Konvergen)
+Jika rasio memenuhi -1 < r < 1, jumlah tak hingga deret geometri dirumuskan:
+S∞ = a / (1 - r)`
+        },
+        {
+          id: "mat_3",
+          kode: "Bab 3 • Trigonometri & Statistika",
+          judul: "Perbandingan Trigonometri Segitiga Siku-Siku & Statistika",
+          ringkas: "Sin, Cos, Tan pada segitiga siku-siku, sudut istimewa, serta ukuran pemusatan data.",
+          isi: `1. Perbandingan Trigonometri Dasar
+Pada segitiga siku-siku dengan sudut θ:
+• sin θ = Sisi Depan / Sisi Miring (De/Mi)
+• cos θ = Sisi Samping / Sisi Miring (Sa/Mi)
+• tan θ = Sisi Depan / Sisi Samping (De/Sa) = sin θ / cos θ
+
+2. Nilai Sudut Istimewa (0°–90°)
+• 0°: sin = 0, cos = 1, tan = 0
+• 30°: sin = ½, cos = ½√3, tan = ⅓√3
+• 45°: sin = ½√2, cos = ½√2, tan = 1
+• 60°: sin = ½√3, cos = ½, tan = √3
+• 90°: sin = 1, cos = 0, tan = tak terdefinisi
+
+3. Ukuran Pemusatan & Penyebaran Data
+• Mean (Rata-rata): jumlah seluruh nilai dibagi banyaknya data.
+• Median (Q₂): nilai tengah setelah data diurutkan dari terkecil ke terbesar.
+• Modus: nilai yang paling sering muncul.
+• Jangkauan Interkuartil (Hamparan): H = Q₃ - Q₁.`
+        }
+      ],
+      "Pendidikan Pancasila": [
+        {
+          id: "pp_1",
+          kode: "Bab 1 • Pancasila sebagai Dasar Negara",
+          judul: "Perumusan Pancasila, Nilai Instrumental & Praktis",
+          ringkas: "Sidang BPUPKI, Piagam Jakarta, pengesahan PPKI, dan aktualisasi nilai Pancasila.",
+          isi: `1. Sejarah Perumusan Pancasila
+• Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945): membahas dasar negara dengan tokoh pengusul Moh. Yamin, Soepomo, dan Ir. Soekarno (1 Juni 1945 menyampaikan pidato lahirnya istilah Pancasila).
+• Panitia Sembilan (22 Juni 1945): merumuskan Piagam Jakarta (Jakarta Charter).
+• Sidang PPKI (18 Agustus 1945): mengesahkan UUD NRI Tahun 1945 dan menetapkan rumusan final Pancasila yang sah pada Pembukaan UUD 1945 alinea keempat.
+
+2. Tiga Tingkatan Nilai Pancasila
+• Nilai Dasar: hakikat kelima sila yang bersifat universal dan tetap (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).
+• Nilai Instrumental: penjabaran nilai dasar ke dalam peraturan perundang-undangan (UUD 1945, Tap MPR, Undang-Undang).
+• Nilai Praksis: perwujudan nyata nilai Pancasila dalam perilaku sehari-hari (toleransi beragama, musyawarah mufakat, gotong royong).`
+        },
+        {
+          id: "pp_2",
+          kode: "Bab 2 • UUD NRI Tahun 1945 & Bhinneka Tunggal Ika",
+          judul: "Konstitusi, Norma Hukum & Harmoni dalam Keberagaman",
+          ringkas: "Hierarki peraturan perundang-undangan UU No. 12 Tahun 2011 dan semangat kebinekaan.",
+          isi: `1. Kedudukan UUD NRI Tahun 1945
+UUD NRI Tahun 1945 merupakan hukum dasar tertulis (konstitusi) tertinggi di Indonesia. Pembukaan UUD 1945 memuat pokok-pokok kaidah negara yang fundamental (Staatsfundamentalnorm) dan tidak dapat diubah.
+
+2. Hierarki Peraturan Perundang-undangan (UU No. 12 Tahun 2011)
+1) UUD Negara Republik Indonesia Tahun 1945
+2) Ketetapan MPR (Tap MPR)
+3) Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)
+4) Peraturan Pemerintah (PP)
+5) Peraturan Presiden (Perpres)
+6) Peraturan Daerah Provinsi (Perda Provinsi)
+7) Peraturan Daerah Kabupaten/Kota (Perda Kabupaten/Kota)
+
+3. Bhinneka Tunggal Ika
+Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbeda-beda tetapi tetap satu jua", menjadi pedoman dalam menjaga persatuan di tengah keberagaman suku, agama, ras, dan antargolongan (SARA).`
+        }
+      ]
+    };
+
+    const DATA_QUIZ = {
+      "Fisika": [
+        { q: "Besaran berikut yang seluruhnya termasuk kelompok besaran pokok dalam Sistem Internasional (SI) adalah...", opts: ["Panjang, massa, kecepatan, suhu", "Massa, waktu, kuat arus listrik, jumlah zat", "Gaya, waktu, intensitas cahaya, suhu", "Usaha, panjang, massa, waktu"], ans: 1, pembahasan: "Tujuh besaran pokok SI adalah panjang, massa, waktu, suhu, kuat arus listrik, intensitas cahaya, dan jumlah zat." },
+        { q: "Dimensi dari besaran gaya (F = m · a) adalah...", opts: ["[M][L][T]⁻¹", "[M][L][T]⁻²", "[M][L]²[T]⁻²", "[M][L]⁻¹[T]⁻²"], ans: 1, pembahasan: "Massa berdimensi [M] dan percepatan berdimensi [L][T]⁻², sehingga dimensi gaya adalah [M][L][T]⁻²." },
+        { q: "Hasil pengukuran panjang pelat logam adalah 0,04050 meter. Banyaknya angka penting pada hasil pengukuran tersebut adalah...", opts: ["2 angka penting", "3 angka penting", "4 angka penting", "5 angka penting"], ans: 2, pembahasan: "Angka nol di sebelah kiri angka 4 bukan angka penting, sedangkan nol di antara 4 & 5 serta nol di akhir desimal adalah angka penting (4, 0, 5, 0 → 4 AP)." },
+        { q: "Sebuah benda bermassa 2 kg jatuh bebas dari ketinggian 10 m di atas tanah (g = 10 m/s²). Energi kinetik benda saat berada pada ketinggian 4 m dari tanah adalah...", opts: ["80 Joule", "120 Joule", "200 Joule", "280 Joule"], ans: 1, pembahasan: "Berdasarkan Kekekalan Energi Mekanik: Ek₂ = Ep₁ - Ep₂ = m·g·(h₁ - h₂) = 2 × 10 × (10 - 4) = 120 Joule." },
+        { q: "Gas rumah kaca yang memiliki potensi memerangkap panas sekitar 25 kali lebih kuat dibandingkan karbon dioksida dan banyak dihasilkan dari limbah organik serta peternakan adalah...", opts: ["Oksigen (O₂)", "Nitrogen (N₂)", "Metana (CH₄)", "Helium (He)"], ans: 2, pembahasan: "Gas metana (CH₄) memiliki kemampuan menyerap radiasi inframerah jauh lebih besar per molekul dibandingkan CO₂." },
+        { q: "Sumber energi terbarukan yang memanfaatkan uap panas dari dalam perut bumi untuk memutar turbin generator disebut...", opts: ["Biomassa", "Geothermal (Panas Bumi)", "Fotovoltaik", "PLTU Batu Bara"], ans: 1, pembahasan: "Energi geothermal memanfaatkan panas alami dari reservoir uap di bawah permukaan bumi." }
+      ],
+      "Kimia": [
+        { q: "Prinsip Kimia Hijau yang menganjurkan penggunaan katalis dalam reaksi industri bertujuan untuk...", opts: ["Menambah jumlah limbah berbahaya", "Menurunkan energi aktivasi sehingga reaksi lebih cepat dan hemat energi", "Menaikkan suhu pembakaran bahan bakar fosil", "Mengganti produk biodegradable dengan plastik sintetis"], ans: 1, pembahasan: "Katalis menurunkan energi aktivasi reaksi tanpa ikut habis bereaksi, sehingga menghemat energi dan mengurangi limbah." },
+        { q: "Suatu unsur netral memiliki notasi ³⁵₁₇Cl. Jumlah proton, neutron, dan elektron pada atom tersebut berturut-turut adalah...", opts: ["17, 35, 17", "17, 18, 17", "18, 17, 18", "35, 17, 18"], ans: 1, pembahasan: "Nomor atom Z = 17 (proton = 17, elektron = 17). Jumlah neutron = A - Z = 35 - 17 = 18." },
+        { q: "Pasangan atom berikut yang merupakan contoh isotop adalah...", opts: ["¹⁴₆C dan ¹⁴₇N", "¹²₆C dan ¹⁴₆C", "²⁴₁₁Na dan ²⁴₁₂Mg", "³⁹₁₉K dan ⁴⁰₂₀Ca"], ans: 1, pembahasan: "Isotop adalah atom-atom dari unsur yang sama (nomor atom Z sama, yaitu 6), tetapi memiliki nomor massa berbeda (12 dan 14)." },
+        { q: "Konfigurasi elektron kulit untuk atom kalsium (₂₀Ca) menurut model atom Niels Bohr adalah...", opts: ["2, 8, 10", "2, 8, 8, 2", "2, 10, 8", "2, 8, 9, 1"], ans: 1, pembahasan: "Kulit K = 2, L = 8, sisa 10 elektron; karena elektron valensi maks 8, kulit M diisi 8 dan kulit N diisi 2 → 2, 8, 8, 2." },
+        { q: "Dalam senyawa air (H₂O), perbandingan massa hidrogen dan oksigen adalah 1 : 8. Jika 4 gram gas hidrogen direaksikan dengan 40 gram gas oksigen, massa air yang terbentuk adalah...", opts: ["32 gram", "36 gram", "40 gram", "44 gram"], ans: 1, pembahasan: "Menurut Hukum Proust (1:8), 4 gram H tepat bereaksi dengan 32 gram O menghasilkan 36 gram H₂O (sisa 8 gram O)." },
+        { q: "Pernyataan 'Massa zat-zat sebelum dan sesudah reaksi dalam ruang tertutup adalah selalu sama' dikemukakan oleh...", opts: ["John Dalton", "Joseph Proust", "Antoine Lavoisier", "Amedeo Avogadro"], ans: 2, pembahasan: "Antoine Lavoisier merumuskan Hukum Kekekalan Massa melalui percobaan pemanasan raksa dalam wadah tertutup." }
+      ],
+      "Biologi": [
+        { q: "Adanya variasi varietas mangga gadung, mangga manalagi, dan mangga arumanis menunjukkan keanekaragaman hayati tingkat...", opts: ["Gen", "Jenis (Spesies)", "Ekosistem", "Bioma"], ans: 0, pembahasan: "Semua varietas mangga tersebut masih satu spesies (Mangifera indica), sehingga variasinya merupakan tingkat gen." },
+        { q: "Fauna endemik Indonesia seperti komodo, anoa, dan babirusa termasuk dalam zona persebaran fauna tipe...", opts: ["Asiatis", "Peralihan (Wallacea)", "Australis", "Neotropik"], ans: 1, pembahasan: "Komodo, anoa, dan babirusa hidup di wilayah Indonesia bagian tengah yang dibatasi garis Wallace dan Weber." },
+        { q: "Pelestarian badak bercula satu langsung di habitat aslinya di Taman Nasional Ujung Kulon merupakan contoh konservasi...", opts: ["Ex-situ", "In-situ", "Kultur jaringan", "Domestikasi"], ans: 1, pembahasan: "Konservasi in-situ adalah pelestarian makhluk hidup di dalam habitat aslinya." },
+        { q: "Virus disebut sebagai parasit obligat intraseluler karena...", opts: ["Memiliki dinding sel dari peptidoglikan", "Hanya dapat bereproduksi di dalam sel inang yang hidup", "Mampu melakukan fotosintesis mandiri", "Memiliki DNA dan RNA secara bersamaan"], ans: 1, pembahasan: "Virus tidak memiliki organel metabolisme sendiri sehingga hanya bisa bereplikasi jika menginfeksi sel hidup." },
+        { q: "Tahapan pada siklus litik virus di mana materi genetik virus dimasukkan ke dalam sel bakteri inang disebut...", opts: ["Adsorpsi", "Penetrasi (Injeksi)", "Perakitan", "Lisis"], ans: 1, pembahasan: "Setelah menempel (adsorpsi), virus menyuntikkan DNA/RNA ke dalam sel inang pada tahap penetrasi." },
+        { q: "Hubungan antara tanaman anggrek yang menempel pada batang pohon besar tanpa merugikan pohon inangnya merupakan interaksi...", opts: ["Mutualisme", "Komensalisme", "Parasitisme", "Kompetisi"], ans: 1, pembahasan: "Anggrek diuntungkan karena mendapat tempat tumbuh dan cahaya, sedangkan pohon inang tidak dirugikan maupun diuntungkan (+/0)." }
+      ],
+      "Ekonomi": [
+        { q: "Inti masalah ekonomi yang dihadapi oleh seluruh manusia dan negara di dunia adalah...", opts: ["Kelebihan sumber daya alam", "Kelangkaan (scarcity) akibat kebutuhan tak terbatas sementara alat pemuas terbatas", "Terlalu banyaknya tenaga kerja terampil", "Harga barang yang selalu turun"], ans: 1, pembahasan: "Kelangkaan muncul karena ketimpangan antara kebutuhan manusia yang tidak terbatas dan sumber daya yang terbatas." },
+        { q: "Rani lulus SMA dan mendapat dua tawaran kerja: di restoran dengan gaji Rp2.400.000/bulan atau di kantor administrasi dengan gaji Rp3.200.000/bulan. Jika Rani memilih melanjutkan kuliah, biaya peluangnya adalah...", opts: ["Rp800.000", "Rp2.400.000", "Rp3.200.000", "Rp5.600.000"], ans: 2, pembahasan: "Biaya peluang adalah nilai alternatif terbaik yang dikorbankan, yaitu gaji Rp3.200.000/bulan." },
+        { q: "Menurut hukum permintaan, apabila harga suatu barang mengalami kenaikan sementara faktor lain tetap (ceteris paribus), maka...", opts: ["Jumlah barang yang diminta akan meningkat", "Jumlah barang yang diminta akan menurun", "Kurva permintaan bergeser ke kanan", "Jumlah barang yang ditawarkan menurun"], ans: 1, pembahasan: "Harga dan jumlah barang yang diminta berbanding terbalik sesuai hukum permintaan." },
+        { q: "Diketahui fungsi permintaan Qd = 40 - 2P dan fungsi penawaran Qs = -20 + 4P. Harga keseimbangan pasar (P) adalah...", opts: ["Rp8", "Rp10", "Rp12", "Rp15"], ans: 1, pembahasan: "Syarat keseimbangan Qd = Qs → 40 - 2P = -20 + 4P → 60 = 6P → P = 10." },
+        { q: "Lembaga negara yang bertugas menetapkan dan melaksanakan kebijakan moneter serta menjaga kestabilan nilai rupiah adalah...", opts: ["Otoritas Jasa Keuangan (OJK)", "Bank Indonesia (BI)", "Kementerian Keuangan", "Lembaga Penjamin Simpanan (LPS)"], ans: 1, pembahasan: "Bank Indonesia adalah bank sentral yang memegang otoritas kebijakan moneter dan sistem pembayaran." },
+        { q: "Pengawasan terhadap perusahaan asuransi, dana pensiun, pasar modal, dan lembaga pembiayaan di Indonesia dilakukan oleh...", opts: ["Bank Indonesia", "Otoritas Jasa Keuangan (OJK)", "Badan Pemeriksa Keuangan", "Bappenas"], ans: 1, pembahasan: "OJK mengatur dan mengawasi seluruh sektor jasa keuangan perbankan maupun non-bank." }
+      ],
+      "Sejarah": [
+        { q: "Cara berpikir sejarah yang memanjang dalam waktu tetapi menyempit dalam ruang serta menekankan urutan kronologis peristiwa disebut...", opts: ["Sinkronik", "Diakronik", "Anakronik", "Antropologis"], ans: 1, pembahasan: "Berpikir diakronik menelusuri perkembangan peristiwa dari waktu ke waktu secara kronologis." },
+        { q: "Tahap dalam penelitian sejarah yang bertujuan menguji keaslian fisik dan kredibilitas isi sumber sejarah disebut...", opts: ["Heuristik", "Verifikasi (Kritik Sumber)", "Interpretasi", "Historiografi"], ans: 1, pembahasan: "Verifikasi terdiri dari kritik ekstern (keaslian fisik) dan kritik intern (kredibilitas isi sumber)." },
+        { q: "Bukti arkeologis tertua yang menunjukkan berdirinya Kerajaan Kutai sebagai kerajaan Hindu pertama di Indonesia adalah...", opts: ["Prasasti Ciaruteun", "Tujuh buah Prasasti Yupa", "Candi Borobudur", "Prasasti Kedukan Bukit"], ans: 1, pembahasan: "Prasasti Yupa berhuruf Pallawa dan berbahasa Sanskerta memuat silsilah Raja Kudungga, Aswawarman, dan Mulawarman." },
+        { q: "Kerajaan Sriwijaya berkembang menjadi kerajaan maritim besar di Nusantara terutama karena...", opts: ["Menguasai jalur perdagangan strategis di Selat Malaka", "Berada di pedalaman pegunungan yang subur", "Menutup pelabuhan dari pedagang asing", "Hanya mengandalkan sektor pertambangan emas"], ans: 0, pembahasan: "Letak geografis Sriwijaya di tepi Sungai Musi dan Selat Malaka menjadikannya pusat transit perdagangan maritim." },
+        { q: "Saluran penyebaran Islam di Nusantara yang paling efektif memadukan unsur budaya lokal tanpa paksaan adalah...", opts: ["Peperangan terbuka", "Perdagangan, perkawinan, pendidikan pesantren, dan akulturasi seni", "Monopoli pelayaran", "Penghapusan seluruh tradisi lokal"], ans: 1, pembahasan: "Islam menyebar secara damai melalui interaksi perdagangan, pendidikan pesantren, serta seni seperti wayang." }
+      ],
+      "Sosiologi": [
+        { q: "Sosiologi tidak mempersoalkan baik atau buruknya suatu fakta sosial, melainkan menjelaskan fakta tersebut secara analitis. Ciri sosiologi ini disebut...", opts: ["Empiris", "Teoritis", "Kumulatif", "Non-etis"], ans: 3, pembahasan: "Non-etis berarti sosiologi bersifat objektif dan tidak memberikan penilaian moral baik/buruk terhadap fenomena sosial." },
+        { q: "Tokoh yang dijuluki sebagai Bapak Sosiologi dan mencetuskan hukum tiga tahap perkembangan pemikiran manusia adalah...", opts: ["Karl Marx", "Max Weber", "Auguste Comte", "Émile Durkheim"], ans: 2, pembahasan: "Auguste Comte pertama kali memperkenalkan istilah sosiologi dalam karyanya Cours de Philosophie Positive." },
+        { q: "Dua syarat utama terjadinya interaksi sosial di masyarakat adalah...", opts: ["Konflik dan kerja sama", "Kontak sosial dan komunikasi", "Asimilasi dan akulturasi", "Sugesti dan imitasi"], ans: 1, pembahasan: "Menurut Soerjono Soekanto, interaksi sosial tidak mungkin terjadi tanpa adanya kontak sosial dan komunikasi." },
+        { q: "Upaya penyelesaian konflik di mana pihak ketiga yang netral bertindak sebagai penasihat tanpa wewenang mengambil keputusan yang mengikat disebut...", opts: ["Arbitrase", "Mediasi", "Ajudikasi", "Koersi"], ans: 1, pembahasan: "Dalam mediasi, mediator hanya memfasilitasi perundingan dan memberi saran tanpa keputusan mengikat (berbeda dengan arbitrase)." },
+        { q: "Perpaduan dua kebudayaan berbeda yang menghasilkan kebudayaan baru dengan menghilangkan ciri khas kebudayaan aslinya disebut...", opts: ["Akulturasi", "Asimilasi", "Akomodasi", "Kontravensi"], ans: 1, pembahasan: "Asimilasi meleburkan unsur budaya lama menjadi budaya baru (A + B = C), sedangkan akulturasi tetap mempertahankan unsur asli (A + B = AB)." }
+      ],
+      "Geografi": [
+        { q: "Banjir bandang di wilayah hilir yang dianalisis berdasarkan keterkaitannya dengan penebangan hutan oleh manusia di wilayah hulu menggunakan pendekatan...", opts: ["Keruangan (Spasial)", "Kelingkungan (Ekologi)", "Astronomis", "Sejarah"], ans: 1, pembahasan: "Pendekatan kelingkungan mengkaji interaksi timbal balik antara aktivitas manusia dan perubahan lingkungan alam." },
+        { q: "Letak Indonesia yang berada di antara Benua Asia dan Benua Australia serta Samudra Hindia dan Samudra Pasifik merupakan konsep...", opts: ["Lokasi Absolut", "Lokasi Relatif", "Aglomerasi", "Diferensiasi Area"], ans: 1, pembahasan: "Lokasi relatif ditentukan berdasarkan posisi suatu wilayah terhadap objek atau wilayah lain di sekitarnya." },
+        { q: "Jarak kota A dan kota B pada peta adalah 5 cm. Jika jarak sebenarnya kedua kota adalah 25 km, maka skala peta tersebut adalah...", opts: ["1 : 50.000", "1 : 250.000", "1 : 500.000", "1 : 5.000.000"], ans: 2, pembahasan: "25 km = 2.500.000 cm. Skala = 5 / 2.500.000 = 1 : 500.000." },
+        { q: "Prinsip geografi yang menjelaskan bahwa fenomena geosfer seperti barang tambang dan kepadatan penduduk tidak merata di permukaan Bumi adalah prinsip...", opts: ["Interelasi", "Persebaran (Distribusi)", "Deskripsi", "Korologi"], ans: 1, pembahasan: "Prinsip persebaran menyoroti gejala alam dan sosial yang tersebar tidak merata di berbagai wilayah." },
+        { q: "Proses penggabungan beberapa lapisan peta tematik (seperti peta curah hujan, jenis tanah, dan kemiringan lereng) dalam SIG disebut...", opts: ["Buffering", "Overlay (Tumpang Susun)", "Digitasi", "Editing"], ans: 1, pembahasan: "Overlay menggabungkan beberapa layer peta untuk menghasilkan informasi spasial baru, seperti peta rawan longsor." }
+      ],
+      "Informatika": [
+        { q: "Fondasi berpikir komputasional yang dilakukan dengan menyaring detail tidak penting dan hanya berfokus pada informasi inti masalah adalah...", opts: ["Dekomposisi", "Pengenalan Pola", "Abstraksi", "Kompilasi"], ans: 2, pembahasan: "Abstraksi menyederhanakan masalah dengan mengabaikan detail yang tidak relevan." },
+        { q: "Struktur data Stack (tumpukan) bekerja menggunakan prinsip...", opts: ["FIFO (First In, First Out)", "LIFO (Last In, First Out)", "Random Access", "Round Robin"], ans: 1, pembahasan: "Elemen yang terakhir dimasukkan ke dalam Stack akan menjadi elemen pertama yang dikeluarkan (LIFO)." },
+        { q: "Syarat mutlak agar algoritma Binary Search (pencarian biner) dapat bekerja dengan benar pada sekumpulan data adalah...", opts: ["Data harus berjumlah ganjil", "Data harus sudah dalam keadaan terurut", "Data harus berupa huruf kapital", "Data tidak boleh memiliki angka nol"], ans: 1, pembahasan: "Binary Search membagi dua rentang pencarian berdasarkan nilai tengah, sehingga data wajib terurut terlebih dahulu." },
+        { q: "Komponen di dalam CPU yang bertugas melakukan operasi perhitungan matematika dan perbandingan logika adalah...", opts: ["RAM", "ALU (Arithmetic Logic Unit)", "Hard Disk", "Power Supply"], ans: 1, pembahasan: "ALU menangani seluruh operasi aritmetika (tambah, kurang) dan logika (AND, OR, NOT) di dalam prosesor." },
+        { q: "Upaya penipuan digital dengan mengirimkan tautan atau situs web palsu menyerupai layanan resmi untuk mencuri kata sandi pengguna disebut...", opts: ["Firewall", "Phishing", "Enkripsi", "Backup"], ans: 1, pembahasan: "Phishing memancing korban agar memasukkan kredensial sensitif pada halaman palsu." }
+      ],
+      "Matematika": [
+        { q: "Bentuk sederhana dari (2³ · 2⁵) / 2⁴ adalah...", opts: ["2²", "2⁴", "2⁸", "2¹²"], ans: 1, pembahasan: "Menggunakan sifat eksponen: 2^(3 + 5 - 4) = 2⁴ = 16." },
+        { q: "Nilai dari ²log 16 + ³log 27 - ⁵log 25 adalah...", opts: ["3", "5", "7", "9"], ans: 1, pembahasan: "²log 2⁴ + ³log 3³ - ⁵log 5² = 4 + 3 - 2 = 5." },
+        { q: "Suku ke-10 dari barisan aritmetika 3, 7, 11, 15, ... adalah...", opts: ["35", "39", "43", "47"], ans: 1, pembahasan: "a = 3, b = 4. U₁₀ = a + 9b = 3 + 9(4) = 3 + 36 = 39." },
+        { q: "Jumlah tak hingga dari deret geometri 16 + 8 + 4 + 2 + ... adalah...", opts: ["24", "30", "32", "48"], ans: 2, pembahasan: "a = 16, r = 8/16 = ½. S∞ = a / (1 - r) = 16 / (1 - ½) = 32." },
+        { q: "Pada segitiga siku-siku ABC, panjang sisi di depan sudut α adalah 6 cm dan sisi miringnya 10 cm. Nilai dari cos α adalah...", opts: ["0,6", "0,75", "0,8", "1,25"], ans: 2, pembahasan: "Sisi samping = √(10² - 6²) = 8 cm. Maka cos α = samping / miring = 8 / 10 = 0,8." },
+        { q: "Diketahui data nilai ulangan: 6, 7, 8, 8, 9, 10. Nilai median dari data tersebut adalah...", opts: ["7,5", "8", "8,5", "9"], ans: 1, pembahasan: "Data sudah terurut (6 data). Median adalah rata-rata data ke-3 dan ke-4: (8 + 8) / 2 = 8." }
+      ],
+      "Pendidikan Pancasila": [
+        { q: "Istilah 'Pancasila' sebagai dasar negara pertama kali dikemukakan oleh Ir. Soekarno pada sidang BPUPKI tanggal...", opts: ["29 Mei 1945", "31 Mei 1945", "1 Juni 1945", "18 Agustus 1945"], ans: 2, pembahasan: "Pada tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato mengenai lima prinsip dasar negara yang dinamai Pancasila." },
+        { q: "Rumusan final Pancasila yang sah dan mengikat secara konstitusional tercantum di dalam...", opts: ["Piagam Jakarta 22 Juni 1945", "Pembukaan UUD NRI Tahun 1945 alinea keempat", "Dekrit Presiden 5 Juli 1959", "Supersemar 1966"], ans: 1, pembahasan: "PPKI mengesahkan rumusan final Pancasila pada Pembukaan UUD NRI Tahun 1945 alinea keempat pada 18 Agustus 1945." },
+        { q: "Perwujudan nilai-nilai Pancasila dalam sikap nyata sehari-hari seperti musyawarah kelas dan menolong tetangga termasuk tingkatan nilai...", opts: ["Nilai Dasar", "Nilai Instrumental", "Nilai Praksis", "Nilai Historis"], ans: 2, pembahasan: "Nilai praksis merupakan realisasi konkret nilai Pancasila dalam tindakan kehidupan bermasyarakat sehari-hari." },
+        { q: "Berdasarkan UU No. 12 Tahun 2011, peraturan perundang-undangan yang menempati urutan tertinggi dalam hierarki hukum di Indonesia adalah...", opts: ["Undang-Undang (UU)", "Ketetapan MPR", "UUD Negara Republik Indonesia Tahun 1945", "Peraturan Pemerintah"], ans: 2, pembahasan: "UUD NRI Tahun 1945 merupakan hukum dasar tertinggi yang menjadi sumber bagi seluruh peraturan di bawahnya." },
+        { q: "Semboyan Bhinneka Tunggal Ika yang tertulis pada pita lambang negara Garuda Pancasila diambil dari kitab Sutasoma karya...", opts: ["Mpu Prapanca", "Mpu Tantular", "Mpu Gandring", "Mpu Sedah"], ans: 1, pembahasan: "Mpu Tantular menuliskan frasa 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa' dalam Kakawin Sutasoma pada masa Majapahit." }
+      ]
+    };
+
+    const DATA_FLASHCARD = {
+      "Fisika": [
+        { topik: "Besaran & Dimensi", q: "Apa dimensi dari Usaha (W = F · s) dan Energi?", a: "[M][L]²[T]⁻² (berasal dari satuan kg·m²/s² atau Joule)." },
+        { topik: "Alat Ukur Presisi", q: "Berapa tingkat ketelitian Jangka Sorong dan Mikrometer Sekrup?", a: "Jangka Sorong = 0,1 mm (0,01 cm). Mikrometer Sekrup = 0,01 mm (0,001 cm)." },
+        { topik: "Angka Penting", q: "Berapa jumlah angka penting pada bilangan 0,003040?", a: "4 angka penting (3, 0, 4, dan 0 di akhir desimal; tiga angka nol di depan bukan AP)." },
+        { topik: "Energi Mekanik", q: "Tuliskan persamaan Hukum Kekekalan Energi Mekanik!", a: "Em₁ = Em₂  →  m·g·h₁ + ½·m·v₁² = m·g·h₂ + ½·m·v₂²." },
+        { topik: "Pemanasan Global", q: "Mengapa gas rumah kaca menyebabkan peningkatan suhu permukaan Bumi?", a: "Gas rumah kaca (CO₂, CH₄, N₂O) menyerap dan memantulkan kembali radiasi inframerah gelombang panjang yang dipancarkan Bumi." }
+      ],
+      "Kimia": [
+        { topik: "Kimia Hijau", q: "Apa tujuan utama dari 12 Prinsip Kimia Hijau (Green Chemistry)?", a: "Merancang produk dan proses kimia yang meminimalkan limbah serta menghilangkan penggunaan zat berbahaya bagi lingkungan." },
+        { topik: "Notasi Atom", q: "Bagaimana cara menentukan jumlah neutron pada notasi atom ᴬ_Z X?", a: "Jumlah neutron = Nomor Massa (A) dikurangi Nomor Atom (Z)." },
+        { topik: "Isotop, Isobar, Isoton", q: "Apa perbedaan mendasar antara Isotop, Isobar, dan Isoton?", a: "Isotop: Proton (Z) sama. Isobar: Nomor massa (A) sama. Isoton: Jumlah neutron (A - Z) sama." },
+        { topik: "Hukum Lavoisier", q: "Apa bunyi Hukum Kekekalan Massa oleh Antoine Lavoisier?", a: "Dalam sistem tertutup, massa total zat sebelum reaksi sama dengan massa total zat sesudah reaksi." },
+        { topik: "Hukum Proust", q: "Apa bunyi Hukum Perbandingan Tetap oleh Joseph Proust?", a: "Perbandingan massa unsur-unsur penyusun suatu senyawa selalu tetap (contoh: H : O dalam H₂O selalu 1 : 8)." }
+      ],
+      "Biologi": [
+        { topik: "Keanekaragaman Hayati", q: "Sebutkan tiga tingkat keanekaragaman hayati beserta contohnya!", a: "1) Tingkat Gen (varietas padi/mangga), 2) Tingkat Jenis (kucing, harimau, singa), 3) Tingkat Ekosistem (mangrove, sabana)." },
+        { topik: "Persebaran Fauna", q: "Garis apa yang memisahkan fauna tipe Asiatis dengan fauna tipe Peralihan?", a: "Garis Wallace (memisahkan Sumatra-Jawa-Kalimantan dengan Sulawesi-Nusa Tenggara)." },
+        { topik: "Konservasi", q: "Apa perbedaan konservasi In-situ dan Ex-situ?", a: "In-situ: pelestarian di habitat asli (Taman Nasional). Ex-situ: pelestarian di luar habitat asli (Kebun Raya)." },
+        { topik: "Struktur Virus", q: "Mengapa virus tidak digolongkan sebagai sel hidup?", a: "Virus bersifat aseluler, tidak punya sitoplasma/organel, dan hanya memiliki satu jenis asam nukleat (DNA atau RNA)." },
+        { topik: "Siklus Virus", q: "Apa perbedaan hasil akhir siklus Litik dan Lisogenik pada bakteriofag?", a: "Litik menghancurkan (melisiskan) sel inang secara langsung; Lisogenik menyisipkan DNA virus menjadi profag tanpa merusak inang." }
+      ],
+      "Ekonomi": [
+        { topik: "Kelangkaan", q: "Mengapa kelangkaan (scarcity) menjadi inti masalah ilmu ekonomi?", a: "Karena kebutuhan manusia tidak terbatas, sedangkan sumber daya pemuas kebutuhan jumlahnya terbatas." },
+        { topik: "Biaya Peluang", q: "Apa definisi Biaya Peluang (Opportunity Cost)?", a: "Nilai dari pilihan terbaik yang dikorbankan saat seseorang memilih suatu alternatif keputusan." },
+        { topik: "Hukum Permintaan", q: "Bagaimana hubungan harga dan jumlah barang yang diminta dalam hukum permintaan?", a: "Berbanding terbalik: jika harga naik, jumlah permintaan turun; jika harga turun, jumlah permintaan naik (ceteris paribus)." },
+        { topik: "Keseimbangan Pasar", q: "Kapan terjadinya harga keseimbangan (equilibrium) di pasar?", a: "Saat jumlah permintaan sama dengan jumlah penawaran (Qd = Qs atau Pd = Ps)." },
+        { topik: "BI vs OJK", q: "Apa perbedaan fokus tugas Bank Indonesia (BI) dan OJK?", a: "BI menjaga stabilitas nilai rupiah (moneter & sistem pembayaran), sedangkan OJK mengawasi operasional lembaga jasa keuangan." }
+      ],
+      "Sejarah": [
+        { topik: "Unsur Sejarah", q: "Sebutkan tiga unsur utama dalam setiap peristiwa sejarah!", a: "Manusia (pelaku), Ruang (tempat kejadian), dan Waktu (kapan peristiwa berlangsung)." },
+        { topik: "Diakronik vs Sinkronik", q: "Apa perbedaan cara berpikir Diakronik dan Sinkronik?", a: "Diakronik memanjang dalam waktu (kronologis); Sinkronik melebar dalam ruang pada satu waktu tertentu." },
+        { topik: "Penelitian Sejarah", q: "Urutkan 4 langkah metode penelitian sejarah!", a: "1) Heuristik (pengumpulan sumber), 2) Verifikasi (kritik sumber), 3) Interpretasi (penafsiran), 4) Historiografi (penulisan)." },
+        { topik: "Kerajaan Hindu-Buddha", q: "Apa kerajaan Hindu tertua dan kerajaan maritim Buddha terbesar di Nusantara?", a: "Kerajaan Hindu tertua: Kutai (Kalimantan Timur). Kerajaan maritim Buddha terbesar: Sriwijaya (Sumatra)." },
+        { topik: "Jalur Rempah", q: "Komoditas rempah utama apa yang membuat Maluku dijuluki 'Spice Islands'?", a: "Cengkih dan buah pala yang bernilai sangat tinggi dalam perdagangan maritim dunia." }
+      ],
+      "Sosiologi": [
+        { topik: "Ciri Sosiologi", q: "Sebutkan 4 ciri utama sosiologi sebagai ilmu pengetahuan!", a: "Empiris (berbasis observasi), Teoritis (menyusun teori), Kumulatif (mengembangkan teori lama), dan Non-etis (objektif)." },
+        { topik: "Bapak Sosiologi", q: "Siapa pencetus istilah Sosiologi dan hukum tiga tahap pemikiran manusia?", a: "Auguste Comte (tahap teologis, metafisik, dan positivistik)." },
+        { topik: "Interaksi Sosial", q: "Apa dua syarat wajib agar terjadi interaksi sosial?", a: "Kontak sosial (langsung maupun tidak langsung) dan Komunikasi (penyampaian & pemaknaan pesan)." },
+        { topik: "Akomodasi Konflik", q: "Apa perbedaan Mediasi dan Arbitrase dalam penyelesaian konflik?", a: "Mediasi: pihak ketiga hanya penasihat netral. Arbitrase: pihak ketiga (arbiter) memberi keputusan yang mengikat." },
+        { topik: "Asimilasi vs Akulturasi", q: "Apa perbedaan Asimilasi dan Akulturasi budaya?", a: "Asimilasi melebur menjadi budaya baru (ciri lama hilang); Akulturasi memadukan budaya tanpa menghilangkan ciri asli." }
+      ],
+      "Geografi": [
+        { topik: "Pendekatan Geografi", q: "Sebutkan 3 pendekatan utama dalam analisis geografi!", a: "Pendekatan Keruangan (Spasial), Pendekatan Kelingkungan (Ekologi), dan Pendekatan Kompleks Wilayah (Regional)." },
+        { topik: "Prinsip Geografi", q: "Apa prinsip geografi yang memadukan persebaran, interelasi, dan deskripsi dalam suatu wilayah?", a: "Prinsip Korologi (prinsip komprehensif dalam geografi modern)." },
+        { topik: "Skala Peta", q: "Bagaimana rumus menghitung Skala Peta?", a: "Skala = Jarak pada Peta (cm) / Jarak Sebenarnya (cm)." },
+        { topik: "Letak Astronomis", q: "Berapa koordinat letak astronomis wilayah Indonesia?", a: "6° LU – 11° LS dan 95° BT – 141° BT (menyebabkan Indonesia beriklim tropis dan memiliki 3 zona waktu)." },
+        { topik: "Analisis SIG", q: "Apa fungsi teknik Overlay dan Buffering dalam Sistem Informasi Geografis (SIG)?", a: "Overlay menumpuk beberapa lapisan peta tematik; Buffering membuat zona radius jangkauan di sekitar objek peta." }
+      ],
+      "Informatika": [
+        { topik: "Berpikir Komputasional", q: "Sebutkan 4 fondasi Berpikir Komputasional (Computational Thinking)!", a: "Dekomposisi, Pengenalan Pola, Abstraksi, dan Algoritma." },
+        { topik: "Stack vs Queue", q: "Apa perbedaan prinsip kerja struktur data Stack dan Queue?", a: "Stack menggunakan LIFO (Last In, First Out), sedangkan Queue menggunakan FIFO (First In, First Out)." },
+        { topik: "Binary Search", q: "Mengapa Binary Search jauh lebih cepat daripada Linear Search pada data besar?", a: "Karena Binary Search membagi dua ruang pencarian di setiap langkah (syarat: data harus sudah terurut)." },
+        { topik: "Arsitektur CPU", q: "Sebutkan 3 bagian utama di dalam Central Processing Unit (CPU)!", a: "ALU (Arithmetic Logic Unit), Control Unit (CU), dan Register." },
+        { topik: "Keamanan Siber", q: "Apa fungsi Autentikasi Dua Faktor (2FA) pada akun digital?", a: "Memberikan lapisan keamanan tambahan selain password (misalnya kode OTP atau biometrik) untuk mencegah pembobolan akun." }
+      ],
+      "Matematika": [
+        { topik: "Sifat Eksponen", q: "Sederhanakan bentuk (aᵐ)ⁿ dan a⁻ⁿ!", a: "(aᵐ)ⁿ = aᵐ·ⁿ  dan  a⁻ⁿ = 1 / aⁿ (dengan a ≠ 0)." },
+        { topik: "Definisi Logaritma", q: "Ubahlah bentuk pangkat aᶜ = b ke dalam bentuk logaritma!", a: "ᵃlog b = c (dengan basis a > 0, a ≠ 1, dan numerus b > 0)." },
+        { topik: "Deret Aritmetika", q: "Tuliskan rumus suku ke-n (Uₙ) dan jumlah n suku pertama (Sₙ) barisan aritmetika!", a: "Uₙ = a + (n - 1)b  dan  Sₙ = (n/2) · [2a + (n - 1)b]." },
+        { topik: "Deret Geometri", q: "Tuliskan rumus jumlah deret geometri tak hingga konvergen (-1 < r < 1)!", a: "S∞ = a / (1 - r)." },
+        { topik: "Trigonometri Dasar", q: "Apa rumus sin θ, cos θ, dan tan θ pada segitiga siku-siku?", a: "sin θ = Depan/Miring, cos θ = Samping/Miring, tan θ = Depan/Samping." }
+      ],
+      "Pendidikan Pancasila": [
+        { topik: "Sejarah Pancasila", q: "Kapan rumusan final Pancasila disahkan secara konstitusional oleh PPKI?", a: "18 Agustus 1945 (bersamaan dengan pengesahan UUD NRI Tahun 1945)." },
+        { topik: "Tingkatan Nilai", q: "Sebutkan 3 tingkatan nilai dalam Pancasila!", a: "Nilai Dasar (5 sila universal), Nilai Instrumental (peraturan perundang-undangan), dan Nilai Praksis (perilaku sehari-hari)." },
+        { topik: "Hierarki Hukum", q: "Sebutkan 3 urutan teratas hierarki peraturan perundang-undangan menurut UU No. 12 Tahun 2011!", a: "1) UUD NRI Tahun 1945, 2) Ketetapan MPR, 3) Undang-Undang (UU) / Perppu." },
+        { topik: "Pembukaan UUD 1945", q: "Mengapa Pembukaan UUD NRI Tahun 1945 tidak dapat diubah secara hukum?", a: "Karena memuat pokok kaidah negara yang fundamental (Staatsfundamentalnorm), termasuk dasar negara Pancasila dan tujuan nasional." },
+        { topik: "Bhinneka Tunggal Ika", q: "Dari kitab apa dan siapakah pengarang semboyan Bhinneka Tunggal Ika?", a: "Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit." }
+      ]
+    };
+    
     const DATA_PENGETAHUAN_UMUM = [
       { kategori: "Pengetahuan Umum • Astronomi", q: "Planet terbesar di dalam sistem Tata Surya kita adalah...", opts: ["Saturnus", "Jupiter", "Neptunus", "Uranus"], ans: 1, pembahasan: "Jupiter merupakan planet terbesar di Tata Surya dengan diameter sekitar 11 kali diameter Bumi." },
       { kategori: "Pengetahuan Umum • Nusantara", q: "Selat yang memisahkan Pulau Jawa dan Pulau Sumatra adalah...", opts: ["Selat Bali", "Selat Sunda", "Selat Makassar", "Selat Malaka"], ans: 1, pembahasan: "Selat Sunda menghubungkan Laut Jawa dengan Samudra Hindia serta memisahkan Pulau Jawa dan Sumatra." },
