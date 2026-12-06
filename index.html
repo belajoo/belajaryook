@@ -349,15 +349,16 @@
       color: #fff; border: none; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;
     }
 
-/* ================= BAB / TOPIK SELECTION GRID ================= */
- .jenjang-container {
-   position: relative; width: 100%; height: 100%; padding: 20px 34px;
-   display: flex; flex-direction: column; overflow-y: auto;
- }
- .sidebar.collapsed + .main-area .jenjang-container { padding-left: 135px; }
- .jenjang-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    /* ================= BAB / MAPEL SELECTION GRID ================= */
+    .jenjang-container {
+      position: relative; width: 100%; height: 100%; padding: 20px 34px;
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .sidebar.collapsed + .main-area .jenjang-container { padding-left: 135px; }
+    .workspace-layout.no-sidebar .jenjang-container { padding-left: 120px; }
+    .jenjang-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
 
- .jenjang-grid {
+    .jenjang-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       align-items: stretch;
@@ -377,6 +378,7 @@
       cursor: pointer;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
+    .jenjang-card:hover { border-color: var(--bg-purple); transform: translateY(-2px); }
     .jenjang-card.completed { background: #E8F5E9; border-color: #4CAF50; }
     .jenjang-card.targeted { background: #FFF8B8; border: 3px solid var(--bg-purple); transform: scale(1.04); }
     .jenjang-card-top {
@@ -406,8 +408,8 @@
       flex-shrink: 0;
     }
     .status-chip.done { background: var(--green-btn); color: var(--green-text); }
-    .jenjang-topic { color: var(--text-dark); font-size: 14px; font-weight: 700; line-height: 1.4; margin: 0; }
-    .jenjang-dino-anchor { width: 66px; height: 66px; }
+    .jenjang-topic { color: var(--text-dark); font-size: 15px; font-weight: 800; line-height: 1.4; margin: 0; }
+    .jenjang-dino-anchor { width: 66px; height: 66px; flex-shrink: 0; }
     .jenjang-jumping-dino { position: absolute; width: 66px; height: 66px; z-index: 40; pointer-events: none; }
 
     /* ================= MATERI, QUIZ & FLASHCARD ================= */
@@ -469,16 +471,56 @@
     .btn-green-pill.done { background: var(--blue-card); color: var(--navy-card); }
     .materi-patrol-dino { position: absolute; right: 40px; bottom: 12px; width: 82px; height: 82px; pointer-events: none; }
 
-    /* ================= QUIZ & FLASHCARD ================= */
-    .quiz-container { flex: 1; display: flex; flex-direction: column; padding: 16px 36px; overflow: hidden; }
-    .sidebar.collapsed + .main-area .quiz-container { padding-left: 135px; }
-    .quiz-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-start; padding-right: 95px; padding-top: 4px; }
-    .quiz-question-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
-    .quiz-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding-left: 24px; }
+    /* ================= QUIZ & FLASHCARD (TANPA SIDEBAR & TENGAH) ================= */
+    .quiz-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 18px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .workspace-layout.no-sidebar .quiz-container .active-jenjang-bar {
+      padding-left: 88px;
+    }
+    #quiz-active-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      overflow: hidden;
+    }
+    .quiz-body {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 8px 16px;
+    }
+    .quiz-question-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      padding-left: 24px;
+    }
     .quiz-option-pill {
       display: flex; align-items: center; gap: 10px; background: #FFF89A; border: 2px solid transparent;
-      border-radius: 22px; padding: 7px 14px 7px 8px; cursor: pointer;
+      border-radius: 22px; padding: 9px 16px 9px 10px; cursor: pointer; transition: transform 0.1s;
     }
+    .quiz-option-pill:active { transform: scale(0.98); }
     .quiz-option-pill.correct { background: #B9F6CA; border-color: #2E7D32; }
     .quiz-option-pill.wrong { background: #FFCDD2; border-color: #C62828; }
     .quiz-option-pill.dimmed { opacity: 0.6; }
@@ -489,7 +531,7 @@
     .quiz-option-pill.correct .option-letter { background: #4CAF50; color: #fff; }
     .quiz-option-pill.wrong .option-letter { background: #E53935; color: #fff; }
     .quiz-pembahasan-box {
-      margin-top: 12px; margin-left: 24px; background: #E8F5E9; border-left: 4px solid #2E7D32;
+      margin-top: 14px; margin-left: 24px; background: #E8F5E9; border-left: 4px solid #2E7D32;
       border-radius: 12px; padding: 10px 14px; font-size: 13.5px; color: #1B5E20; line-height: 1.45;
     }
     .nav-footer-bar { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; }
@@ -510,7 +552,7 @@
     }
 
     .flashcard-stage { flex: 1; display: flex; align-items: center; justify-content: center; perspective: 1200px; }
-    .flashcard-wrapper { position: relative; width: 74%; height: 84%; cursor: pointer; }
+    .flashcard-wrapper { position: relative; width: 70%; max-width: 760px; height: 82%; cursor: pointer; }
     .flashcard-shadow-back { position: absolute; inset: 0; transform: translate(-10px, -10px); background: var(--navy-card); border-radius: 22px; }
     .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); transform-style: preserve-3d; }
     .flashcard-inner.flipped { transform: rotateY(180deg); }
@@ -695,7 +737,7 @@
 
     <!-- ==================== 3. STUDY WORKSPACE ==================== -->
     <div id="screen-study" class="screen">
-      <div class="workspace-layout">
+      <div id="study-workspace-layout" class="workspace-layout">
         <div id="study-sidebar" class="sidebar">
           <div style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
             <div class="sidebar-top-bar">
@@ -713,11 +755,12 @@
         </div>
 
         <div class="main-area" id="study-main-area">
-          <div class="floating-controls">
-            <button class="float-pill-btn" onclick="toggleSidebar(true)">☰</button>
+          <div class="floating-controls" id="study-floating-controls">
+            <button id="float-sidebar-btn" class="float-pill-btn" onclick="toggleSidebar(true)">☰</button>
             <button class="float-pill-btn" onclick="navigateTo('home')">← Home</button>
           </div>
 
+          <!-- GRID PILIH BAB (MATERI) / PILIH MAPEL (QUIZ & FLASHCARD) -->
           <div id="view-jenjang" class="jenjang-container" style="display: none;">
             <div class="jenjang-header">
               <div>
@@ -733,6 +776,7 @@
             <div id="jenjang-jumping-dino" class="jenjang-jumping-dino"></div>
           </div>
 
+          <!-- BACA MATERI -->
           <div id="view-materi" style="display: none; flex: 1; flex-direction: column; overflow: hidden; position: relative;">
             <div class="materi-scroll" id="materi-scroll-box">
               <div class="active-jenjang-bar">
@@ -781,8 +825,9 @@
             <div id="materi-patrol-dino" class="materi-patrol-dino"></div>
           </div>
 
+          <!-- QUIZ VIEW -->
           <div id="view-quiz" class="quiz-container" style="display: none; position: relative;">
-            <div id="quiz-active-area" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+            <div id="quiz-active-area">
               <div class="active-jenjang-bar">
                 <span id="quiz-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
                 <button class="ganti-kelas-btn" onclick="resetSelectedBab()">← Pilih Mapel</button>
@@ -790,7 +835,7 @@
               <div class="quiz-body">
                 <div class="quiz-question-row">
                   <div id="quiz-q-num" style="color: var(--text-dark); font-size: 22px; font-weight: 800;">1)</div>
-                  <div id="quiz-q-text" style="color: #3E2D47; font-size: 16.5px; font-weight: 600; line-height: 1.45;"></div>
+                  <div id="quiz-q-text" style="color: #3E2D47; font-size: 17px; font-weight: 600; line-height: 1.48;"></div>
                 </div>
                 <div id="quiz-options-grid" class="quiz-options-grid"></div>
                 <div id="quiz-pembahasan-box" class="quiz-pembahasan-box" style="display: none;"></div>
@@ -820,6 +865,7 @@
             </div>
           </div>
 
+          <!-- FLASHCARD VIEW -->
           <div id="view-flashcard" class="quiz-container" style="display: none; position: relative;">
             <div class="active-jenjang-bar">
               <span id="flash-badge-info" class="kelas-chip">Fisika • Kelas X SMA</span>
@@ -1049,7 +1095,7 @@
     </div>
   </div>
 
-  <!-- Mini-Game Quiz Modal (FIXED: Tidak langsung hilang saat dijawab!) -->
+  <!-- Mini-Game Quiz Modal -->
   <div id="mg-quiz-modal" class="mg-modal-overlay" onclick="handleMgQuizDismissTap(event)">
     <div class="mg-modal-box" onclick="handleMgQuizDismissTap(event)">
       <div id="mg-quiz-badge" class="kelas-chip" style="display:inline-block; margin-bottom:10px;">Tantangan Pengetahuan (+150 Poin!)</div>
@@ -1099,17 +1145,17 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI CLOUD FIREBASE (GANTI DENGAN CONFIG PROJECT FIREBASE KAMU)
+    // KONFIGURASI CLOUD FIREBASE
     // =========================================================================
     const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCAVhMcs2KQrdcHSqD0tdfUb-HgsMRfBWg",
-  authDomain: "belajooweb.firebaseapp.com",
-  projectId: "belajooweb",
-  storageBucket: "belajooweb.firebasestorage.app",
-  messagingSenderId: "927515039846",
-  appId: "1:927515039846:web:ba3bd94e14dac3027b35a7",
-  measurementId: "G-WM1J6KDW4E"
-};
+      apiKey: "AIzaSyCAVhMcs2KQrdcHSqD0tdfUb-HgsMRfBWg",
+      authDomain: "belajooweb.firebaseapp.com",
+      projectId: "belajooweb",
+      storageBucket: "belajooweb.firebasestorage.app",
+      messagingSenderId: "927515039846",
+      appId: "1:927515039846:web:ba3bd94e14dac3027b35a7",
+      measurementId: "G-WM1J6KDW4E"
+    };
 
     let cloudDb = null;
     let isCloudReady = false;
@@ -1137,7 +1183,6 @@
       }
     }
 
-    // Hash sederhana agar password tidak tersimpan polos di database
     async function hashPassword(plain) {
       if (window.crypto && crypto.subtle) {
         const enc = new TextEncoder().encode("belajoo_salt_" + plain);
@@ -1179,9 +1224,6 @@
       { id: "acc_bintang1", label: "Kilau", file: "acc_bintang1.png" }
     ];
 
-    // =========================================================================
-    // DATA LENGKAP KURIKULUM SMA KELAS X (FASE E) - 10 MATA PELAJARAN
-    // =========================================================================
     const DATA_MATERI = {
       "Fisika": [
         {
@@ -1191,30 +1233,30 @@
           ringkas: "Besaran pokok & turunan, analisis dimensi, alat ukur presisi, dan aturan angka penting.",
           isi: `1. Besaran Pokok dan Besaran Turunan
 Besaran adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka serta satuan. Dalam Sistem Internasional (SI), terdapat 7 besaran pokok:
-• Panjang: meter (m) — Dimensi [L]
-• Massa: kilogram (kg) — Dimensi [M]
-• Waktu: sekon (s) — Dimensi [T]
-• Suhu: kelvin (K) — Dimensi [θ]
-• Kuat Arus Listrik: ampere (A) — Dimensi [I]
-• Intensitas Cahaya: kandela (cd) — Dimensi [J]
-• Jumlah Zat: mol (mol) — Dimensi [N]
+- Panjang: meter (m) — Dimensi [L]
+- Massa: kilogram (kg) — Dimensi [M]
+- Waktu: sekon (s) — Dimensi [T]
+- Suhu: kelvin (K) — Dimensi [θ]
+- Kuat Arus Listrik: ampere (A) — Dimensi [I]
+- Intensitas Cahaya: kandela (cd) — Dimensi [J]
+- Jumlah Zat: mol (mol) — Dimensi [N]
 
 Besaran turunan diturunkan dari besaran pokok, misalnya:
-• Gaya (F = m · a) → satuan kg·m/s² (Newton) → Dimensi [M][L][T]⁻²
-• Usaha / Energi (W = F · s) → satuan Joule → Dimensi [M][L]²[T]⁻²
-• Daya (P = W / t) → satuan Watt → Dimensi [M][L]²[T]⁻³
+- Gaya (F = m · a) → satuan kg·m/s² (Newton) → Dimensi [M][L][T]⁻²
+- Usaha / Energi (W = F · s) → satuan Joule → Dimensi [M][L]²[T]⁻²
+- Daya (P = W / t) → satuan Watt → Dimensi [M][L]²[T]⁻³
 
 2. Alat Ukur Panjang Presisi
-• Mistar: ketelitian 1 mm (0,1 cm).
-• Jangka Sorong: ketelitian 0,1 mm (0,01 cm). Hasil = Skala Utama + (Skala Nonius berimpit × 0,01 cm).
-• Mikrometer Sekrup: ketelitian 0,01 mm (0,001 cm). Hasil = Skala Utama + (Skala Putar × 0,01 mm).
+- Mistar: ketelitian 1 mm (0,1 cm).
+- Jangka Sorong: ketelitian 0,1 mm (0,01 cm). Hasil = Skala Utama + (Skala Nonius berimpit × 0,01 cm).
+- Mikrometer Sekrup: ketelitian 0,01 mm (0,001 cm). Hasil = Skala Utama + (Skala Putar × 0,01 mm).
 
 3. Aturan Angka Penting (AP)
-• Semua angka bukan nol adalah AP (contoh: 24,5 memiliki 3 AP).
-• Angka nol di antara angka bukan nol adalah AP (contoh: 4007 memiliki 4 AP).
-• Angka nol di sebelah kiri angka bukan nol pertama BUKAN AP (contoh: 0,0052 memiliki 2 AP).
-• Angka nol di sebelah kanan tanda desimal adalah AP (contoh: 2,50 memiliki 3 AP).
-• Perkalian & Pembagian AP: hasilnya dibulatkan mengikuti jumlah AP paling sedikit dari bilangan yang dioperasikan.`
+- Semua angka bukan nol adalah AP (contoh: 24,5 memiliki 3 AP).
+- Angka nol di antara angka bukan nol adalah AP (contoh: 4007 memiliki 4 AP).
+- Angka nol di sebelah kiri angka bukan nol pertama BUKAN AP (contoh: 0,0052 memiliki 2 AP).
+- Angka nol di sebelah kanan tanda desimal adalah AP (contoh: 2,50 memiliki 3 AP).
+- Perkalian & Pembagian AP: hasilnya dibulatkan mengikuti jumlah AP paling sedikit dari bilangan yang dioperasikan.`
         },
         {
           id: "fis_2",
@@ -1222,15 +1264,15 @@ Besaran turunan diturunkan dari besaran pokok, misalnya:
           judul: "Usaha, Energi Mekanik & Energi Terbarukan",
           ringkas: "Hukum kekekalan energi mekanik, transformasi energi, dan sumber energi ramah lingkungan.",
           isi: `1. Konsep Usaha dan Energi
-• Usaha (W) terjadi jika gaya menyebabkan perpindahan: W = F · s · cos θ.
-• Energi Kinetik (Ek): energi karena gerak benda → Ek = ½ · m · v².
-• Energi Potensial Gravitasi (Ep): energi karena ketinggian → Ep = m · g · h.
-• Hukum Kekekalan Energi Mekanik: Jika tidak ada gaya gesek luar, jumlah energi mekanik selalu tetap:
+- Usaha (W) terjadi jika gaya menyebabkan perpindahan: W = F · s · cos θ.
+- Energi Kinetik (Ek): energi karena gerak benda → Ek = ½ · m · v².
+- Energi Potensial Gravitasi (Ep): energi karena ketinggian → Ep = m · g · h.
+- Hukum Kekekalan Energi Mekanik: Jika tidak ada gaya gesek luar, jumlah energi mekanik selalu tetap:
   Em₁ = Em₂  →  Ep₁ + Ek₁ = Ep₂ + Ek₂
 
 2. Energi Terbarukan vs Tak Terbarukan
-• Energi Tak Terbarukan berasal dari fosil (batu bara, minyak bumi, gas alam) yang cadangannya terbatas dan menghasilkan emisi karbon (CO₂) pemicu efek rumah kaca.
-• Energi Terbarukan berasal dari proses alam yang berkelanjutan:
+- Energi Tak Terbarukan berasal dari fosil (batu bara, minyak bumi, gas alam) yang cadangannya terbatas dan menghasilkan emisi karbon (CO₂) pemicu efek rumah kaca.
+- Energi Terbarukan berasal dari proses alam yang berkelanjutan:
   - Energi Surya (Panel Fotovoltaik): mengubah cahaya matahari menjadi listrik.
   - Energi Bayu (Turbin Angin): mengubah energi kinetik angin menjadi listrik.
   - Energi Hidro (PLTA): memanfaatkan energi potensial air bendungan.
@@ -1247,13 +1289,13 @@ Radiasi matahari gelombang pendek menembus atmosfer dan menghangatkan permukaan 
 
 2. Penyebab Pemanasan Global (Global Warming)
 Peningkatan konsentrasi gas rumah kaca akibat aktivitas manusia menyebabkan panas terperangkap secara berlebihan:
-• Pembakaran bahan bakar fosil pada transportasi dan pembangkit listrik (menyumbang CO₂).
-• Deforestasi (penggundulan hutan) yang mengurangi penyerapan CO₂ oleh tumbuhan.
-• Peternakan intensif dan limbah organik yang menghasilkan gas metana (CH₄) dengan daya tangkap panas ~25 kali lebih kuat dari CO₂.
+- Pembakaran bahan bakar fosil pada transportasi dan pembangkit listrik (menyumbang CO₂).
+- Deforestasi (penggundulan hutan) yang mengurangi penyerapan CO₂ oleh tumbuhan.
+- Peternakan intensif dan limbah organik yang menghasilkan gas metana (CH₄) dengan daya tangkap panas ~25 kali lebih kuat dari CO₂.
 
 3. Dampak & Upaya Penanggulangan
-• Dampak: mencairnya es di kutub, kenaikan permukaan air laut, cuaca ekstrem, dan pemutihan terumbu karang.
-• Mitigasi: transisi ke energi terbarukan, reboisasi, efisiensi energi, dan kesepakatan internasional (Protokol Kyoto & Perjanjian Paris).`
+- Dampak: mencairnya es di kutub, kenaikan permukaan air laut, cuaca ekstrem, dan pemutihan terumbu karang.
+- Mitigasi: transisi ke energi terbarukan, reboisasi, efisiensi energi, dan kesepakatan internasional (Protokol Kyoto & Perjanjian Paris).`
         }
       ],
       "Kimia": [
@@ -1266,15 +1308,15 @@ Peningkatan konsentrasi gas rumah kaca akibat aktivitas manusia menyebabkan pana
 Kimia Hijau (Green Chemistry) adalah pendekatan perancangan produk dan proses kimia yang bertujuan mengurangi atau menghilangkan penggunaan serta pembentukan zat berbahaya bagi manusia dan lingkungan.
 
 2. Prinsip-Prinsip Utama Kimia Hijau (Paul Anastas & John Warner)
-• Mencegah limbah (Prevention): Lebih baik mencegah terbentuknya limbah daripada mengolah limbah setelah terbentuk.
-• Ekonomi Atom (Atom Economy): Merancang metode sintesis agar sebanyak mungkin atom dari reaktan masuk ke dalam produk akhir.
-• Sintesis Kimia yang Tidak Berbahaya: Menggunakan bahan baku dan pelarut yang aman serta tidak beracun.
-• Penggunaan Katalis: Katalis mempercepat reaksi kimia dengan menurunkan energi aktivasi (Ea) dan dapat digunakan berulang kali sehingga lebih hemat energi.
-• Produk Mudah Terurai (Design for Degradation): Produk kimia harus dirancang agar dapat terurai secara alami di lingkungan setelah digunakan.
+- Mencegah limbah (Prevention): Lebih baik mencegah terbentuknya limbah daripada mengolah limbah setelah terbentuk.
+- Ekonomi Atom (Atom Economy): Merancang metode sintesis agar sebanyak mungkin atom dari reaktan masuk ke dalam produk akhir.
+- Sintesis Kimia yang Tidak Berbahaya: Menggunakan bahan baku dan pelarut yang aman serta tidak beracun.
+- Penggunaan Katalis: Katalis mempercepat reaksi kimia dengan menurunkan energi aktivasi (Ea) dan dapat digunakan berulang kali sehingga lebih hemat energi.
+- Produk Mudah Terurai (Design for Degradation): Produk kimia harus dirancang agar dapat terurai secara alami di lingkungan setelah digunakan.
 
 3. Penerapan dalam Kehidupan Sehari-hari
-• Mengganti plastik sekali pakai dengan bioplastik berbahan pati singkong yang biodegradable.
-• Menggunakan biodiesel (B35) dari minyak nabati untuk mengurangi emisi sulfur dan karbon.`
+- Mengganti plastik sekali pakai dengan bioplastik berbahan pati singkong yang biodegradable.
+- Menggunakan biodiesel (B35) dari minyak nabati untuk mengurangi emisi sulfur dan karbon.`
         },
         {
           id: "kim_2",
@@ -1282,23 +1324,23 @@ Kimia Hijau (Green Chemistry) adalah pendekatan perancangan produk dan proses ki
           judul: "Perkembangan Model Atom & Konfigurasi Elektron",
           ringkas: "Partikel subatomik, nomor atom, nomor massa, isotop, serta konfigurasi elektron.",
           isi: `1. Partikel Penyusun Atom
-• Proton (p⁺): bermuatan +1, berada di inti atom.
-• Neutron (n⁰): tidak bermuatan (netral), berada di inti atom.
-• Elektron (e⁻): bermuatan -1, bergerak mengelilingi inti pada kulit atom.
+- Proton (p⁺): bermuatan +1, berada di inti atom.
+- Neutron (n⁰): tidak bermuatan (netral), berada di inti atom.
+- Elektron (e⁻): bermuatan -1, bergerak mengelilingi inti pada kulit atom.
 
 2. Notasi Unsur: ᴬ_Z X
-• Z = Nomor Atom = jumlah proton. Pada atom netral, jumlah elektron = jumlah proton.
-• A = Nomor Massa = jumlah proton + jumlah neutron (sehingga neutron = A - Z).
-• Isotop: atom-atom dengan nomor atom (Z) sama, tetapi nomor massa (A) berbeda (contoh: ¹²C dan ¹⁴C).
-• Isobar: nomor massa (A) sama, nomor atom berbeda.
-• Isoton: jumlah neutron (A - Z) sama.
+- Z = Nomor Atom = jumlah proton. Pada atom netral, jumlah elektron = jumlah proton.
+- A = Nomor Massa = jumlah proton + jumlah neutron (sehingga neutron = A - Z).
+- Isotop: atom-atom dengan nomor atom (Z) sama, tetapi nomor massa (A) berbeda (contoh: ¹²C dan ¹⁴C).
+- Isobar: nomor massa (A) sama, nomor atom berbeda.
+- Isoton: jumlah neutron (A - Z) sama.
 
 3. Konfigurasi Elektron Kulit (Model Niels Bohr)
 Jumlah maksimum elektron tiap kulit dirumuskan dengan 2n²:
-• Kulit K (n=1): maks 2 elektron
-• Kulit L (n=2): maks 8 elektron
-• Kulit M (n=3): maks 18 elektron
-• Kulit N (n=4): maks 32 elektron
+- Kulit K (n=1): maks 2 elektron
+- Kulit L (n=2): maks 8 elektron
+- Kulit M (n=3): maks 18 elektron
+- Kulit N (n=4): maks 32 elektron
 Catatan: Elektron valensi (kulit terluar) tidak boleh lebih dari 8. Contoh: ₁₇Cl = 2, 8, 7 (elektron valensi = 7, terletak pada Golongan VIIA, Periode 3).`
         },
         {
@@ -1328,18 +1370,18 @@ Pada suhu dan tekanan yang sama (P, T tetap), perbandingan volume gas-gas yang b
           judul: "Tingkat Keanekaragaman Hayati & Konservasi",
           ringkas: "Keanekaragaman tingkat gen, jenis, ekosistem, persebaran flora fauna Indonesia, dan pelestarian.",
           isi: `1. Tiga Tingkat Keanekaragaman Hayati
-• Tingkat Gen: variasi susunan gen dalam satu spesies yang sama. Contoh: mangga gadung, mangga manalagi, mangga arumanis; atau variasi warna bunga mawar.
-• Tingkat Jenis (Spesies): variasi antarspesies berbeda dalam satu famili/genus. Contoh: harimau, singa, kucing, dan macan tutul (famili Felidae).
-• Tingkat Ekosistem: interaksi komponen biotik dan abiotik yang berbeda. Contoh: ekosistem hutan hujan tropis, sabana, mangrove, dan terumbu karang.
+- Tingkat Gen: variasi susunan gen dalam satu spesies yang sama. Contoh: mangga gadung, mangga manalagi, mangga arumanis; atau variasi warna bunga mawar.
+- Tingkat Jenis (Spesies): variasi antarspesies berbeda dalam satu famili/genus. Contoh: harimau, singa, kucing, dan macan tutul (famili Felidae).
+- Tingkat Ekosistem: interaksi komponen biotik dan abiotik yang berbeda. Contoh: ekosistem hutan hujan tropis, sabana, mangrove, dan terumbu karang.
 
 2. Persebaran Fauna Indonesia (Garis Wallace & Weber)
-• Tipe Asiatis (Barat): gajah, badak bercula satu, orangutan, harimau sumatra.
-• Tipe Peralihan (Tengah/Wallacea): komodo, anoa, babirusa, burung maleo.
-• Tipe Australis (Timur): cenderawasih, kasuari, kanguru pohon, walabi.
+- Tipe Asiatis (Barat): gajah, badak bercula satu, orangutan, harimau sumatra.
+- Tipe Peralihan (Tengah/Wallacea): komodo, anoa, babirusa, burung maleo.
+- Tipe Australis (Timur): cenderawasih, kasuari, kanguru pohon, walabi.
 
 3. Metode Konservasi
-• Konservasi In-situ: pelestarian di habitat aslinya (contoh: Taman Nasional Ujung Kulon, TN Komodo).
-• Konservasi Ex-situ: pelestarian di luar habitat aslinya (contoh: Kebun Raya Bogor, kebun binatang, bank plasma nutfah).`
+- Konservasi In-situ: pelestarian di habitat aslinya (contoh: Taman Nasional Ujung Kulon, TN Komodo).
+- Konservasi Ex-situ: pelestarian di luar habitat aslinya (contoh: Kebun Raya Bogor, kebun binatang, bank plasma nutfah).`
         },
         {
           id: "bio_2",
@@ -1347,19 +1389,19 @@ Pada suhu dan tekanan yang sama (P, T tetap), perbandingan volume gas-gas yang b
           judul: "Struktur Virus, Replikasi Litik-Lisogenik & Peranannya",
           ringkas: "Ciri khas virus sebagai parasit obligat intraseluler, siklus reproduksi, serta pencegahan penyakit.",
           isi: `1. Ciri-Ciri Umum Virus
-• Berukuran sangat kecil (20–300 nm) dan bersifat aseluler (bukan sel, tidak punya sitoplasma maupun organel).
-• Tubuh hanya tersusun atas asam nukleat (DNA atau RNA saja, tidak keduanya) yang diselubungi selubung protein (kapsid).
-• Bersifat parasit obligat intraseluler: hanya dapat bereproduksi di dalam sel inang yang hidup, dan dapat dikristalkan di luar sel inang.
+- Berukuran sangat kecil (20–300 nm) dan bersifat aseluler (bukan sel, tidak punya sitoplasma maupun organel).
+- Tubuh hanya tersusun atas asam nukleat (DNA atau RNA saja, tidak keduanya) yang diselubungi selubung protein (kapsid).
+- Bersifat parasit obligat intraseluler: hanya dapat bereproduksi di dalam sel inang yang hidup, dan dapat dikristalkan di luar sel inang.
 
 2. Siklus Reproduksi Virus (Bakteriofag)
-• Siklus Litik (menghancurkan sel inang):
+- Siklus Litik (menghancurkan sel inang):
   1) Adsorpsi (penempelan) → 2) Penetrasi (injeksi materi genetik) → 3) Sintesis/Replikasi → 4) Perakitan → 5) Lisis (sel inang pecah).
-• Siklus Lisogenik (tidak langsung menghancurkan inang):
+- Siklus Lisogenik (tidak langsung menghancurkan inang):
   Materi genetik virus menyisip ke dalam kromosom inang membentuk profag dan ikut membelah saat sel inang membelah.
 
 3. Peranan Virus
-• Merugikan: Influenza, COVID-19 (SARS-CoV-2), Demam Berdarah (Dengue), HIV/AIDS, Mozaik pada tembakau (TMV).
-• Menguntungkan: pembuatan vaksin (melemahkan virus), terapi gen, dan pemberantasan hama serangga (Baculovirus).`
+- Merugikan: Influenza, COVID-19 (SARS-CoV-2), Demam Berdarah (Dengue), HIV/AIDS, Mozaik pada tembakau (TMV).
+- Menguntungkan: pembuatan vaksin (melemahkan virus), terapi gen, dan pemberantasan hama serangga (Baculovirus).`
         },
         {
           id: "bio_3",
@@ -1367,18 +1409,18 @@ Pada suhu dan tekanan yang sama (P, T tetap), perbandingan volume gas-gas yang b
           judul: "Komponen Ekosistem, Aliran Energi & Daur Biogeokimia",
           ringkas: "Rantai makanan, piramida ekologi, interaksi antarorganisme, dan siklus materi di alam.",
           isi: `1. Komponen Ekosistem
-• Biotik: Produsen (autotrof/tumbuhan), Konsumen (heterotrof), Detritivor (pemakan serpihan organik seperti cacing tanah), dan Dekomposer (pengurai seperti bakteri dan jamur).
-• Abiotik: cahaya matahari, suhu, air, pH tanah, kelembapan, dan salinitas.
+- Biotik: Produsen (autotrof/tumbuhan), Konsumen (heterotrof), Detritivor (pemakan serpihan organik seperti cacing tanah), dan Dekomposer (pengurai seperti bakteri dan jamur).
+- Abiotik: cahaya matahari, suhu, air, pH tanah, kelembapan, dan salinitas.
 
 2. Aliran Energi & Piramida Ekologi
-• Aliran energi bersifat satu arah (Matahari → Produsen → Konsumen I → Konsumen II → dst.).
-• Hukum 10% Lindeman: hanya sekitar 10% energi yang berpindah dari satu tingkat trofik ke tingkat trofik berikutnya; sisanya dilepaskan sebagai panas respirasi.
+- Aliran energi bersifat satu arah (Matahari → Produsen → Konsumen I → Konsumen II → dst.).
+- Hukum 10% Lindeman: hanya sekitar 10% energi yang berpindah dari satu tingkat trofik ke tingkat trofik berikutnya; sisanya dilepaskan sebagai panas respirasi.
 
 3. Interaksi Antarspesies
-• Mutualisme (+/+): saling menguntungkan (contoh: lebah dan bunga, Rhizobium pada akar kacang).
-• Komensalisme (+/0): satu untung, satu tidak terpengaruh (contoh: anggrek menempel pada pohon besar).
-• Parasitisme (+/-): satu untung, satu dirugikan (contoh: benalu pada pohon mangga, cacing pita).
-• Kompetisi (-/-): persaingan memperebutkan sumber daya yang terbatas.`
+- Mutualisme (+/+): saling menguntungkan (contoh: lebah dan bunga, Rhizobium pada akar kacang).
+- Komensalisme (+/0): satu untung, satu tidak terpengaruh (contoh: anggrek menempel pada pohon besar).
+- Parasitisme (+/-): satu untung, satu dirugikan (contoh: benalu pada pohon mangga, cacing pita).
+- Kompetisi (-/-): persaingan memperebutkan sumber daya yang terbatas.`
         }
       ],
       "Ekonomi": [
@@ -1396,10 +1438,10 @@ Contoh: Lulusan SMA ditawari bekerja di kafe dengan gaji Rp2.500.000/bulan atau 
 
 3. Skala Prioritas Kebutuhan
 Menyusun daftar kebutuhan berdasarkan tingkat urgensi:
-• Kuadran I: Penting & Mendesak (harus segera dipenuhi, misal: obat saat sakit, biaya ujian).
-• Kuadran II: Penting & Tidak Mendesak (direncanakan, misal: menabung, belajar).
-• Kuadran III: Tidak Penting & Mendesak.
-• Kuadran IV: Tidak Penting & Tidak Mendesak (dapat ditunda/dihindari).`
+- Kuadran I: Penting & Mendesak (harus segera dipenuhi, misal: obat saat sakit, biaya ujian).
+- Kuadran II: Penting & Tidak Mendesak (direncanakan, misal: menabung, belajar).
+- Kuadran III: Tidak Penting & Mendesak.
+- Kuadran IV: Tidak Penting & Tidak Mendesak (dapat ditunda/dihindari).`
         },
         {
           id: "eko_2",
@@ -1415,8 +1457,8 @@ Menyusun daftar kebutuhan berdasarkan tingkat urgensi:
 3. Harga Keseimbangan (Equilibrium)
 Terjadi saat jumlah yang diminta sama dengan jumlah yang ditawarkan:
 Qd = Qs  atau  Pd = Ps
-• Pergerakan di sepanjang kurva disebabkan oleh perubahan harga barang itu sendiri.
-• Pergeseran kurva (shifting) disebabkan faktor selain harga: pendapatan konsumen, selera, harga barang substitusi/komplementer, biaya produksi, dan teknologi.`
+- Pergerakan di sepanjang kurva disebabkan oleh perubahan harga barang itu sendiri.
+- Pergeseran kurva (shifting) disebabkan faktor selain harga: pendapatan konsumen, selera, harga barang substitusi/komplementer, biaya produksi, dan teknologi.`
         },
         {
           id: "eko_3",
@@ -1426,16 +1468,16 @@ Qd = Qs  atau  Pd = Ps
           isi: `1. Bank Sentral (Bank Indonesia)
 Tujuan tunggal Bank Indonesia adalah mencapai dan memelihara kestabilan nilai rupiah (terhadap barang/jasa yang tercermin pada inflasi, serta terhadap mata uang asing/kurs).
 Tiga pilar tugas BI:
-• Menetapkan dan melaksanakan kebijakan moneter (suku bunga BI-Rate, Giro Wajib Minimum, operasi pasar terbuka).
-• Mengatur dan menjaga kelancaran sistem pembayaran (BI-RTGS, SKNBI, QRIS).
-• Menjaga stabilitas sistem keuangan (kebijakan makroprudensial).
+- Menetapkan dan melaksanakan kebijakan moneter (suku bunga BI-Rate, Giro Wajib Minimum, operasi pasar terbuka).
+- Mengatur dan menjaga kelancaran sistem pembayaran (BI-RTGS, SKNBI, QRIS).
+- Menjaga stabilitas sistem keuangan (kebijakan makroprudensial).
 
 2. Otoritas Jasa Keuangan (OJK)
 OJK adalah lembaga independen yang mengatur dan mengawasi seluruh kegiatan jasa keuangan di sektor perbankan, pasar modal, serta Industri Keuangan Non-Bank (IKNB: asuransi, dana pensiun, lembaga pembiayaan/leasing, dan fintech legal).
 
 3. Alat Pembayaran Nontunai
-• Berbasis Warkat: Cek, Bilyet Giro (BG), Nota Debet.
-• Berbasis Kartu & Elektronik: Kartu ATM/Debet, Kartu Kredit, Uang Elektronik (e-money), dan QRIS.`
+- Berbasis Warkat: Cek, Bilyet Giro (BG), Nota Debet.
+- Berbasis Kartu & Elektronik: Kartu ATM/Debet, Kartu Kredit, Uang Elektronik (e-money), dan QRIS.`
         }
       ],
       "Sejarah": [
@@ -1445,13 +1487,13 @@ OJK adalah lembaga independen yang mengatur dan mengawasi seluruh kegiatan jasa 
           judul: "Berpikir Diakronik, Sinkronik & Sumber Sejarah",
           ringkas: "Unsur manusia, ruang, waktu, kronologi, periodisasi, dan tahap penelitian sejarah.",
           isi: `1. Tiga Unsur Utama Sejarah
-• Manusia: pelaku dan subjek utama peristiwa sejarah.
-• Ruang (Spasial): tempat terjadinya peristiwa sejarah.
-• Waktu (Temporal): kapan peristiwa berlangsung, meliputi perkembangan, kesinambungan, pengulangan, dan perubahan.
+- Manusia: pelaku dan subjek utama peristiwa sejarah.
+- Ruang (Spasial): tempat terjadinya peristiwa sejarah.
+- Waktu (Temporal): kapan peristiwa berlangsung, meliputi perkembangan, kesinambungan, pengulangan, dan perubahan.
 
 2. Cara Berpikir Sejarah
-• Diakronik (Kronologis): memanjang dalam waktu tetapi menyempit dalam ruang. Menekankan urutan waktu dan proses sebab-akibat dari awal hingga akhir (contoh: kronologi Perang Diponegoro 1825–1830).
-• Sinkronik: melebar dalam ruang tetapi menyempit dalam waktu. Menganalisis struktur sosial, ekonomi, atau politik pada satu titik waktu tertentu secara mendalam (contoh: kondisi ekonomi masyarakat Jakarta tahun 1998).
+- Diakronik (Kronologis): memanjang dalam waktu tetapi menyempit dalam ruang. Menekankan urutan waktu dan proses sebab-akibat dari awal hingga akhir (contoh: kronologi Perang Diponegoro 1825–1830).
+- Sinkronik: melebar dalam ruang tetapi menyempit dalam waktu. Menganalisis struktur sosial, ekonomi, atau politik pada satu titik waktu tertentu secara mendalam (contoh: kondisi ekonomi masyarakat Jakarta tahun 1998).
 
 3. Tahapan Penelitian Sejarah
 1) Heuristik: mencari dan mengumpulkan sumber sejarah (sumber primer, sekunder, tersier).
@@ -1468,9 +1510,9 @@ OJK adalah lembaga independen yang mengatur dan mengawasi seluruh kegiatan jasa 
 Kepulauan Nusantara sejak berabad-abad lalu menjadi pusat perdagangan dunia karena komoditas rempah bernilai tinggi seperti cengkih dan pala dari Maluku, serta lada dari Sumatra dan Jawa. Jalur rempah menghubungkan pelabuhan Nusantara dengan India, Tiongkok, Timur Tengah, hingga Eropa.
 
 2. Kerajaan Maritim dan Agraris Hindu-Buddha
-• Kutai (Abad ke-4 M): kerajaan Hindu tertua di Indonesia (Kalimantan Timur) dengan bukti prasasti Yupa peninggalan Raja Mulawarman.
-• Sriwijaya (Abad ke-7–13 M): kerajaan maritim bercorak Buddha di Sumatra yang menguasai Selat Malaka dan menjadi pusat pembelajaran agama Buddha.
-• Majapahit (1293–awal abad ke-16): mencapai puncak kejayaan pada masa Raja Hayam Wuruk dan Mahapatih Gajah Mada (Sumpah Palapa).
+- Kutai (Abad ke-4 M): kerajaan Hindu tertua di Indonesia (Kalimantan Timur) dengan bukti prasasti Yupa peninggalan Raja Mulawarman.
+- Sriwijaya (Abad ke-7–13 M): kerajaan maritim bercorak Buddha di Sumatra yang menguasai Selat Malaka dan menjadi pusat pembelajaran agama Buddha.
+- Majapahit (1293–awal abad ke-16): mencapai puncak kejayaan pada masa Raja Hayam Wuruk dan Mahapatih Gajah Mada (Sumpah Palapa).
 
 3. Perkembangan Kesultanan Islam
 Islam menyebar secara damai melalui perdagangan, perkawinan, pendidikan pesantren, dan akulturasi seni budaya (wayang, hikayat, arsitektur masjid beratap tumpang). Contoh kesultanan penting: Samudera Pasai, Aceh Darussalam, Demak, Banten, Mataram Islam, Gowa-Tallo, dan Ternate-Tidore.`
@@ -1485,16 +1527,16 @@ Islam menyebar secara damai melalui perdagangan, perkawinan, pendidikan pesantre
           isi: `1. Pengertian dan Ciri-Ciri Sosiologi
 Sosiologi berasal dari kata socius (kawan/masyarakat) dan logos (ilmu). Sosiologi mempelajari hubungan timbal balik antarindividu, antarkelompok, serta struktur sosial masyarakat.
 Empat ciri utama sosiologi sebagai ilmu:
-• Empiris: didasarkan pada observasi lapangan dan akal sehat, bukan spekulasi.
-• Teoritis: menyusun abstraksi dari hasil pengamatan menjadi teori sebab-akibat.
-• Kumulatif: teori sosiologi dibentuk atas dasar teori yang sudah ada, diperbaiki, dan diperluas.
-• Non-etis: tidak mempersoalkan baik atau buruknya suatu fakta sosial, melainkan menjelaskan fakta tersebut secara analitis.
+- Empiris: didasarkan pada observasi lapangan dan akal sehat, bukan spekulasi.
+- Teoritis: menyusun abstraksi dari hasil pengamatan menjadi teori sebab-akibat.
+- Kumulatif: teori sosiologi dibentuk atas dasar teori yang sudah ada, diperbaiki, dan diperluas.
+- Non-etis: tidak mempersoalkan baik atau buruknya suatu fakta sosial, melainkan menjelaskan fakta tersebut secara analitis.
 
 2. Tokoh Utama Sosiologi
-• Auguste Comte: Bapak Sosiologi, mencetuskan hukum tiga tahap perkembangan pemikiran manusia (teologis, metafisik, positivistik).
-• Émile Durkheim: meneliti fakta sosial dan solidaritas sosial (mekanik & organik).
-• Max Weber: menekankan tindakan sosial (social action) yang bermakna subjektif.
-• Karl Marx: menganalisis konflik kelas sosial dan struktur ekonomi.`
+- Auguste Comte: Bapak Sosiologi, mencetuskan hukum tiga tahap perkembangan pemikiran manusia (teologis, metafisik, positivistik).
+- Émile Durkheim: meneliti fakta sosial dan solidaritas sosial (mekanik & organik).
+- Max Weber: menekankan tindakan sosial (social action) yang bermakna subjektif.
+- Karl Marx: menganalisis konflik kelas sosial dan struktur ekonomi.`
         },
         {
           id: "sos_2",
@@ -1502,16 +1544,16 @@ Empat ciri utama sosiologi sebagai ilmu:
           judul: "Interaksi Sosial, Sosialisasi & Lembaga Sosial",
           ringkas: "Syarat interaksi sosial, bentuk asosiatif & disosiatif, agen sosialisasi, dan norma.",
           isi: `1. Syarat Terjadinya Interaksi Sosial
-• Kontak Sosial: hubungan antar-pihak (kontak primer/langsung dan kontak sekunder melalui perantara/media).
-• Komunikasi: proses penyampaian dan penafsiran pesan sehingga muncul reaksi.
+- Kontak Sosial: hubungan antar-pihak (kontak primer/langsung dan kontak sekunder melalui perantara/media).
+- Komunikasi: proses penyampaian dan penafsiran pesan sehingga muncul reaksi.
 
 2. Bentuk-Bentuk Interaksi Sosial
-• Proses Asosiatif (mendekatkan/persatuan):
+- Proses Asosiatif (mendekatkan/persatuan):
   - Kerja sama (gotong royong, koalisi, joint venture).
   - Akomodasi (upaya meredakan konflik: mediasi, arbitrase, kompromi, ajudikasi).
   - Asimilasi (peleburan dua budaya menghasilkan budaya baru).
   - Akulturasi (perpaduan budaya tanpa menghilangkan ciri asli budaya lama).
-• Proses Disosiatif (menjauhkan/perpecahan): Persaingan (kompetisi), Kontravensi (sikap menentang tersembunyi), dan Pertentangan (konflik).
+- Proses Disosiatif (menjauhkan/perpecahan): Persaingan (kompetisi), Kontravensi (sikap menentang tersembunyi), dan Pertentangan (konflik).
 
 3. Agen Sosialisasi
 Keluarga (agen primer), kelompok teman sebaya (peer group), sekolah, lingkungan kerja, dan media massa.`
@@ -1524,19 +1566,19 @@ Keluarga (agen primer), kelompok teman sebaya (peer group), sekolah, lingkungan 
           judul: "10 Konsep Esensial, Prinsip & Pendekatan Geografi",
           ringkas: "Konsep lokasi hingga keterkaitan keruangan, prinsip geografi, dan tiga pendekatan analisis.",
           isi: `1. Tiga Pendekatan Geografi
-• Pendekatan Keruangan (Spasial): menganalisis fenomena berdasarkan lokasi, distribusi, dan pola ruangnya di permukaan Bumi (contoh: pemetaan wilayah rawan banjir).
-• Pendekatan Kelingkungan (Ekologi): menganalisis hubungan timbal balik antara aktivitas manusia dan lingkungan alamnya (contoh: banjir akibat alih fungsi hutan menjadi permukiman).
-• Pendekatan Kompleks Wilayah (Regional): gabungan keruangan dan kelingkungan yang membandingkan interaksi antarwilayah (contoh: perencanaan tata ruang Jabodetabek).
+- Pendekatan Keruangan (Spasial): menganalisis fenomena berdasarkan lokasi, distribusi, dan pola ruangnya di permukaan Bumi (contoh: pemetaan wilayah rawan banjir).
+- Pendekatan Kelingkungan (Ekologi): menganalisis hubungan timbal balik antara aktivitas manusia dan lingkungan alamnya (contoh: banjir akibat alih fungsi hutan menjadi permukiman).
+- Pendekatan Kompleks Wilayah (Regional): gabungan keruangan dan kelingkungan yang membandingkan interaksi antarwilayah (contoh: perencanaan tata ruang Jabodetabek).
 
 2. Empat Prinsip Geografi
-• Prinsip Persebaran (Distribusi): fenomena geosfer tersebar tidak merata di permukaan Bumi.
-• Prinsip Interelasi: hubungan saling terkait antara fenomena fisik dan sosial dalam satu ruang.
-• Prinsip Deskripsi: penjelasan gejala geografi menggunakan peta, grafik, tabel, dan teks.
-• Prinsip Korologi: memadukan persebaran, interelasi, dan deskripsi dalam suatu wilayah.
+- Prinsip Persebaran (Distribusi): fenomena geosfer tersebar tidak merata di permukaan Bumi.
+- Prinsip Interelasi: hubungan saling terkait antara fenomena fisik dan sosial dalam satu ruang.
+- Prinsip Deskripsi: penjelasan gejala geografi menggunakan peta, grafik, tabel, dan teks.
+- Prinsip Korologi: memadukan persebaran, interelasi, dan deskripsi dalam suatu wilayah.
 
 3. Konsep Lokasi & Keterjangkauan
-• Lokasi Absolut: letak tetap berdasarkan koordinat lintang dan bujur (Indonesia: 6°LU–11°LS dan 95°BT–141°BT).
-• Lokasi Relatif: letak berubah-ubah sesuai kondisi wilayah sekitarnya (Indonesia di antara dua benua dan dua samudra).`
+- Lokasi Absolut: letak tetap berdasarkan koordinat lintang dan bujur (Indonesia: 6°LU–11°LS dan 95°BT–141°BT).
+- Lokasi Relatif: letak berubah-ubah sesuai kondisi wilayah sekitarnya (Indonesia di antara dua benua dan dua samudra).`
         },
         {
           id: "geo_2",
@@ -1547,10 +1589,10 @@ Keluarga (agen primer), kelompok teman sebaya (peer group), sekolah, lingkungan 
 Peta adalah gambaran konvensional permukaan Bumi pada bidang datar yang diperkecil menggunakan skala.
 Rumus Skala:
 Skala = Jarak pada Peta (JP) / Jarak Sebenarnya (JS)
-• Peta Kadaster: skala 1 : 100 hingga 1 : 5.000 (peta sertifikat tanah).
-• Peta Skala Besar: 1 : 5.001 hingga 1 : 250.000.
-• Peta Skala Sedang: 1 : 250.001 hingga 1 : 500.000.
-• Peta Skala Kecil: 1 : 500.001 hingga 1 : 1.000.000.
+- Peta Kadaster: skala 1 : 100 hingga 1 : 5.000 (peta sertifikat tanah).
+- Peta Skala Besar: 1 : 5.001 hingga 1 : 250.000.
+- Peta Skala Sedang: 1 : 250.001 hingga 1 : 500.000.
+- Peta Skala Kecil: 1 : 500.001 hingga 1 : 1.000.000.
 
 2. Penginderaan Jauh (Inderaja)
 Ilmu memperoleh informasi objek di permukaan Bumi tanpa kontak langsung menggunakan sensor pada satelit atau pesawat udara. Komponen utamanya: sumber tenaga (matahari/aktif), atmosfer, objek, sensor, dan pengguna data.
@@ -1566,18 +1608,18 @@ Sistem berbasis komputer untuk mengelola data keruangan (spasial) dan data atrib
           judul: "Dekomposisi, Pengenalan Pola, Abstraksi & Algoritma",
           ringkas: "Empat fondasi computational thinking, struktur data dasar, serta algoritma pencarian dan pengurutan.",
           isi: `1. Empat Fondasi Berpikir Komputasional (Computational Thinking)
-• Dekomposisi: memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola dan diselesaikan.
-• Pengenalan Pola (Pattern Recognition): menemukan kesamaan atau pola berulang di antara bagian-bagian masalah untuk memprediksi solusi.
-• Abstraksi: menyaring detail yang tidak relevan dan hanya berfokus pada informasi penting yang inti.
-• Algoritma: menyusun langkah-langkah instruksi yang logis, berurutan, dan terbatas untuk menyelesaikan masalah.
+- Dekomposisi: memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola dan diselesaikan.
+- Pengenalan Pola (Pattern Recognition): menemukan kesamaan atau pola berulang di antara bagian-bagian masalah untuk memprediksi solusi.
+- Abstraksi: menyaring detail yang tidak relevan dan hanya berfokus pada informasi penting yang inti.
+- Algoritma: menyusun langkah-langkah instruksi yang logis, berurutan, dan terbatas untuk menyelesaikan masalah.
 
 2. Struktur Data Dasar
-• Stack (Tumpukan): menerapkan prinsip LIFO (Last In, First Out) — data yang terakhir masuk akan pertama keluar (contoh: tombol Undo).
-• Queue (Antrean): menerapkan prinsip FIFO (First In, First Out) — data yang pertama masuk akan pertama keluar (contoh: antrean cetak dokumen).
+- Stack (Tumpukan): menerapkan prinsip LIFO (Last In, First Out) — data yang terakhir masuk akan pertama keluar (contoh: tombol Undo).
+- Queue (Antrean): menerapkan prinsip FIFO (First In, First Out) — data yang pertama masuk akan pertama keluar (contoh: antrean cetak dokumen).
 
 3. Algoritma Pencarian & Pengurutan
-• Linear Search: memeriksa elemen satu per satu dari awal hingga akhir.
-• Binary Search: mencari data dengan membagi dua ruang pencarian secara berulang (syarat: data harus sudah terurut).`
+- Linear Search: memeriksa elemen satu per satu dari awal hingga akhir.
+- Binary Search: mencari data dengan membagi dua ruang pencarian secara berulang (syarat: data harus sudah terurut).`
         },
         {
           id: "inf_2",
@@ -1585,15 +1627,15 @@ Sistem berbasis komputer untuk mengelola data keruangan (spasial) dan data atrib
           judul: "Arsitektur Komputer, Jaringan Internet & Keamanan Siber",
           ringkas: "Hardware-software-brainware, topologi jaringan, alamat IP, dan etika keamanan digital.",
           isi: `1. Komponen Sistem Komputer
-• Hardware (Perangkat Keras): unit masukan (keyboard, mouse), unit pemroses (CPU: ALU, Control Unit, Register), unit penyimpanan (RAM, SSD), dan unit keluaran (monitor, speaker).
-• Software (Perangkat Lunak): sistem operasi (Windows, Linux, Android) dan perangkat lunak aplikasi.
-• Brainware: pengguna atau pengelola sistem komputer.
+- Hardware (Perangkat Keras): unit masukan (keyboard, mouse), unit pemroses (CPU: ALU, Control Unit, Register), unit penyimpanan (RAM, SSD), dan unit keluaran (monitor, speaker).
+- Software (Perangkat Lunak): sistem operasi (Windows, Linux, Android) dan perangkat lunak aplikasi.
+- Brainware: pengguna atau pengelola sistem komputer.
 
 2. Jaringan Komputer dan Internet
-• LAN (Local Area Network): jaringan skala lokal dalam satu gedung/sekolah.
-• MAN (Metropolitan Area Network): jaringan antargedung dalam satu kota.
-• WAN (Wide Area Network): jaringan lintas negara/benua (Internet).
-• IP Address & DNS: IP Address adalah identitas numerik perangkat di jaringan, sedangkan DNS menerjemahkan nama domain (misal: belajoo.id) menjadi IP Address.
+- LAN (Local Area Network): jaringan skala lokal dalam satu gedung/sekolah.
+- MAN (Metropolitan Area Network): jaringan antargedung dalam satu kota.
+- WAN (Wide Area Network): jaringan lintas negara/benua (Internet).
+- IP Address & DNS: IP Address adalah identitas numerik perangkat di jaringan, sedangkan DNS menerjemahkan nama domain (misal: belajoo.id) menjadi IP Address.
 
 3. Keamanan Digital
 Gunakan kata sandi kuat dan unik, aktifkan Autentikasi Dua Faktor (2FA), waspadai serangan phishing (tautan palsu pencuri data), serta pahami lisensi perangkat lunak dan hak cipta digital.`
@@ -1606,26 +1648,26 @@ Gunakan kata sandi kuat dan unik, aktifkan Autentikasi Dua Faktor (2FA), waspada
           judul: "Sifat Bilangan Berpangkat (Eksponen) & Logaritma",
           ringkas: "Hukum eksponen, pertumbuhan/peluruhan eksponensial, dan sifat-sifat dasar logaritma.",
           isi: `1. Sifat-Sifat Eksponen (a > 0, b > 0)
-• aᵐ · aⁿ = aᵐ⁺ⁿ
-• aᵐ / aⁿ = aᵐ⁻ⁿ
-• (aᵐ)ⁿ = aᵐ·ⁿ
-• (a · b)ⁿ = aⁿ · bⁿ
-• a⁰ = 1 (untuk a ≠ 0)
-• a⁻ⁿ = 1 / aⁿ
-• a^(m/n) = ⁿ√(aᵐ)
+- aᵐ · aⁿ = aᵐ⁺ⁿ
+- aᵐ / aⁿ = aᵐ⁻ⁿ
+- (aᵐ)ⁿ = aᵐ·ⁿ
+- (a · b)ⁿ = aⁿ · bⁿ
+- a⁰ = 1 (untuk a ≠ 0)
+- a⁻ⁿ = 1 / aⁿ
+- a^(m/n) = ⁿ√(aᵐ)
 
 2. Penerapan Fungsi Eksponen
-• Pertumbuhan Eksponensial: P(t) = P₀ · (1 + r)ᵗ (misalnya pertumbuhan bakteri atau bunga majemuk).
-• Peluruhan Eksponensial: M(t) = M₀ · (1 - r)ᵗ (misalnya peluruhan zat radioaktif).
+- Pertumbuhan Eksponensial: P(t) = P₀ · (1 + r)ᵗ (misalnya pertumbuhan bakteri atau bunga majemuk).
+- Peluruhan Eksponensial: M(t) = M₀ · (1 - r)ᵗ (misalnya peluruhan zat radioaktif).
 
 3. Konsep Dasar Logaritma
 Logaritma adalah invers (kebalikan) dari perpangkatan:
 ᵃlog b = c  ⟺  aᶜ = b   (syarat basis: a > 0, a ≠ 1, dan numerus: b > 0)
 Sifat-sifat penting:
-• ᵃlog(x · y) = ᵃlog x + ᵃlog y
-• ᵃlog(x / y) = ᵃlog x - ᵃlog y
-• ᵃlog(xⁿ) = n · ᵃlog x
-• ᵃlog a = 1  dan  ᵃlog 1 = 0`
+- ᵃlog(x · y) = ᵃlog x + ᵃlog y
+- ᵃlog(x / y) = ᵃlog x - ᵃlog y
+- ᵃlog(xⁿ) = n · ᵃlog x
+- ᵃlog a = 1  dan  ᵃlog 1 = 0`
         },
         {
           id: "mat_2",
@@ -1634,14 +1676,14 @@ Sifat-sifat penting:
           ringkas: "Rumus suku ke-n, jumlah n suku pertama, dan deret geometri tak hingga.",
           isi: `1. Barisan dan Deret Aritmetika
 Memiliki selisih/beda (b) yang tetap antar dua suku berurutan: b = U₂ - U₁.
-• Suku ke-n: Uₙ = a + (n - 1)b
-• Jumlah n suku pertama:
+- Suku ke-n: Uₙ = a + (n - 1)b
+- Jumlah n suku pertama:
   Sₙ = (n / 2) · (a + Uₙ)  atau  Sₙ = (n / 2) · [2a + (n - 1)b]
 
 2. Barisan dan Deret Geometri
 Memiliki perbandingan/rasio (r) yang tetap antar dua suku berurutan: r = U₂ / U₁.
-• Suku ke-n: Uₙ = a · rⁿ⁻¹
-• Jumlah n suku pertama:
+- Suku ke-n: Uₙ = a · rⁿ⁻¹
+- Jumlah n suku pertama:
   - Untuk r > 1: Sₙ = a(rⁿ - 1) / (r - 1)
   - Untuk r < 1: Sₙ = a(1 - rⁿ) / (1 - r)
 
@@ -1656,22 +1698,22 @@ S∞ = a / (1 - r)`
           ringkas: "Sin, Cos, Tan pada segitiga siku-siku, sudut istimewa, serta ukuran pemusatan data.",
           isi: `1. Perbandingan Trigonometri Dasar
 Pada segitiga siku-siku dengan sudut θ:
-• sin θ = Sisi Depan / Sisi Miring (De/Mi)
-• cos θ = Sisi Samping / Sisi Miring (Sa/Mi)
-• tan θ = Sisi Depan / Sisi Samping (De/Sa) = sin θ / cos θ
+- sin θ = Sisi Depan / Sisi Miring (De/Mi)
+- cos θ = Sisi Samping / Sisi Miring (Sa/Mi)
+- tan θ = Sisi Depan / Sisi Samping (De/Sa) = sin θ / cos θ
 
 2. Nilai Sudut Istimewa (0°–90°)
-• 0°: sin = 0, cos = 1, tan = 0
-• 30°: sin = ½, cos = ½√3, tan = ⅓√3
-• 45°: sin = ½√2, cos = ½√2, tan = 1
-• 60°: sin = ½√3, cos = ½, tan = √3
-• 90°: sin = 1, cos = 0, tan = tak terdefinisi
+- 0°: sin = 0, cos = 1, tan = 0
+- 30°: sin = ½, cos = ½√3, tan = ⅓√3
+- 45°: sin = ½√2, cos = ½√2, tan = 1
+- 60°: sin = ½√3, cos = ½, tan = √3
+- 90°: sin = 1, cos = 0, tan = tak terdefinisi
 
 3. Ukuran Pemusatan & Penyebaran Data
-• Mean (Rata-rata): jumlah seluruh nilai dibagi banyaknya data.
-• Median (Q₂): nilai tengah setelah data diurutkan dari terkecil ke terbesar.
-• Modus: nilai yang paling sering muncul.
-• Jangkauan Interkuartil (Hamparan): H = Q₃ - Q₁.`
+- Mean (Rata-rata): jumlah seluruh nilai dibagi banyaknya data.
+- Median (Q₂): nilai tengah setelah data diurutkan dari terkecil ke terbesar.
+- Modus: nilai yang paling sering muncul.
+- Jangkauan Interkuartil (Hamparan): H = Q₃ - Q₁.`
         }
       ],
       "Pendidikan Pancasila": [
@@ -1681,14 +1723,14 @@ Pada segitiga siku-siku dengan sudut θ:
           judul: "Perumusan Pancasila, Nilai Instrumental & Praktis",
           ringkas: "Sidang BPUPKI, Piagam Jakarta, pengesahan PPKI, dan aktualisasi nilai Pancasila.",
           isi: `1. Sejarah Perumusan Pancasila
-• Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945): membahas dasar negara dengan tokoh pengusul Moh. Yamin, Soepomo, dan Ir. Soekarno (1 Juni 1945 menyampaikan pidato lahirnya istilah Pancasila).
-• Panitia Sembilan (22 Juni 1945): merumuskan Piagam Jakarta (Jakarta Charter).
-• Sidang PPKI (18 Agustus 1945): mengesahkan UUD NRI Tahun 1945 dan menetapkan rumusan final Pancasila yang sah pada Pembukaan UUD 1945 alinea keempat.
+- Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945): membahas dasar negara dengan tokoh pengusul Moh. Yamin, Soepomo, dan Ir. Soekarno (1 Juni 1945 menyampaikan pidato lahirnya istilah Pancasila).
+- Panitia Sembilan (22 Juni 1945): merumuskan Piagam Jakarta (Jakarta Charter).
+- Sidang PPKI (18 Agustus 1945): mengesahkan UUD NRI Tahun 1945 dan menetapkan rumusan final Pancasila yang sah pada Pembukaan UUD 1945 alinea keempat.
 
 2. Tiga Tingkatan Nilai Pancasila
-• Nilai Dasar: hakikat kelima sila yang bersifat universal dan tetap (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).
-• Nilai Instrumental: penjabaran nilai dasar ke dalam peraturan perundang-undangan (UUD 1945, Tap MPR, Undang-Undang).
-• Nilai Praksis: perwujudan nyata nilai Pancasila dalam perilaku sehari-hari (toleransi beragama, musyawarah mufakat, gotong royong).`
+- Nilai Dasar: hakikat kelima sila yang bersifat universal dan tetap (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).
+- Nilai Instrumental: penjabaran nilai dasar ke dalam peraturan perundang-undangan (UUD 1945, Tap MPR, Undang-Undang).
+- Nilai Praksis: perwujudan nyata nilai Pancasila dalam perilaku sehari-hari (toleransi beragama, musyawarah mufakat, gotong royong).`
         },
         {
           id: "pp_2",
@@ -1787,7 +1829,7 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
         { q: "Rumusan final Pancasila yang sah dan mengikat secara konstitusional tercantum di dalam...", opts: ["Piagam Jakarta 22 Juni 1945", "Pembukaan UUD NRI Tahun 1945 alinea keempat", "Dekrit Presiden 5 Juli 1959", "Supersemar 1966"], ans: 1, pembahasan: "PPKI mengesahkan rumusan final Pancasila pada Pembukaan UUD NRI Tahun 1945 alinea keempat pada 18 Agustus 1945." },
         { q: "Perwujudan nilai-nilai Pancasila dalam sikap nyata sehari-hari seperti musyawarah kelas dan menolong tetangga termasuk tingkatan nilai...", opts: ["Nilai Dasar", "Nilai Instrumental", "Nilai Praksis", "Nilai Historis"], ans: 2, pembahasan: "Nilai praksis merupakan realisasi konkret nilai Pancasila dalam tindakan kehidupan bermasyarakat sehari-hari." },
         { q: "Berdasarkan UU No. 12 Tahun 2011, peraturan perundang-undangan yang menempati urutan tertinggi dalam hierarki hukum di Indonesia adalah...", opts: ["Undang-Undang (UU)", "Ketetapan MPR", "UUD Negara Republik Indonesia Tahun 1945", "Peraturan Pemerintah"], ans: 2, pembahasan: "UUD NRI Tahun 1945 merupakan hukum dasar tertinggi yang menjadi sumber bagi seluruh peraturan di bawahnya." },
-        { q: "Semboyan Bhinneka Tunggal Ika yang tertulis pada pita lambang negara Garuda Pancasila diambil dari kitab Sutasoma karya...", opts: ["Mpu Prapanca", "Mpu Tantular", "Mpu Gandring", "Mpu Sedah"], ans: 1, pembahasan: "Mpu Tantular menuliskan frasa 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa' dalam Kakawin Sutasoma pada masa Majapahit." }
+        { q: "Semboyan Bhinneka Tunggal Ika yang tertulis pada pita lambang negara Garuda Pancasila diambil dari kitab Sutasoma karya...", opts: ["Mpu Prapanca", "Mpu Tantular", "Mpu Gandring", "Mpu Sedah"], ans: 1, pembahasan: "Mpu Tantular menuliskan frasa 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa' dalam Kakawin Sutasoma pada masa Kerajaan Majapahit." }
       ]
     };
 
@@ -1872,7 +1914,7 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
       { kategori: "Pengetahuan Umum • Budaya", q: "Alat musik tradisional asal Jawa Barat yang terbuat dari tabung bambu dan dimainkan dengan cara digoyangkan adalah...", opts: ["Sasando", "Angklung", "Kolintang", "Tifa"], ans: 1, pembahasan: "Angklung berasal dari Jawa Barat dan telah diakui UNESCO sebagai Warisan Budaya Takbenda." },
       { kategori: "Pengetahuan Umum • Geografi Dunia", q: "Sungai terpanjang di dunia yang mengalir melintasi benua Afrika bagian timur laut adalah...", opts: ["Sungai Amazon", "Sungai Nil", "Sungai Yangtze", "Sungai Mississippi"], ans: 1, pembahasan: "Sungai Nil memiliki panjang sekitar 6.650 km dan bermuara di Laut Mediterania." },
       { kategori: "Pengetahuan Umum • Bahasa", q: "Lembaga resmi di Indonesia yang bertugas menyusun Kamus Besar Bahasa Indonesia (KBBI) adalah...", opts: ["LIPI / BRIN", "Badan Pengembangan dan Pembinaan Bahasa", "Arsip Nasional", "Perpustakaan Nasional"], ans: 1, pembahasan: "Badan Pengembangan dan Pembinaan Bahasa Kemendikbudristek menerbitkan KBBI." },
-      { kategori: "Pengetahuan Umum • Teknologi", q: "Komponen utama komputer yang sering dijuluki sebagai 'otak' pemroses instruksi adalah...", opts: ["RAM", "Hard Disk", "CPU (Central Processing Unit)", "Monitor"], ans: 2, pembahasan: "CPU mengeksekusi instruksi aritmatika, logika, dan kendali utama pada perangkat komputer." },
+      { kategori: "Pengetahuan Umum • Teknologi", q: "Komponen utama komputer yang sering dijuluki sebagai 'otak' pemroses instruksi adalah...", opts: ["RAM", "Hard Disk", "CPU (Central Processing Unit)", "Monitor"], ans: 2, pembahasan: "CPU mengeksekusi instruksi aritmetika, logika, dan kendali utama pada perangkat komputer." },
       { kategori: "Pengetahuan Umum • Fauna", q: "Satwa endemik purba kadal raksasa yang hanya hidup secara alami di Nusa Tenggara Timur adalah...", opts: ["Anoa", "Komodo", "Babirusa", "Bekantan"], ans: 1, pembahasan: "Komodo (Varanus komodoensis) merupakan kadal terbesar di dunia yang dilindungi di Taman Nasional Komodo." },
       { kategori: "Pengetahuan Umum • Sejarah Dunia", q: "Penemu bola lampu pijar praktis yang mematenkan ribuan penemuan teknologi listrik adalah...", opts: ["Nikola Tesla", "Thomas Alva Edison", "Alexander Graham Bell", "Albert Einstein"], ans: 1, pembahasan: "Thomas Alva Edison mengembangkan lampu pijar komersial yang tahan lama pada tahun 1879." }
     ];
@@ -1888,6 +1930,7 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
     let activeStudyMode = "materi";
     let selectedMapel = "Fisika";
     let selectedBabIndex = null;
+    let hasChosenMapelForTool = false;
 
     let quizQuestions = [];
     let quizIndex = 0;
@@ -1944,7 +1987,6 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
       all[currentUser.username] = currentUser;
       saveAccounts(all);
 
-      // Debounce sinkronisasi otomatis ke Cloud setiap ada perubahan progres
       clearTimeout(cloudSyncDebounce);
       cloudSyncDebounce = setTimeout(() => {
         pushUserToCloud(currentUser);
@@ -2048,7 +2090,6 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
       let acc = all[uname];
       if (!acc) return;
 
-      // Cek apakah ada data lebih baru di Cloud
       const cloudAcc = await fetchUserFromCloud(uname);
       if (cloudAcc && (cloudAcc.updatedAt || 0) > (acc.updatedAt || 0)) {
         acc = cloudAcc;
@@ -2119,7 +2160,6 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
           localStorage.setItem(STORAGE_CURRENT_USER_KEY, username);
           navigateTo("home");
         } else {
-          // Prioritaskan data terbaru antara Cloud dan Local
           let targetAcc = cloudAcc || all[username];
           if (cloudAcc && all[username] && (all[username].updatedAt || 0) > (cloudAcc.updatedAt || 0)) {
             targetAcc = all[username];
@@ -2231,35 +2271,69 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
     }
 
     // =========================================================================
-    // STUDY WORKSPACE (MATERI, QUIZ, FLASHCARD)
+    // STUDY WORKSPACE (MATERI DENGAN SIDEBAR, QUIZ & FLASHCARD TANPA SIDEBAR)
     // =========================================================================
     let jenjangHopAnim = null;
     let isJumpingToJenjang = false;
 
+    function configureStudyChrome() {
+      const workspace = document.getElementById("study-workspace-layout");
+      const sidebar = document.getElementById("study-sidebar");
+      const floatControls = document.getElementById("study-floating-controls");
+      const floatSidebarBtn = document.getElementById("float-sidebar-btn");
+
+      if (activeStudyMode === "materi") {
+        workspace.classList.remove("no-sidebar");
+        sidebar.style.display = "flex";
+        sidebar.classList.remove("collapsed");
+        floatControls.style.display = "";
+        floatSidebarBtn.style.display = "flex";
+        renderSidebarMapel();
+      } else {
+        // Hilangkan sidebar sepenuhnya pada Quiz & Flashcard, sisakan tombol Home di kiri atas
+        workspace.classList.add("no-sidebar");
+        sidebar.style.display = "none";
+        floatControls.style.display = "flex";
+        floatSidebarBtn.style.display = "none";
+      }
+    }
+
     function openStudyMode(mode) {
       activeStudyMode = mode;
-      selectedBabIndex = mode === "materi" ? null : 0;
+      selectedBabIndex = null;
+      hasChosenMapelForTool = false;
       navigateTo("study");
-      renderSidebarMapel();
+      configureStudyChrome();
       renderStudyView();
     }
 
-    function toggleSidebar(open) { document.getElementById("study-sidebar").classList.toggle("collapsed", !open); }
+    function toggleSidebar(open) {
+      if (activeStudyMode !== "materi") return;
+      document.getElementById("study-sidebar").classList.toggle("collapsed", !open);
+    }
+
     function renderSidebarMapel() {
       document.getElementById("sidebar-mapel-list").innerHTML = DAFTAR_MAPEL.map(m => `
         <div class="mapel-item ${m === selectedMapel ? 'active' : ''}" onclick="selectMapel('${m}')">${m}</div>
       `).join("");
     }
+
     function selectMapel(mapel) {
       selectedMapel = mapel;
-      selectedBabIndex = activeStudyMode === "materi" ? null : 0;
+      selectedBabIndex = null;
       renderSidebarMapel();
       renderStudyView();
     }
+
     function resetSelectedBab() {
       hideHighlightPopover();
-      if (activeStudyMode === "materi") { selectedBabIndex = null; renderStudyView(); }
-      else toggleSidebar(true);
+      if (activeStudyMode === "materi") {
+        selectedBabIndex = null;
+        renderStudyView();
+      } else {
+        hasChosenMapelForTool = false;
+        renderStudyView();
+      }
     }
 
     function renderStudyView() {
@@ -2274,12 +2348,148 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
 
       if (activeStudyMode === "materi") {
         const listBab = DATA_MATERI[selectedMapel] || [];
-        if (selectedBabIndex === null) { vJenjang.style.display = "flex"; renderBabSelection(listBab); }
-        else { vMateri.style.display = "flex"; renderMateriContent(); }
-      } else if (activeStudyMode === "quiz") { vQuiz.style.display = "flex"; startQuizContent(false); }
-      else if (activeStudyMode === "flashcard") { vFlash.style.display = "flex"; startFlashcardContent(); }
+        if (selectedBabIndex === null) {
+          vJenjang.style.display = "flex";
+          renderBabSelection(listBab);
+        } else {
+          vMateri.style.display = "flex";
+          renderMateriContent();
+        }
+      } else if (activeStudyMode === "quiz") {
+        if (!hasChosenMapelForTool) {
+          vJenjang.style.display = "flex";
+          renderMapelSelectionGrid("quiz");
+        } else {
+          vQuiz.style.display = "flex";
+          startQuizContent(false);
+        }
+      } else if (activeStudyMode === "flashcard") {
+        if (!hasChosenMapelForTool) {
+          vJenjang.style.display = "flex";
+          renderMapelSelectionGrid("flashcard");
+        } else {
+          vFlash.style.display = "flex";
+          startFlashcardContent();
+        }
+      }
     }
 
+    function startJenjangDinoIdle() {
+      const dinoEl = document.getElementById("jenjang-jumping-dino");
+      dinoEl.innerHTML = renderDinoHTML(currentUser.outfit, "anim-jumping");
+      requestAnimationFrame(() => {
+        const containerRect = document.getElementById("view-jenjang").getBoundingClientRect();
+        const anchorRect = document.getElementById("jenjang-dino-anchor").getBoundingClientRect();
+        const startX = anchorRect.left - containerRect.left;
+        const startY = anchorRect.top - containerRect.top;
+        let t = 0;
+        function idleHop() {
+          if (isJumpingToJenjang) return;
+          if (activeStudyMode === "materi" && selectedBabIndex !== null) return;
+          if (activeStudyMode !== "materi" && hasChosenMapelForTool) return;
+          t += 0.08;
+          dinoEl.style.left = `${startX}px`;
+          dinoEl.style.top = `${startY - Math.abs(Math.sin(t)) * 8}px`;
+          dinoEl.style.transform = `scaleX(-1)`;
+          jenjangHopAnim = requestAnimationFrame(idleHop);
+        }
+        idleHop();
+      });
+    }
+
+    // PILIH MAPEL (GRID KARTU UNTUK QUIZ & FLASHCARD)
+    function renderMapelSelectionGrid(mode) {
+      isJumpingToJenjang = false;
+      const isQuiz = mode === "quiz";
+      document.getElementById("jenjang-title").textContent = isQuiz
+        ? "Quiz Latihan • Kelas X SMA (Fase E)"
+        : "Flashcard Belajar • Kelas X SMA (Fase E)";
+      document.getElementById("jenjang-subtitle").textContent = isQuiz
+        ? `Pilih mata pelajaran untuk mulai latihan soal (${DAFTAR_MAPEL.length} Mapel tersedia)`
+        : `Pilih mata pelajaran untuk membuka kartu konsep (${DAFTAR_MAPEL.length} Mapel tersedia)`;
+      document.getElementById("jenjang-bubble").textContent = isQuiz ? "Pilih mapel quiz!" : "Pilih mapel kartu!";
+
+      document.getElementById("jenjang-grid").innerHTML = DAFTAR_MAPEL.map((mapel, idx) => {
+        const babList = DATA_MATERI[mapel] || [];
+        const topikRingkas = babList.map(b => b.kode.replace(/^Bab \d+ • /, "")).join(", ");
+
+        if (isQuiz) {
+          const totalSoal = (DATA_QUIZ[mapel] || []).length;
+          const bestScore = (currentUser.quizScores || {})[mapel];
+          const isDone = bestScore !== undefined;
+          return `
+            <div id="jenjang-card-${idx}" class="jenjang-card ${isDone ? 'completed' : ''}" onclick="handleSelectToolMapel(${idx}, '${mapel}')">
+              <div class="jenjang-card-top">
+                <span class="kelas-chip">Mapel ${idx + 1} • ${totalSoal} Soal</span>
+                <span class="status-chip ${isDone ? 'done' : ''}">${isDone ? `Skor: ${bestScore}` : 'Mulai Quiz'}</span>
+              </div>
+              <div class="jenjang-topic">${mapel}</div>
+              <div style="font-size: 12px; color: #5A4E61; line-height: 1.4;">Cakupan: ${topikRingkas}</div>
+            </div>
+          `;
+        } else {
+          const totalKartu = (DATA_FLASHCARD[mapel] || []).length;
+          return `
+            <div id="jenjang-card-${idx}" class="jenjang-card" onclick="handleSelectToolMapel(${idx}, '${mapel}')">
+              <div class="jenjang-card-top">
+                <span class="kelas-chip">Mapel ${idx + 1} • ${totalKartu} Kartu</span>
+                <span class="status-chip">Buka Kartu</span>
+              </div>
+              <div class="jenjang-topic">${mapel}</div>
+              <div style="font-size: 12px; color: #5A4E61; line-height: 1.4;">Cakupan: ${topikRingkas}</div>
+            </div>
+          `;
+        }
+      }).join("");
+
+      startJenjangDinoIdle();
+    }
+
+    function handleSelectToolMapel(idx, mapelName) {
+      if (isJumpingToJenjang) return;
+      isJumpingToJenjang = true;
+      const cardEl = document.getElementById(`jenjang-card-${idx}`);
+      cardEl.classList.add("targeted");
+      document.getElementById("jenjang-bubble").textContent = activeStudyMode === "quiz" ? "Siap kerjakan quiz!" : "Buka flashcard!";
+
+      const containerRect = document.getElementById("view-jenjang").getBoundingClientRect();
+      const anchorRect = document.getElementById("jenjang-dino-anchor").getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+      const startX = anchorRect.left - containerRect.left;
+      const startY = anchorRect.top - containerRect.top;
+      const endX = (cardRect.left - containerRect.left) + (cardRect.width / 2) - 33;
+      const endY = (cardRect.top - containerRect.top) + (cardRect.height / 2) - 33;
+      const facingLeft = endX <= startX;
+
+      const dinoEl = document.getElementById("jenjang-jumping-dino");
+      const duration = 390;
+      const startTime = performance.now();
+
+      function animateJump(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const curX = startX + (endX - startX) * ease;
+        const curY = startY + (endY - startY) * ease - Math.sin(p * Math.PI) * 68;
+        const scale = 1 + Math.sin(p * Math.PI) * 0.22;
+        const tilt = Math.sin(p * Math.PI) * (facingLeft ? -16 : 16);
+
+        dinoEl.style.left = `${curX}px`;
+        dinoEl.style.top = `${curY}px`;
+        dinoEl.style.transform = `scaleX(${facingLeft ? -scale : scale}) scaleY(${scale}) rotate(${tilt}deg)`;
+
+        if (p < 1) requestAnimationFrame(animateJump);
+        else {
+          triggerIrisWipe(cardRect.left + cardRect.width / 2, cardRect.top + cardRect.height / 2, () => {
+            selectedMapel = mapelName;
+            hasChosenMapelForTool = true;
+            renderStudyView();
+          });
+        }
+      }
+      requestAnimationFrame(animateJump);
+    }
+
+    // PILIH BAB (GRID KARTU UNTUK MATERI)
     function renderBabSelection(listBab) {
       ensureUserNotesAndHighlights();
       isJumpingToJenjang = false;
@@ -2306,24 +2516,7 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
         `;
       }).join("");
 
-      const dinoEl = document.getElementById("jenjang-jumping-dino");
-      dinoEl.innerHTML = renderDinoHTML(currentUser.outfit, "anim-jumping");
-      requestAnimationFrame(() => {
-        const containerRect = document.getElementById("view-jenjang").getBoundingClientRect();
-        const anchorRect = document.getElementById("jenjang-dino-anchor").getBoundingClientRect();
-        const startX = anchorRect.left - containerRect.left;
-        const startY = anchorRect.top - containerRect.top;
-        let t = 0;
-        function idleHop() {
-          if (isJumpingToJenjang || selectedBabIndex !== null) return;
-          t += 0.08;
-          dinoEl.style.left = `${startX}px`;
-          dinoEl.style.top = `${startY - Math.abs(Math.sin(t)) * 8}px`;
-          dinoEl.style.transform = `scaleX(-1)`;
-          jenjangHopAnim = requestAnimationFrame(idleHop);
-        }
-        idleHop();
-      });
+      startJenjangDinoIdle();
     }
 
     function handleSelectBab(idx) {
@@ -2618,7 +2811,7 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
         return `
           <div class="${cls}" onclick="pickQuizAnswer(${idx})">
             <div class="option-letter">${letters[idx]}</div>
-            <div style="font-size: 13.5px; font-weight: 700; color: #3E2D47; line-height: 1.35;">${opt}</div>
+            <div style="font-size: 14px; font-weight: 700; color: #3E2D47; line-height: 1.38;">${opt}</div>
           </div>
         `;
       }).join("");
@@ -2803,7 +2996,7 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
     function resetUserProgress() { currentUser.completedMateri = []; currentUser.quizScores = {}; saveCurrentUser(); renderProfileScreen(); }
 
     // =========================================================================
-    // MINI GAMES SOUND, ACHIEVEMENTS & FIXED 5-SECOND / TAP QUIZ MODAL
+    // MINI GAMES SOUND, ACHIEVEMENTS & 5-SECOND / TAP QUIZ MODAL
     // =========================================================================
     const MgSound = (() => {
       let ctx = null;
@@ -2898,7 +3091,6 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
     }
     function closeMgAchievementModal() { document.getElementById("mg-ach-modal").classList.remove("show"); }
 
-    // ================= PERBAIKAN BUG KUIS MINI-GAME =================
     let mgQuizCallback = null;
     let mgQuizAnswered = false;
     let mgQuizIsRight = false;
@@ -2959,7 +3151,6 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
     }
 
     function answerMiniGameQuiz(e, chosen, correct) {
-      // Hentikan event bubbling agar tap pada tombol jawaban tidak dianggap tap penutup modal!
       if (e) e.stopPropagation();
       if (mgQuizAnswered) return;
 
@@ -2983,7 +3174,6 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
       document.getElementById("mg-quiz-pembahasan").style.display = "block";
       document.getElementById("mg-quiz-hint").style.display = "block";
 
-      // Hitung mundur visual 5 detik
       let secondsLeft = 5;
       const cdEl = document.getElementById("mg-quiz-countdown");
       if (cdEl) cdEl.textContent = secondsLeft;
@@ -2993,12 +3183,10 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
         if (cdEl && secondsLeft >= 0) cdEl.textContent = secondsLeft;
       }, 1000);
 
-      // Aktifkan tap penutup setelah jeda aman 250ms agar jari user tidak tidak sengaja menutup
       mgQuizTapGuardTimer = setTimeout(() => {
         mgQuizCanTapClose = true;
       }, 250);
 
-      // Tutup otomatis setelah tepat 5 detik (5000ms)
       mgQuizAutoCloseTimer = setTimeout(() => {
         closeMiniGameQuiz(mgQuizIsRight);
       }, 5000);
@@ -3353,37 +3541,35 @@ Semboyan yang berasal dari kitab Sutasoma karya Mpu Tantular ini bermakna "Berbe
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = "rgba(255,255,255,0.6)";
       shState.stars.forEach(st => { ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill(); });
-      shState.bullets.forEach(b => { ctx.fillStyle = "#FF6B00"; ctx.beginPath(); ctx.arc(b.x, b.y, 10, 0, Math.PI * 2); ctx.fill(); });
+      shState.bullets.forEach(b => { ctx.fillStyle = "#FF9F1C"; ctx.beginPath(); ctx.ellipse(b.x, b.y, 13, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#FFF58C"; ctx.beginPath(); ctx.ellipse(b.x + 2, b.y, 7, 3, 0, 0, Math.PI * 2); ctx.fill(); });
       shState.meteors.forEach(m => {
-        ctx.fillStyle = m.isQuiz ? "#FFD600" : "#8D6E63";
-        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fillStyle = m.isQuiz ? "#FFD600" : "#6D597A"; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = m.isQuiz ? "#FFF58C" : "#B5838D"; ctx.stroke();
         if (m.isQuiz) { ctx.fillStyle = "#310A49"; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", m.x, m.y + 1); }
       });
       shRaf = requestAnimationFrame(loopShooterGame);
     }
 
     // =========================================================================
-    // APP STARTUP & CLOUD SESSION SYNC
+    // INIT BOOTSTRAP
     // =========================================================================
-    (async function initApp() {
+    window.addEventListener("DOMContentLoaded", async () => {
       initCloudDatabase();
-      const savedUsername = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
+      const savedUname = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
       const all = loadAccounts();
-      if (savedUsername && all[savedUsername]) {
-        currentUser = all[savedUsername];
-        navigateTo("home");
-        // Sinkronisasi latar belakang dari Cloud jika ada versi akun lebih baru
-        const cloudAcc = await fetchUserFromCloud(savedUsername);
+      if (savedUname && all[savedUname]) {
+        currentUser = all[savedUname];
+        const cloudAcc = await fetchUserFromCloud(savedUname);
         if (cloudAcc && (cloudAcc.updatedAt || 0) > (currentUser.updatedAt || 0)) {
           currentUser = cloudAcc;
-          all[savedUsername] = currentUser;
+          all[savedUname] = currentUser;
           saveAccounts(all);
-          document.getElementById("home-hello-text").textContent = `Halo, ${currentUser.displayName}!`;
         }
+        navigateTo("home");
       } else {
         navigateTo("auth");
       }
-    })();
+    });
   </script>
 </body>
 </html>
